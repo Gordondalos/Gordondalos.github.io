@@ -1,0 +1,56 @@
+<header #siteHeader class="site-header">
+  <div class="shell home-topbar">
+    <a routerLink="/my-method" (click)="menuOpen.set(false)">
+      Инженерный флоу с ИИ <span aria-hidden="true">→</span>
+    </a>
+  </div>
+  <div class="shell header-inner" (keydown.escape)="closeMenuOnEscape(menuButton)">
+    <a
+      class="wordmark"
+      routerLink="/"
+      aria-label="Евгений Бондаренко — главная"
+      (click)="menuOpen.set(false)"
+    >
+      <span class="monogram" aria-hidden="true">ЕБ</span>
+      <img
+        class="home-avatar"
+        src="images/evgeniy-bondarenko-hero.png"
+        width="50"
+        height="62"
+        alt=""
+      />
+      <span>Евгений Бондаренко</span>
+    </a>
+    <button
+      #menuButton
+      class="menu-toggle"
+      type="button"
+      aria-controls="site-menu"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? 'Закрыть меню' : 'Открыть меню'"
+      (click)="menuOpen.set(!menuOpen())"
+    >
+      <span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <div id="site-menu" class="nav-panel" [class.is-open]="menuOpen()">
+      <nav aria-label="Основная навигация">
+        @for (section of sections; track section.path) {
+          <a
+            [routerLink]="['/', section.path]"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="menuOpen.set(false)"
+          >
+            {{ section.title }}
+          </a>
+        }
+      </nav>
+      <a class="home-contact" href="mailto:gordondalos@gmail.com" (click)="menuOpen.set(false)"
+        >Связаться</a
+      >
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <router-outlet />
+</main>

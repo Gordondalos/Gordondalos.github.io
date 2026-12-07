@@ -1,0 +1,15 @@
+<header class="page-intro">
+  <h1>Результаты работы</h1>
+</header>
+
+<div class="case-list">
+  @for (item of cases; track item.id) {
+    <article [id]="item.id" [attr.aria-labelledby]="item.id + '-title'">
+      <p class="case-context">{{ item.context }}</p>
+      <h2 [id]="item.id + '-title'">{{ item.title }}</h2>
+      <p class="case-summary">{{ item.summary }}</p>
+      <p>{{ item.detail }}</p>
+    </article>
+  }
+  <a routerLink="/" fragment="cases">Вернуться к карточкам <span aria-hidden="true">→</span></a>
+</div>

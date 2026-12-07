@@ -1,0 +1,90 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="intro">
+    <p class="name">Евгений Бондаренко</p>
+    <h1 id="hero-title">Ваш технологический партнёр</h1>
+    <div class="description">
+      <p>
+        Беру на себя техническую сторону продукта: вместе решаем, что строить, а я отвечаю за
+        архитектуру, команду и релизы.
+      </p>
+      <p>
+        Помогаю команде встроить ИИ в разработку: от постановки задач до проверки того, что пойдёт в
+        релиз.
+      </p>
+    </div>
+    <div class="actions">
+      <a class="button primary" routerLink="/" fragment="cases">
+        Смотреть кейсы <span aria-hidden="true">↓</span>
+      </a>
+      <a class="button" href="downloads/Evgeniy-Bondarenko-Web-Engineering-Manager.docx" download>
+        Скачать резюме
+      </a>
+    </div>
+    <div class="contact">
+      <a href="mailto:gordondalos@gmail.com">gordondalos@gmail.com</a>
+      <a
+        class="github-link"
+        href="https://github.com/Gordondalos"
+        aria-label="Профиль Gordondalos на GitHub"
+      >
+        <img src="images/github-mark.svg" width="22" height="22" alt="" />
+      </a>
+    </div>
+  </div>
+  <div class="portrait">
+    <img
+      src="images/0e3ceb42-6a01-445a-909e-40150589091b.png"
+      alt="Евгений Бондаренко"
+      width="1448"
+      height="1086"
+    />
+  </div>
+</section>
+<section class="opening" aria-labelledby="opening-title">
+  <h2 id="opening-title">Когда продукт растёт, разработка усложняется</h2>
+  <div class="opening-copy">
+    <p>
+      Задач становится больше, а каждое изменение затрагивает больше людей и систем. Команде важно
+      договориться, что выпускать сейчас, какие риски проверить и кто принимает результат.
+    </p>
+    <p>
+      Я помогаю команде выбрать приоритеты, согласовать изменения и проверить результат на сборке
+      перед релизом.
+    </p>
+  </div>
+</section>
+<section class="cases" id="cases" aria-labelledby="cases-title">
+  <header class="cases-intro">
+    <div>
+      <h2 id="cases-title">Любимые проекты</h2>
+      <p>
+        Как я налаживал релизы, менял архитектуру и сохранял работу продукта при переходе на новые
+        технологии. В каждом кейсе — решение и его результат.
+      </p>
+    </div>
+    <a class="button all-projects" routerLink="/proof-of-work">
+      Смотреть все проекты <span aria-hidden="true">→</span>
+    </a>
+  </header>
+  <div class="case-grid">
+    @for (item of cases; track item.id; let index = $index) {
+      <article class="case-card">
+        <p class="case-context">{{ item.context }}</p>
+        <h3>
+          <span class="case-number" aria-hidden="true">0{{ index + 1 }}</span>
+          <span>{{ item.title }}</span>
+        </h3>
+        <p class="case-summary">{{ item.summary }}</p>
+        <a
+          class="case-link"
+          routerLink="/proof-of-work"
+          [fragment]="item.id"
+          [attr.aria-label]="'Читать кейс «' + item.title + '»'"
+        >
+          Читать кейс <span aria-hidden="true">→</span>
+        </a>
+      </article>
+    }
+  </div>
+</section>
+<app-responsibilities />

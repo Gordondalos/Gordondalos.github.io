@@ -1,0 +1,41 @@
+<section class="responsibilities" aria-labelledby="responsibilities-title" id="responsibilities">
+  <header class="responsibilities-intro">
+    <img
+      class="responsibilities-artwork"
+      src="images/d89b6329-6335-41b7-a242-ec053526a346.png"
+      width="1254"
+      height="1254"
+      loading="lazy"
+      alt=""
+    />
+    <div class="responsibilities-heading">
+      <h2 id="responsibilities-title">Как я выстраиваю разработку</h2>
+      <p>
+        Развиваю команду, связываю технические решения с планами продукта и внедряю ИИ так, чтобы
+        результат можно было проверить до релиза.
+      </p>
+    </div>
+    <a class="responsibilities-action" routerLink="/my-method">
+      Инженерный флоу <span aria-hidden="true">→</span>
+    </a>
+  </header>
+  <div class="responsibility-list">
+    @for (topic of topics; track topic.name) {
+      <article class="responsibility">
+        <div>
+          <span class="responsibility-topic">{{ topic.name }}</span>
+          <h3>{{ topic.title }}</h3>
+          <p class="responsibility-description">{{ topic.description }}</p>
+        </div>
+        <ul class="responsibility-points" role="list">
+          @for (point of topic.points; track point.label) {
+            <li class="responsibility-point">
+              <span class="point-label">{{ point.label }}</span>
+              <p>{{ point.text }}</p>
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>
