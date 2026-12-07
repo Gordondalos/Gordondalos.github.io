@@ -51,6 +51,7 @@ const methodRoutes: Routes = [
   },
   {
     path: 'skills',
+    pathMatch: 'full',
     title: 'Скилы · Евгений Бондаренко',
     loadComponent: () =>
       import('./pages/my-method/method-skills/method-skills').then((page) => page.MethodSkills),
@@ -61,7 +62,7 @@ const methodRoutes: Routes = [
     loadComponent: () =>
       import('./pages/my-method/method-guides/method-guides').then((page) => page.MethodGuides),
   },
-  ...(['methodology', 'guides'] as const).map((section) => ({
+  ...(['methodology', 'guides', 'skills'] as const).map((section) => ({
     path: `${section}/:topicId`,
     title: 'Мой метод · Евгений Бондаренко',
     data: { section },
@@ -80,7 +81,9 @@ export const routes: Routes = [
     path: 'data-base/:noteId',
     title: 'Разбор исследования · База знаний',
     loadComponent: () =>
-      import('./pages/knowledge-base/research-note/research-note').then((page) => page.ResearchNote),
+      import('./pages/knowledge-base/research-note/research-note').then(
+        (page) => page.ResearchNote,
+      ),
   },
   ...sections.map(({ path, title }) => ({
     path,

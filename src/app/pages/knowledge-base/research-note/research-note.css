@@ -70,6 +70,26 @@ h2 {
   padding-block: 0.15rem;
 }
 
+.note-contents ol:has(.note-toc-stage) {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.note-toc-stage,
+.note-stage-number {
+  color: #4d3a6a;
+  font: 650 0.95rem/1.4 var(--mono);
+}
+
+.note-toc-stage {
+  margin-inline-end: 0.3rem;
+}
+
+.note-stage-number {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
 .workflow-figure {
   margin: 2rem 0 0;
   padding: clamp(1rem, 3vw, 1.5rem);

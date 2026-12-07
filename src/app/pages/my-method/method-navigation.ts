@@ -8,7 +8,7 @@ export const methodNavigation = [
     exact: true,
     subsections: { label: 'Подразделы методологии', topics: methodologyTopics },
   },
-  { url: '/my-method/skills', label: 'Скилы', exact: true, subsections: null },
+  { url: '/my-method/skills', label: 'Скилы', exact: false, subsections: null },
   {
     url: '/my-method/guides',
     label: 'Гайды и статьи',

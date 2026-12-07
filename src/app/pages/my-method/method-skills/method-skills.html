@@ -3,24 +3,133 @@
   <p class="method-lead">Скилы для работы с агентами на каждом этапе инженерного флоу.</p>
 </header>
 
-@for (group of groups; track group.id) {
-  <section class="method-block" [id]="group.id" [attr.aria-labelledby]="group.id + '-title'">
-    <h2 [id]="group.id + '-title'">{{ group.title }}</h2>
-    <div class="method-skills">
-      @for (skill of group.skills; track skill.name) {
-        <details>
-          <summary>
-            <strong>{{ skill.title }}</strong>
-            <code>{{ skill.name }}</code>
-          </summary>
-          <dl>
-            <dt>Результат</dt>
-            <dd>{{ skill.outcome }}</dd>
-            <dt>Ответственный</dt>
-            <dd>{{ skill.owner }}</dd>
-          </dl>
-        </details>
-      }
-    </div>
-  </section>
-}
+<section class="method-block" id="definition" aria-labelledby="definition-title">
+  <h2 id="definition-title">Постановка задачи</h2>
+  <div class="method-skills">
+    <details>
+      <summary>
+        <strong>Разобрать задачу</strong>
+        <code>razobrat-zadachu</code>
+      </summary>
+      <dl>
+        <dt>Результат</dt>
+        <dd>Текущее поведение, карта затронутых мест, список открытых вопросов</dd>
+        <dt>Ответственный</dt>
+        <dd>Аналитик или разработчик</dd>
+      </dl>
+      <a class="method-text-link method-skill-link" routerLink="/my-method/skills/razobrat-zadachu"
+        >Открыть скилл <span aria-hidden="true">→</span></a
+      >
+    </details>
+    <details>
+      <summary>
+        <strong>Описать поведение</strong>
+        <code>opisat-povedenie</code>
+      </summary>
+      <dl>
+        <dt>Результат</dt>
+        <dd>Утверждённая спека со сценариями и зарисовками</dd>
+        <dt>Ответственный</dt>
+        <dd>Владелец продукта</dd>
+      </dl>
+      <a class="method-text-link method-skill-link" routerLink="/my-method/skills/opisat-povedenie"
+        >Открыть скилл <span aria-hidden="true">→</span></a
+      >
+    </details>
+  </div>
+</section>
+
+<section class="method-block" id="delivery" aria-labelledby="delivery-title">
+  <h2 id="delivery-title">План и реализация</h2>
+  <div class="method-skills">
+    <details>
+      <summary>
+        <strong>Разложить работу</strong>
+        <code>razlozhit-rabotu</code>
+      </summary>
+      <dl>
+        <dt>Результат</dt>
+        <dd>Порядок работ и проверок, границы изменений, зависимости</dd>
+        <dt>Ответственный</dt>
+        <dd>Технический владелец</dd>
+      </dl>
+      <a class="method-text-link method-skill-link" routerLink="/my-method/skills/razlozhit-rabotu"
+        >Открыть скилл <span aria-hidden="true">→</span></a
+      >
+    </details>
+    <details>
+      <summary>
+        <strong>Изменить и проверить</strong>
+        <code>izmenit-i-proverit</code>
+      </summary>
+      <dl>
+        <dt>Результат</dt>
+        <dd>Изменение и доказательства по конкретной ревизии</dd>
+        <dt>Ответственный</dt>
+        <dd>Исполнитель</dd>
+      </dl>
+      <a
+        class="method-text-link method-skill-link"
+        routerLink="/my-method/skills/izmenit-i-proverit"
+        >Открыть скилл <span aria-hidden="true">→</span></a
+      >
+    </details>
+  </div>
+</section>
+
+<section class="method-block" id="acceptance" aria-labelledby="acceptance-title">
+  <h2 id="acceptance-title">Приёмка и разбор</h2>
+  <div class="method-skills">
+    <details>
+      <summary>
+        <strong>Принять результат</strong>
+        <code>prinyat-rezultat</code>
+      </summary>
+      <dl>
+        <dt>Результат</dt>
+        <dd>Независимый вердикт на нужной сборке и среде</dd>
+        <dt>Ответственный</dt>
+        <dd>Принимающий</dd>
+      </dl>
+      <a class="method-text-link method-skill-link" routerLink="/my-method/skills/prinyat-rezultat"
+        >Открыть скилл <span aria-hidden="true">→</span></a
+      >
+    </details>
+    <details>
+      <summary>
+        <strong>Разобрать прогон</strong>
+        <code>razobrat-progon</code>
+      </summary>
+      <dl>
+        <dt>Результат</dt>
+        <dd>Один измеримый эксперимент на следующий раз</dd>
+        <dt>Ответственный</dt>
+        <dd>Исполнитель ведёт разбор</dd>
+      </dl>
+      <a class="method-text-link method-skill-link" routerLink="/my-method/skills/razobrat-progon"
+        >Открыть скилл <span aria-hidden="true">→</span></a
+      >
+    </details>
+  </div>
+</section>
+
+<section class="method-block" id="coordination" aria-labelledby="coordination-title">
+  <h2 id="coordination-title">Если задач несколько</h2>
+  <div class="method-skills">
+    <details>
+      <summary>
+        <strong>Вести задачи к релизу</strong>
+        <code>vesti-reviziyu</code>
+      </summary>
+      <dl>
+        <dt>Результат</dt>
+        <dd>Одна цель релиза, очередь задач, зависимости и владелец каждой задачи</dd>
+        <dt>Ответственный</dt>
+        <dd>Координатор релиза</dd>
+      </dl>
+      <a class="method-text-link method-skill-link" routerLink="/my-method/skills/vesti-reviziyu"
+        >Открыть скилл <span aria-hidden="true">→</span></a
+      >
+    </details>
+  </div>
+</section>

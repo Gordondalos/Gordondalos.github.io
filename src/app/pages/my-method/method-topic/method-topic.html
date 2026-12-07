@@ -1,31 +1,15 @@
 <article class="method-intro method-article">
-  <a
-    class="method-back-link"
-    [routerLink]="section() === 'guides' ? '/my-method/guides' : '/my-method'"
-  >
+  <a class="method-back-link" [routerLink]="currentSection().backUrl">
     <span aria-hidden="true">←</span>
-    {{ section() === 'guides' ? 'К гайдам и статьям' : 'К методологии' }}
+    {{ currentSection().backLabel }}
   </a>
-  @if (topic(); as item) {
-    <h1>{{ item.title }}</h1>
-    <p class="method-lead">{{ item.description }}</p>
-    @if (item.illustration; as image) {
-      <img
-        class="method-article-artwork"
-        [src]="image.source"
-        [width]="image.width"
-        [height]="image.height"
-        [alt]="image.alt"
-      />
-    }
-    @for (paragraph of item.paragraphs ?? []; track paragraph) {
-      <p class="method-article-paragraph">{{ paragraph }}</p>
-    }
+  @if (content(); as article) {
+    <ng-container *ngComponentOutlet="article" />
   } @else {
     <h1>Тема не найдена</h1>
   }
 </article>
-@if (topic(); as item) {
+@if (section() !== 'skills' && topic(); as item) {
   <app-page-navigation
     [pages]="pages()"
     [currentUrl]="'/my-method/' + item.section + '/' + item.id"

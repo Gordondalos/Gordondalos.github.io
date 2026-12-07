@@ -12,25 +12,106 @@
     }
   </nav>
 </header>
-@for (group of groups; track group.id) {
-  <section class="method-block" [attr.aria-labelledby]="'stage-' + group.id">
-    <h2 [id]="'stage-' + group.id">{{ group.title }}</h2>
-    <p>{{ group.description }}</p>
-    <div class="method-stages">
-      @for (skill of group.skills; track skill.name) {
-        <article class="method-stage">
-          <h3>{{ skill.stage }}</h3>
-          <dl>
-            <dt>Результат</dt>
-            <dd>{{ skill.outcome }}</dd>
-            <dt>Ответственный</dt>
-            <dd>{{ skill.owner }}</dd>
-          </dl>
-        </article>
-      }
-    </div>
-    <a class="method-text-link" routerLink="/my-method/skills" [fragment]="group.id">
-      Скилы этапа <span aria-hidden="true">→</span>
-    </a>
-  </section>
-}
+
+<section class="method-block" aria-labelledby="stage-definition">
+  <h2 id="stage-definition">Постановка задачи</h2>
+  <p>Уточняем текущее поведение и договариваемся о сценариях и критериях приёмки.</p>
+  <div class="method-stages">
+    <article class="method-stage">
+      <h3>Понять задачу</h3>
+      <dl>
+        <dt>Результат</dt>
+        <dd>Текущее поведение, карта затронутых мест, список открытых вопросов</dd>
+        <dt>Ответственный</dt>
+        <dd>Аналитик или разработчик</dd>
+      </dl>
+    </article>
+    <article class="method-stage">
+      <h3>Зафиксировать поведение</h3>
+      <dl>
+        <dt>Результат</dt>
+        <dd>Утверждённая спека со сценариями и зарисовками</dd>
+        <dt>Ответственный</dt>
+        <dd>Владелец продукта</dd>
+      </dl>
+    </article>
+  </div>
+  <a class="method-text-link" routerLink="/my-method/skills" fragment="definition">
+    Скилы этапа <span aria-hidden="true">→</span>
+  </a>
+</section>
+
+<section class="method-block" aria-labelledby="stage-delivery">
+  <h2 id="stage-delivery">План и реализация</h2>
+  <p>Планируем изменение, реализуем его и собираем доказательства по конкретной ревизии.</p>
+  <div class="method-stages">
+    <article class="method-stage">
+      <h3>Спланировать изменение</h3>
+      <dl>
+        <dt>Результат</dt>
+        <dd>Порядок работ и проверок, границы изменений, зависимости</dd>
+        <dt>Ответственный</dt>
+        <dd>Технический владелец</dd>
+      </dl>
+    </article>
+    <article class="method-stage">
+      <h3>Реализовать</h3>
+      <dl>
+        <dt>Результат</dt>
+        <dd>Изменение и доказательства по конкретной ревизии</dd>
+        <dt>Ответственный</dt>
+        <dd>Исполнитель</dd>
+      </dl>
+    </article>
+  </div>
+  <a class="method-text-link" routerLink="/my-method/skills" fragment="delivery">
+    Скилы этапа <span aria-hidden="true">→</span>
+  </a>
+</section>
+
+<section class="method-block" aria-labelledby="stage-acceptance">
+  <h2 id="stage-acceptance">Приёмка и разбор</h2>
+  <p>Независимо проверяем результат на нужной сборке и разбираем, как прошла работа.</p>
+  <div class="method-stages">
+    <article class="method-stage">
+      <h3>Принять</h3>
+      <dl>
+        <dt>Результат</dt>
+        <dd>Независимый вердикт на нужной сборке и среде</dd>
+        <dt>Ответственный</dt>
+        <dd>Принимающий</dd>
+      </dl>
+    </article>
+    <article class="method-stage">
+      <h3>Разобрать процесс</h3>
+      <dl>
+        <dt>Результат</dt>
+        <dd>Один измеримый эксперимент на следующий раз</dd>
+        <dt>Ответственный</dt>
+        <dd>Исполнитель ведёт разбор</dd>
+      </dl>
+    </article>
+  </div>
+  <a class="method-text-link" routerLink="/my-method/skills" fragment="acceptance">
+    Скилы этапа <span aria-hidden="true">→</span>
+  </a>
+</section>
+
+<section class="method-block" aria-labelledby="stage-coordination">
+  <h2 id="stage-coordination">Если задач несколько</h2>
+  <p>Согласуем общую цель релиза, очередь задач и загрузку общей сборки.</p>
+  <div class="method-stages">
+    <article class="method-stage">
+      <h3>Вести несколько задач</h3>
+      <dl>
+        <dt>Результат</dt>
+        <dd>Одна цель релиза, очередь задач, зависимости и владелец каждой задачи</dd>
+        <dt>Ответственный</dt>
+        <dd>Координатор релиза</dd>
+      </dl>
+    </article>
+  </div>
+  <a class="method-text-link" routerLink="/my-method/skills" fragment="coordination">
+    Скилы этапа <span aria-hidden="true">→</span>
+  </a>
+</section>

@@ -28,7 +28,12 @@
         <ol>
           @for (section of item.sections; track section.title; let index = $index) {
             <li>
-              <a [routerLink]="[]" [fragment]="'section-' + (index + 1)">{{ section.title }}</a>
+              <a [routerLink]="[]" [fragment]="'section-' + (index + 1)">
+                @if (section.stage; as stage) {
+                  <span class="note-toc-stage">{{ stage }}</span>
+                }
+                {{ section.title }}
+              </a>
             </li>
           }
         </ol>
@@ -46,7 +51,12 @@
 
     @for (section of item.sections; track section.title; let index = $index) {
       <section class="note-section" [id]="'section-' + (index + 1)">
-        <h2>{{ section.title }}</h2>
+        <h2>
+          @if (section.stage; as stage) {
+            <span class="note-stage-number">{{ stage }}</span>
+          }
+          {{ section.title }}
+        </h2>
         <p>{{ section.text }}</p>
         @if (section.example) {
           <p>{{ section.example }}</p>

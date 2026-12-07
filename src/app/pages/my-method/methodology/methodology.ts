@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { methodGroups } from '../method-flow';
 import { methodologyTopics } from '../method-map-topics';
 
 @Component({
@@ -9,6 +8,5 @@ import { methodologyTopics } from '../method-map-topics';
   templateUrl: './methodology.html',
 })
 export class Methodology {
-  protected readonly groups = methodGroups;
   protected readonly topics = methodologyTopics;
 }
