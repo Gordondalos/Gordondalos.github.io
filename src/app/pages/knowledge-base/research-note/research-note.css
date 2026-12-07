@@ -1,0 +1,170 @@
+:host {
+  display: block;
+  max-width: 56rem;
+  margin-inline: auto;
+  padding-block: clamp(2.75rem, 6vw, 5rem);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.75rem;
+}
+
+.metadata {
+  margin-bottom: 0.85rem;
+  color: var(--muted);
+  font: 0.8rem/1.6 var(--mono);
+}
+
+h1,
+h2 {
+  text-wrap: pretty;
+}
+
+.note-lead {
+  margin-top: 1.25rem;
+  font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+}
+
+.note-lead,
+.note-section p {
+  max-width: 68ch;
+}
+
+.source-link {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.source-link a,
+.note-contents a,
+.section-source a,
+.media-links a,
+.illustration a {
+  color: #4d3a6a;
+  text-underline-offset: 0.18em;
+}
+
+.note-contents {
+  margin-top: 2rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+}
+
+.note-contents h2 {
+  font-size: 1.15rem;
+}
+
+.note-contents ol {
+  columns: 2 17rem;
+  margin: 0.7rem 0 0;
+  padding-inline-start: 1.3rem;
+}
+
+.note-contents li {
+  break-inside: avoid;
+  padding-block: 0.15rem;
+}
+
+.workflow-figure {
+  margin: 2rem 0 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  background: #f4f1f9;
+}
+
+.workflow-figure figcaption {
+  font-weight: 650;
+}
+
+.workflow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0.9rem 0 0;
+  counter-reset: workflow;
+}
+
+.workflow li {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 0.75rem;
+  list-style: none;
+  background: var(--surface);
+  counter-increment: workflow;
+}
+
+.workflow li::before {
+  content: counter(workflow, decimal-leading-zero);
+  color: #4d3a6a;
+  font: 0.8rem/1.4 var(--mono);
+}
+
+.note-section {
+  margin-top: 2rem;
+}
+
+.note-section h2 {
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+}
+
+.note-practice {
+  margin-top: 1.5rem;
+}
+
+.note-practice h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.note-section .section-source {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.note-section p,
+.media-links {
+  margin-top: 0.7rem;
+}
+
+.media-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.illustration {
+  margin: 1.25rem 0 0;
+}
+
+.illustration img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+}
+
+.illustration figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.media-links .illustration {
+  margin-top: 0;
+}
+
+app-page-navigation {
+  margin-top: 2rem;
+}

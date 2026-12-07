@@ -1,0 +1,33 @@
+<article class="method-intro method-article">
+  <a
+    class="method-back-link"
+    [routerLink]="section() === 'guides' ? '/my-method/guides' : '/my-method'"
+  >
+    <span aria-hidden="true">←</span>
+    {{ section() === 'guides' ? 'К гайдам и статьям' : 'К методологии' }}
+  </a>
+  @if (topic(); as item) {
+    <h1>{{ item.title }}</h1>
+    <p class="method-lead">{{ item.description }}</p>
+    @if (item.illustration; as image) {
+      <img
+        class="method-article-artwork"
+        [src]="image.source"
+        [width]="image.width"
+        [height]="image.height"
+        [alt]="image.alt"
+      />
+    }
+    @for (paragraph of item.paragraphs ?? []; track paragraph) {
+      <p class="method-article-paragraph">{{ paragraph }}</p>
+    }
+  } @else {
+    <h1>Тема не найдена</h1>
+  }
+</article>
+@if (topic(); as item) {
+  <app-page-navigation
+    [pages]="pages()"
+    [currentUrl]="'/my-method/' + item.section + '/' + item.id"
+  />
+}

@@ -1,100 +1,244 @@
-.method-layout {
+.method-shell {
   display: grid;
-  grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr);
-  align-items: start;
-  gap: clamp(1.5rem, 5vw, 5rem);
-  padding-block: 1.5rem 5rem;
-  border-top: 1px solid var(--line);
+  grid-template-columns: clamp(11rem, 19vw, 16.25rem) minmax(0, 1fr);
+  min-height: calc(100dvh - var(--header-height));
+  background: var(--surface);
 }
 
-nav {
+.method-shell .method-sidebar {
+  padding: 1.25rem 1rem;
+  border-right: 1px solid var(--line);
+  background: var(--page);
+}
+
+.method-shell .method-sidebar nav {
   position: sticky;
-  top: calc(var(--header-height) + 1.5rem);
+  top: calc(var(--header-height) + 1.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  max-block-size: calc(100dvh - var(--header-height) - 2.5rem);
+  overflow-y: auto;
 }
 
-nav ul {
-  display: grid;
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0;
+.method-shell .method-sidebar a {
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.35rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.method-shell .method-sidebar a:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.method-shell .method-sidebar .method-active,
+.method-shell .method-sidebar .method-branch-active {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.method-shell .method-subnav {
+  margin: 0.25rem 0 0 0.65rem;
+  padding: 0 0 0 0.45rem;
+  border-left: 1px solid var(--line);
   list-style: none;
 }
 
-nav a {
+.method-shell .method-subnav a {
+  display: block;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.86rem;
+}
+
+.method-shell .method-content {
+  --method-inset: clamp(1.2rem, 4vw, 3rem);
+  min-width: 0;
+}
+
+.method-shell .method-intro,
+.method-shell .method-block {
+  padding: clamp(2rem, 4.5vw, 3.6rem) var(--method-inset);
+}
+
+.method-shell h1 {
+  max-width: 17ch;
+  font-size: clamp(2.25rem, 4.5vw, 3.65rem);
+  text-wrap: wrap;
+}
+
+.method-shell .method-lead {
+  max-width: 66ch;
+  margin-top: 1.4rem;
   color: var(--muted);
-  text-decoration-color: var(--line);
-  text-underline-offset: 0.25em;
+  font-size: clamp(1.02rem, 1.75vw, 1.25rem);
 }
 
-nav a:hover {
-  text-decoration-color: currentColor;
-}
-
-.groups {
+.method-shell .method-topic-index {
   display: grid;
-  gap: 3.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 1.5rem;
 }
 
-section {
-  scroll-margin-top: calc(var(--header-height) + 1.5rem);
-}
-
-h2 {
-  margin-bottom: 1.3rem;
-}
-
-details {
-  background: var(--surface);
+.method-shell .method-topic-index a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
   border: 1px solid var(--line);
-  border-radius: 0.5rem;
+  text-decoration: none;
 }
 
-details + details {
-  margin-top: 0.65rem;
-}
-
-summary {
-  cursor: pointer;
-  padding: 0.85rem 1rem;
-}
-
-summary:hover {
+.method-shell .method-topic-index a:hover {
   background: var(--hover);
 }
 
-summary code {
-  display: block;
-  padding-inline-start: 1.1rem;
-  color: var(--muted);
-  overflow-wrap: anywhere;
-  font: 0.82rem/1.5 var(--mono);
-}
-
-dl {
-  margin: 0 1rem;
-  padding: 0.8rem 0 1rem;
+.method-shell .method-block {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
   border-top: 1px solid var(--line);
 }
 
-dt {
-  font-weight: 700;
+.method-shell h2 {
+  font-size: clamp(1.65rem, 3.25vw, 2.35rem);
+  line-height: 1.12;
+  text-wrap: wrap;
 }
 
-dd {
-  margin: 0 0 0.55rem;
+.method-shell .method-block > p {
+  max-width: 65ch;
+  margin-top: 0.85rem;
   color: var(--muted);
 }
 
-dd:last-child {
-  margin-bottom: 0;
+.method-shell .method-text-link {
+  display: inline-block;
+  margin-top: 1rem;
+  text-underline-offset: 0.25em;
 }
 
-@media (max-width: 720px) {
-  .method-layout {
-    grid-template-columns: 1fr;
+.method-shell .method-back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  text-underline-offset: 0.25em;
+}
+
+.method-shell .method-article h1 {
+  max-width: 23ch;
+}
+
+.method-shell .method-article-artwork {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 2rem;
+}
+
+.method-shell .method-article-paragraph {
+  max-width: 65ch;
+  margin-top: 1.2rem;
+}
+
+.method-shell .method-stages,
+.method-shell .method-skills {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+}
+
+.method-shell .method-stage,
+.method-shell .method-skills details {
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: #fff;
+}
+
+.method-shell .method-stage {
+  padding: 0.85rem 1rem;
+}
+
+.method-shell .method-stage h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.method-shell .method-stages dl,
+.method-shell .method-skills dl {
+  margin: 0.65rem 0 0;
+}
+
+.method-shell .method-skills dl {
+  padding: 0.65rem 1rem 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.method-shell dt {
+  font-weight: 650;
+}
+
+.method-shell dd {
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+}
+
+.method-shell summary {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+
+.method-shell summary:hover {
+  background: var(--hover);
+}
+
+.method-shell summary code {
+  display: block;
+  padding-inline-start: 1rem;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font: 0.8rem/1.5 var(--mono);
+}
+
+@media (max-width: 760px) {
+  .method-shell {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  nav {
+  .method-shell .method-sidebar {
+    padding: 0.6rem 0.75rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .method-shell .method-sidebar nav {
     position: static;
+    display: flex;
+    flex-wrap: wrap;
+    max-block-size: none;
+    overflow: visible;
+  }
+
+  .method-shell .method-sidebar a {
+    padding: 0.35rem 0.55rem;
+  }
+
+  .method-shell .method-subnav {
+    display: flex;
+    flex: 0 0 100%;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.3rem;
+    margin: 0.25rem 0;
+  }
+
+  .method-shell .method-subnav li {
+    max-width: 100%;
+  }
+
+  .method-shell .method-topic-index {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

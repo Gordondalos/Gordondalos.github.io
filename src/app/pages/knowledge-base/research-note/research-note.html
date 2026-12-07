@@ -1,0 +1,106 @@
+<a class="back-link" routerLink="/data-base"><span aria-hidden="true">←</span> База знаний</a>
+
+@if (note(); as item) {
+  <article>
+    <header>
+      <p class="metadata">
+        Разбор материала {{ item.publisher }}
+        @if (item.author) {
+          · {{ item.author }}
+        }
+        @if (item.publication; as publication) {
+          · <time [attr.datetime]="publication.date">{{ publication.label }}</time>
+        }
+      </p>
+      <h1>{{ item.title }}</h1>
+      <p class="note-lead">{{ item.lead }}</p>
+      <p class="source-link">
+        Оригинал на английском
+        <a [href]="item.source.url" target="_blank" rel="noopener noreferrer">
+          {{ item.source.label }} <span aria-hidden="true">↗</span>
+        </a>
+      </p>
+    </header>
+
+    @if (item.showContents) {
+      <nav class="note-contents" aria-label="Оглавление статьи">
+        <h2>В этой статье</h2>
+        <ol>
+          @for (section of item.sections; track section.title; let index = $index) {
+            <li>
+              <a [routerLink]="[]" [fragment]="'section-' + (index + 1)">{{ section.title }}</a>
+            </li>
+          }
+        </ol>
+      </nav>
+    }
+
+    <figure class="workflow-figure">
+      <figcaption>Схема по материалам {{ item.publisher }}</figcaption>
+      <ol class="workflow">
+        @for (step of item.workflow; track step) {
+          <li>{{ step }}</li>
+        }
+      </ol>
+    </figure>
+
+    @for (section of item.sections; track section.title; let index = $index) {
+      <section class="note-section" [id]="'section-' + (index + 1)">
+        <h2>{{ section.title }}</h2>
+        <p>{{ section.text }}</p>
+        @if (section.example) {
+          <p>{{ section.example }}</p>
+        }
+        @if (section.media?.length) {
+          <div class="media-links">
+            @for (link of section.media; track link.url) {
+              @if (link.kind === 'video') {
+                <a [href]="link.url" target="_blank" rel="noopener noreferrer">
+                  {{ link.label }} <span aria-hidden="true">↗</span>
+                </a>
+              } @else {
+                <ng-container
+                  [ngTemplateOutlet]="illustration"
+                  [ngTemplateOutletContext]="{ $implicit: link }"
+                />
+              }
+            }
+          </div>
+        }
+        @for (practice of section.practices ?? []; track practice.title) {
+          <div class="note-practice">
+            <h3>{{ practice.title }}</h3>
+            <p>{{ practice.text }}</p>
+          </div>
+        }
+        @if (section.source; as source) {
+          <p class="section-source">
+            <a [href]="source.url" target="_blank" rel="noopener noreferrer">
+              {{ source.label }} <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+        }
+      </section>
+    }
+  </article>
+  <app-page-navigation [pages]="articleLinks" [currentUrl]="'/data-base/' + noteId()" />
+} @else {
+  <h1>Материал не найден</h1>
+}
+
+<ng-template #illustration let-link>
+  <figure class="illustration">
+    <img
+      [src]="link.url"
+      [alt]="link.label"
+      loading="lazy"
+      decoding="async"
+      referrerpolicy="no-referrer"
+    />
+    <figcaption>
+      <a [href]="link.url" target="_blank" rel="noopener noreferrer">
+        {{ link.label }} <span aria-hidden="true">↗</span>
+      </a>
+    </figcaption>
+  </figure>
+</ng-template>

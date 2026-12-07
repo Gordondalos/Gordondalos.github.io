@@ -1,10 +1,19 @@
 :host {
-  display: block;
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
   --header-height: 5rem;
 }
 
-:host:has(app-home) {
+main {
+  flex: 1;
+}
+
+:host:has(app-home, app-my-method) {
   --shell-width: 90rem;
+}
+
+:host:has(app-home) {
   --header-height: 3.875rem;
   --home-inset: clamp(1.4rem, 3.2vw, 2.75rem);
 }

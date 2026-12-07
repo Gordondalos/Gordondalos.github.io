@@ -1,0 +1,52 @@
+<section class="knowledge-base" aria-labelledby="knowledge-base-title">
+  <header class="knowledge-intro">
+    <h1 id="knowledge-base-title">База знаний</h1>
+    <p class="lead">Курсы и материалы по разработке с ИИ.</p>
+  </header>
+
+  <div class="resource-grid">
+    @for (resource of resources; track resource.url) {
+      <article class="resource-card">
+        @if ('local' in resource) {
+          <a class="resource-link" [routerLink]="resource.url">
+            <ng-container *ngTemplateOutlet="cardBody" />
+          </a>
+        } @else {
+          <a class="resource-link" [href]="resource.url" target="_blank" rel="noopener noreferrer">
+            <ng-container *ngTemplateOutlet="cardBody" />
+          </a>
+        }
+        <ng-template #cardBody>
+          <img class="resource-cover" [src]="resource.image" width="1280" height="557" alt="" />
+          <div class="resource-content">
+            <div class="resource-meta">
+              <span>{{ resource.publisher }}</span>
+              <span class="resource-language">{{ resource.language }}</span>
+            </div>
+            <h2>{{ resource.title }}</h2>
+            <p>{{ resource.description }}</p>
+            <div class="resource-action">
+              <span>{{ resource.action }}</span>
+              <span class="resource-arrow" aria-hidden="true">{{
+                'local' in resource ? '→' : '↗'
+              }}</span>
+            </div>
+          </div>
+        </ng-template>
+        @if ('secondaryLinks' in resource) {
+          <div class="resource-extra">
+            @for (link of resource.secondaryLinks; track link.url) {
+              @if ('local' in link) {
+                <a [routerLink]="link.url">{{ link.label }} <span aria-hidden="true">→</span></a>
+              } @else {
+                <a [href]="link.url" target="_blank" rel="noopener noreferrer">
+                  {{ link.label }} <span aria-hidden="true">↗</span>
+                </a>
+              }
+            }
+          </div>
+        }
+      </article>
+    }
+  </div>
+</section>

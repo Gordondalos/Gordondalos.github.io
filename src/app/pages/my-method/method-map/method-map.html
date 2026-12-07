@@ -1,0 +1,24 @@
+<header class="method-intro">
+  <h1>Карта разработки с ИИ</h1>
+  <p class="method-lead">
+    От подготовки рабочей среды и постановки задачи до приёмки, метрик качества и мониторинга в
+    продакшене.
+  </p>
+  <figure class="automation-figure">
+    <img
+      [src]="illustration.source"
+      [width]="illustration.width"
+      [height]="illustration.height"
+      decoding="async"
+      [alt]="illustration.alt"
+    />
+    <figcaption>Автоматизация тогда и сейчас</figcaption>
+  </figure>
+  <nav class="method-map-links" aria-label="Разделы карты">
+    @for (topic of topics; track topic.id) {
+      <a [routerLink]="['/my-method', topic.section, topic.id]">
+        {{ topic.title }} <span aria-hidden="true">→</span>
+      </a>
+    }
+  </nav>
+</header>

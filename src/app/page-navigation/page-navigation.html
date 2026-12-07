@@ -1,0 +1,17 @@
+<nav aria-label="Переход между статьями">
+  @if (neighbors().previous; as previous) {
+    <a [routerLink]="previous.url" [attr.aria-label]="'Сюда — ' + previous.title">
+      <span aria-hidden="true">←</span> Сюда
+    </a>
+  } @else {
+    <button type="button" disabled><span aria-hidden="true">←</span> Сюда</button>
+  }
+
+  @if (neighbors().next; as next) {
+    <a [routerLink]="next.url" [attr.aria-label]="'Туда — ' + next.title">
+      Туда <span aria-hidden="true">→</span>
+    </a>
+  } @else {
+    <button type="button" disabled>Туда <span aria-hidden="true">→</span></button>
+  }
+</nav>

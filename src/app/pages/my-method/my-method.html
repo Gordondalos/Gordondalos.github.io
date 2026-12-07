@@ -1,38 +1,39 @@
-<header class="page-intro">
-  <h1>Мой метод</h1>
-  <p class="lead">Инженерный флоу с ИИ. От задачи до принятого релиза.</p>
-</header>
-
-<div class="method-layout">
-  <nav aria-label="Разделы метода">
-    <ul>
-      @for (group of groups; track group.id) {
-        <li>
-          <a routerLink="/my-method" [fragment]="group.id">{{ group.title }}</a>
-        </li>
-      }
-    </ul>
-  </nav>
-
-  <div class="groups">
-    @for (group of groups; track group.id) {
-      <section [id]="group.id" [attr.aria-labelledby]="group.id + '-title'">
-        <h2 [id]="group.id + '-title'">{{ group.title }}</h2>
-        @for (skill of group.skills; track skill.name) {
-          <details>
-            <summary>
-              <strong>{{ skill.title }}</strong>
-              <code>{{ skill.name }}</code>
-            </summary>
-            <dl>
-              <dt>Результат</dt>
-              <dd>{{ skill.outcome }}</dd>
-              <dt>Ответственный</dt>
-              <dd>{{ skill.owner }}</dd>
-            </dl>
-          </details>
+<div class="method-shell">
+  <aside class="method-sidebar">
+    <nav aria-label="Разделы моего метода">
+      @for (link of links; track link.url) {
+        @let activeBranch = link.url === '/my-method' && methodologyTopicActive();
+        <a
+          [routerLink]="link.url"
+          routerLinkActive="method-active"
+          #activeLink="routerLinkActive"
+          [class.method-branch-active]="activeBranch"
+          [routerLinkActiveOptions]="{
+            paths: link.exact ? 'exact' : 'subset',
+            queryParams: 'ignored',
+          }"
+          [attr.aria-expanded]="link.subsections ? activeBranch || activeLink.isActive : null"
+          [ariaCurrentWhenActive]="link.exact ? 'page' : 'location'"
+          >{{ link.label }}</a
+        >
+        @if ((activeBranch || activeLink.isActive) && link.subsections; as subsections) {
+          <ul class="method-subnav" [attr.aria-label]="subsections.label">
+            @for (topic of subsections.topics; track topic.id) {
+              <li>
+                <a
+                  [routerLink]="['/my-method', topic.section, topic.id]"
+                  routerLinkActive="method-active"
+                  ariaCurrentWhenActive="page"
+                  >{{ topic.title }}</a
+                >
+              </li>
+            }
+          </ul>
         }
-      </section>
-    }
+      }
+    </nav>
+  </aside>
+  <div class="method-content">
+    <router-outlet />
   </div>
 </div>

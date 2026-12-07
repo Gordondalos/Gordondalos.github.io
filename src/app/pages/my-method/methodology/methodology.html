@@ -1,0 +1,36 @@
+<header class="method-intro">
+  <h1>Методология</h1>
+  <p class="method-lead">
+    У каждого этапа есть результат, который можно передать дальше, и человек, который отвечает за
+    решение.
+  </p>
+  <nav class="method-topic-index" aria-label="Темы методологии">
+    @for (topic of topics; track topic.id) {
+      <a [routerLink]="['/my-method/methodology', topic.id]">
+        {{ topic.title }} <span aria-hidden="true">→</span>
+      </a>
+    }
+  </nav>
+</header>
+@for (group of groups; track group.id) {
+  <section class="method-block" [attr.aria-labelledby]="'stage-' + group.id">
+    <h2 [id]="'stage-' + group.id">{{ group.title }}</h2>
+    <p>{{ group.description }}</p>
+    <div class="method-stages">
+      @for (skill of group.skills; track skill.name) {
+        <article class="method-stage">
+          <h3>{{ skill.stage }}</h3>
+          <dl>
+            <dt>Результат</dt>
+            <dd>{{ skill.outcome }}</dd>
+            <dt>Ответственный</dt>
+            <dd>{{ skill.owner }}</dd>
+          </dl>
+        </article>
+      }
+    </div>
+    <a class="method-text-link" routerLink="/my-method/skills" [fragment]="group.id">
+      Скилы этапа <span aria-hidden="true">→</span>
+    </a>
+  </section>
+}
