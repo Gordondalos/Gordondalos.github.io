@@ -5,10 +5,6 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   selector: 'app-method-skills',
   templateUrl: './method-skills.html',
-  styles: `
-    .method-text-link.method-skill-link {
-      margin: 0 1rem 0.85rem;
-    }
-  `,
+  styleUrl: './method-skills.css',
 })
 export class MethodSkills {}

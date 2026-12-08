@@ -1,0 +1,46 @@
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+}
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.skill-card h3 {
+  margin: 0;
+  font: 650 0.95rem/1.4 var(--mono);
+}
+
+.skill-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.skill-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.85rem;
+  margin-top: auto;
+  padding-top: 0.45rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  text-underline-offset: 0.2em;
+}
+
+.skill-links a[download] {
+  color: #076a58;
+  font-weight: 650;
+}

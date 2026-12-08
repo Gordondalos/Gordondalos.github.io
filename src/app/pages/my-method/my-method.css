@@ -144,21 +144,16 @@
   margin-top: 1.2rem;
 }
 
-.method-shell .method-stages,
-.method-shell .method-skills {
+.method-shell .method-stages {
   display: grid;
   gap: 0.7rem;
   margin-top: 1.2rem;
 }
 
-.method-shell .method-stage,
-.method-shell .method-skills details {
+.method-shell .method-stage {
   border: 1px solid var(--line);
   border-radius: 0.4rem;
   background: #fff;
-}
-
-.method-shell .method-stage {
   padding: 0.85rem 1rem;
 }
 
@@ -167,14 +162,8 @@
   font-size: 1.05rem;
 }
 
-.method-shell .method-stages dl,
-.method-shell .method-skills dl {
+.method-shell .method-stages dl {
   margin: 0.65rem 0 0;
-}
-
-.method-shell .method-skills dl {
-  padding: 0.65rem 1rem 0.85rem;
-  border-top: 1px solid var(--line);
 }
 
 .method-shell dt {
