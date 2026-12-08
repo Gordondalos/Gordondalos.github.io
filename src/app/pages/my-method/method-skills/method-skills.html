@@ -48,18 +48,12 @@
   <p>
     Сохраните файл как <code>SKILL.md</code> в папке скилла. Для Codex используйте
     <code>.agents/skills/имя-скилла/</code>, для Claude Code —
-    <code>.claude/skills/имя-скилла/</code>. Если у скилла есть дополнительные файлы, сохраните их
-    относительные пути.
+    <code>.claude/skills/имя-скилла/</code>. Если скилл скачивается архивом, распакуйте папку
+    целиком, чтобы шаблоны, скрипты и справочные файлы остались на своих местах.
   </p>
   <p>
     Перед запуском проверьте, какие инструкции и разрешения нужны скиллу. У сторонних скилов в
     карточках указаны источники.
-  </p>
-  <p>
-    Описания сверены с
-    <a href="https://github.com/Gordondalos/desktop/blob/master/docs/__common/development/skills.md"
-      >картой навыков Desktop</a
-    >.
   </p>
 </section>
 
@@ -73,7 +67,7 @@
         инструменты для работы с контекстом, наблюдаемость и Quality Gates.
       </p>
       <div class="skill-links">
-        <a href="/skills/check-harness/SKILL.md" download="check-harness.md">Скачать SKILL.md</a>
+        <a href="/skills/check-harness.zip" download="check-harness.zip">Скачать архив</a>
         <a
           href="https://github.com/Gordondalos/gordondalos-sto/tree/main/public/skills/check-harness"
           >Все файлы и справочные материалы</a
@@ -87,9 +81,7 @@
         подзадач выбрать нужные и согласовать подключение инструментов.
       </p>
       <div class="skill-links">
-        <a href="/skills/improve-harness/SKILL.md" download="improve-harness.md"
-          >Скачать SKILL.md</a
-        >
+        <a href="/skills/improve-harness.zip" download="improve-harness.zip">Скачать архив</a>
         <a
           href="https://github.com/Gordondalos/gordondalos-sto/tree/main/public/skills/improve-harness"
           >Все файлы и справочные материалы</a
@@ -97,13 +89,17 @@
       </div>
     </article>
     <article class="skill-card">
-      <h3>init</h3>
-      <p>Подготовить инструкции агентам для репозитория</p>
+      <h3>/init</h3>
+      <p>
+        Встроенная команда. Запустите <code>/init</code> в Codex для заготовки
+        <code>AGENTS.md</code> или в Claude Code для заготовки <code>CLAUDE.md</code>.
+      </p>
     </article>
     <article class="skill-card">
       <h3>setup-pre-commit</h3>
       <p>Настроить проверки перед коммитом</p>
       <div class="skill-links">
+        <a href="/skills/setup-pre-commit.zip" download="setup-pre-commit.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -111,6 +107,9 @@
       <h3>setup-ts-deep-modules</h3>
       <p>Настроить проверку границ модулей TypeScript</p>
       <div class="skill-links">
+        <a href="/skills/setup-ts-deep-modules.zip" download="setup-ts-deep-modules.zip"
+          >Скачать архив</a
+        >
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -118,6 +117,9 @@
       <h3>git-guardrails-claude-code</h3>
       <p>Настроить ограничения опасных команд Git в Claude Code</p>
       <div class="skill-links">
+        <a href="/skills/git-guardrails-claude-code.zip" download="git-guardrails-claude-code.zip"
+          >Скачать архив</a
+        >
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -131,6 +133,7 @@
       <h3>grill-me</h3>
       <p>Провести подробное интервью о плане или решении</p>
       <div class="skill-links">
+        <a href="/skills/grill-me.zip" download="grill-me.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -138,6 +141,7 @@
       <h3>grill-with-docs</h3>
       <p>Провести интервью с фиксацией решений и терминов</p>
       <div class="skill-links">
+        <a href="/skills/grill-with-docs.zip" download="grill-with-docs.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -145,6 +149,7 @@
       <h3>grilling</h3>
       <p>Проверить замысел уточняющими вопросами</p>
       <div class="skill-links">
+        <a href="/skills/grilling.zip" download="grilling.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -152,6 +157,7 @@
       <h3>domain-modeling</h3>
       <p>Уточнить понятия предметной области и глоссарий</p>
       <div class="skill-links">
+        <a href="/skills/domain-modeling.zip" download="domain-modeling.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -159,6 +165,7 @@
       <h3>research</h3>
       <p>Исследовать вопрос по первичным источникам</p>
       <div class="skill-links">
+        <a href="/skills/research.zip" download="research.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -173,6 +180,7 @@
       <h3>prototype</h3>
       <p>Создать временный образец для проверки идеи</p>
       <div class="skill-links">
+        <a href="/skills/prototype.zip" download="prototype.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -180,12 +188,18 @@
       <h3>to-questionnaire</h3>
       <p>Составить вопросы для другого участника</p>
       <div class="skill-links">
+        <a href="/skills/to-questionnaire.zip" download="to-questionnaire.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
     <article class="skill-card">
       <h3>business-process-trace</h3>
       <p>Показать реализованный бизнес-процесс и цепочку вызовов</p>
+      <div class="skill-links">
+        <a href="/skills/business-process-trace.zip" download="business-process-trace.zip"
+          >Скачать архив</a
+        >
+      </div>
     </article>
     <article class="skill-card">
       <h3>show-me</h3>
@@ -197,11 +211,17 @@
     <article class="skill-card">
       <h3>show-me-general</h3>
       <p>Объяснить тему схемой или отдельной HTML-страницей</p>
+      <div class="skill-links">
+        <a href="/skills/show-me-general/SKILL.md" download="show-me-general.md"
+          >Скачать SKILL.md</a
+        >
+      </div>
     </article>
     <article class="skill-card">
       <h3>triage</h3>
       <p>Разобрать обращения и подготовить задачи</p>
       <div class="skill-links">
+        <a href="/skills/triage.zip" download="triage.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -214,11 +234,15 @@
     <article class="skill-card">
       <h3>spec-writer</h3>
       <p>Подготовить черновик спецификации из READY Discovery, сохраняя один источник фактов</p>
+      <div class="skill-links">
+        <a href="/skills/spec-writer.zip" download="spec-writer.zip">Скачать архив</a>
+      </div>
     </article>
     <article class="skill-card">
       <h3>spec-review</h3>
       <p>Проверить спецификацию по фактам и ограничениям</p>
       <div class="skill-links">
+        <a href="/skills/spec-review/SKILL.md" download="spec-review.md">Скачать SKILL.md</a>
         <a href="https://github.com/hburaktasyurek/agent-skills-and-commands"
           >hburaktasyurek/agent-skills-and-commands</a
         >
@@ -228,6 +252,7 @@
       <h3>spec-readiness</h3>
       <p>Проверить достаточность спецификации для реализации</p>
       <div class="skill-links">
+        <a href="/skills/spec-readiness.zip" download="spec-readiness.zip">Скачать архив</a>
         <a href="https://github.com/hburaktasyurek/agent-skills-and-commands"
           >hburaktasyurek/agent-skills-and-commands</a
         >
@@ -237,6 +262,7 @@
       <h3>to-spec</h3>
       <p>Создать спецификацию по завершённому обсуждению</p>
       <div class="skill-links">
+        <a href="/skills/to-spec.zip" download="to-spec.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -252,6 +278,9 @@
         По согласованной SPEC выбрать решение и сценарные шаги; использовать исследование и записать
         значимые ADR
       </p>
+      <div class="skill-links">
+        <a href="/skills/spec-to-plan.zip" download="spec-to-plan.zip">Скачать архив</a>
+      </div>
     </article>
     <article class="skill-card">
       <h3>plan-review</h3>
@@ -259,6 +288,9 @@
         Проверить план и каждую задачу через <code>task-readiness</code>, включая учёт метрик;
         сообщить дефекты и готовность
       </p>
+      <div class="skill-links">
+        <a href="/skills/plan-review/SKILL.md" download="plan-review.md">Скачать SKILL.md</a>
+      </div>
     </article>
     <article class="skill-card">
       <h3>plan-to-tasks</h3>
@@ -266,15 +298,22 @@
         Разбить согласованный план на атомарные сценарные задачи с конкретным RED и создать
         <code>progress.md</code>
       </p>
+      <div class="skill-links">
+        <a href="/skills/plan-to-tasks.zip" download="plan-to-tasks.zip">Скачать архив</a>
+      </div>
     </article>
     <article class="skill-card">
       <h3>plan</h3>
       <p>Исследовать задачу и подготовить план реализации</p>
+      <div class="skill-links">
+        <a href="/skills/plan/SKILL.md" download="plan.md">Скачать SKILL.md</a>
+      </div>
     </article>
     <article class="skill-card">
       <h3>to-tickets</h3>
       <p>Разбить согласованный объём на задачи с зависимостями</p>
       <div class="skill-links">
+        <a href="/skills/to-tickets.zip" download="to-tickets.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -284,6 +323,9 @@
         Описать один проверяемый срез в From Plan без нового исследования или в Standalone по
         затронутому маршруту; сохранить <code>/tdd</code>
       </p>
+      <div class="skill-links">
+        <a href="/skills/task-setter.zip" download="task-setter.zip">Скачать архив</a>
+      </div>
     </article>
     <article class="skill-card">
       <h3>task-readiness</h3>
@@ -291,6 +333,9 @@
         Оценить скрытый объём, договоры предшественников и готовность каждой задачи; обязателен при
         ревью плана
       </p>
+      <div class="skill-links">
+        <a href="/skills/task-readiness/SKILL.md" download="task-readiness.md">Скачать SKILL.md</a>
+      </div>
     </article>
     <article class="skill-card">
       <h3>task-prompter</h3>
@@ -303,6 +348,7 @@
       <h3>wayfinder</h3>
       <p>Построить карту решений для большой работы</p>
       <div class="skill-links">
+        <a href="/skills/wayfinder.zip" download="wayfinder.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -318,6 +364,9 @@
         По запросу вести выполнение готовых задач. Если исходных данных не хватает, вернуть задачу
         на подготовку.
       </p>
+      <div class="skill-links">
+        <a href="/skills/task-orchestrator.zip" download="task-orchestrator.zip">Скачать архив</a>
+      </div>
     </article>
     <article class="skill-card">
       <h3>tdd</h3>
@@ -326,6 +375,7 @@
         REFACTOR и регрессию
       </p>
       <div class="skill-links">
+        <a href="/skills/tdd.zip" download="tdd.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -333,6 +383,7 @@
       <h3>implement</h3>
       <p>Реализовать согласованную спецификацию или задачи</p>
       <div class="skill-links">
+        <a href="/skills/implement.zip" download="implement.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -340,28 +391,37 @@
       <h3>implement-spec</h3>
       <p>Реализовать результат to-spec и to-tickets</p>
       <div class="skill-links">
+        <a href="/skills/implement-spec.zip" download="implement-spec.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
     <article class="skill-card">
       <h3>chief-of-staff</h3>
       <p>Координировать большую цель через подагентов и сохранять решения; явный вызов</p>
+      <div class="skill-links">
+        <a href="/skills/chief-of-staff.zip" download="chief-of-staff.zip">Скачать архив</a>
+      </div>
     </article>
     <article class="skill-card">
       <h3>orchestration</h3>
       <p>Координировать агентов Orca и зависимости задач</p>
       <div class="skill-links">
+        <a href="/skills/orchestration/SKILL.md" download="orchestration.md">Скачать SKILL.md</a>
         <a href="https://github.com/stablyai/orca">stablyai/orca</a>
       </div>
     </article>
     <article class="skill-card">
       <h3>cross-review</h3>
       <p>Заказать ревью агенту с указанной моделью</p>
+      <div class="skill-links">
+        <a href="/skills/cross-review/SKILL.md" download="cross-review.md">Скачать SKILL.md</a>
+      </div>
     </article>
     <article class="skill-card">
       <h3>loop-me</h3>
       <p>Уточнить требования к рабочему процессу</p>
       <div class="skill-links">
+        <a href="/skills/loop-me.zip" download="loop-me.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -375,6 +435,7 @@
       <h3>codebase-design</h3>
       <p>Обсудить устройство модулей и их границы</p>
       <div class="skill-links">
+        <a href="/skills/codebase-design.zip" download="codebase-design.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -382,12 +443,20 @@
       <h3>improve-codebase-architecture</h3>
       <p>Найти возможности улучшения архитектуры и обсудить их</p>
       <div class="skill-links">
+        <a
+          href="/skills/improve-codebase-architecture.zip"
+          download="improve-codebase-architecture.zip"
+          >Скачать архив</a
+        >
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
     <article class="skill-card">
       <h3>kill-slop</h3>
       <p>До правок ограничить diff принятой задачей; обязателен исполнителю task-orchestrator</p>
+      <div class="skill-links">
+        <a href="/skills/kill-slop.zip" download="kill-slop.zip">Скачать архив</a>
+      </div>
     </article>
     <article class="skill-card">
       <h3>simple-engineering</h3>
@@ -395,6 +464,9 @@
         Переиспользовать существующий механизм и реализовать достаточное решение внутри PLAN;
         обязателен исполнителю task-orchestrator
       </p>
+      <div class="skill-links">
+        <a href="/skills/simple-engineering.zip" download="simple-engineering.zip">Скачать архив</a>
+      </div>
     </article>
     <article class="skill-card">
       <h3>ponytail</h3>
@@ -403,7 +475,7 @@
         риски сохранились.
       </p>
       <div class="skill-links">
-        <a href="/examples/antislop/ponytail/SKILL.md" download="SKILL.md">Скачать SKILL.md</a>
+        <a href="/examples/antislop/ponytail/SKILL.md" download="ponytail.md">Скачать SKILL.md</a>
       </div>
     </article>
   </div>
@@ -416,19 +488,35 @@
       <h3>code-review</h3>
       <p>Проверить изменения относительно выбранного коммита или ветки</p>
       <div class="skill-links">
+        <a href="/skills/code-review.zip" download="code-review.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
     <article class="skill-card">
       <h3>comprehensive-review</h3>
       <p>Провести подробное ревью несколькими агентами по явному запросу</p>
+      <div class="skill-links">
+        <a href="/skills/comprehensive-review.zip" download="comprehensive-review.zip"
+          >Скачать архив</a
+        >
+      </div>
     </article>
     <article class="skill-card">
       <h3>systematic-code-review</h3>
       <p>
-        Ревью задачи/diff одним проверяющим; полный 16-этапный аудит — по явному запросу или
-        финальной задаче PLAN
+        Оркестратор организует независимое ревью, распределяет направления и собирает итоговый
+        вердикт. Полный аудит из 16 этапов запускается по запросу или по финальной задаче плана.
       </p>
+      <p>
+        В аудите проверяют состав изменений, соответствие задаче, поведение, регрессии и
+        совместимость, данные, контракты, ошибки, безопасность, производительность, архитектуру,
+        локализацию, наблюдаемость, поддерживаемость, тесты, статический анализ и правила проекта.
+      </p>
+      <div class="skill-links">
+        <a href="/skills/systematic-code-review.zip" download="systematic-code-review.zip"
+          >Скачать архив</a
+        >
+      </div>
     </article>
     <article class="skill-card">
       <h3>test-planner</h3>
@@ -438,19 +526,14 @@
       </div>
     </article>
     <article class="skill-card">
-      <h3>test</h3>
-      <p>Запускать проверки из Makefile и искать регрессии.</p>
-    </article>
-    <article class="skill-card">
       <h3>verify</h3>
       <p>
         Пройти сценарий на запущенном приложении в окне или терминале, проверить проблемные варианты
         и записать вердикт.
       </p>
-    </article>
-    <article class="skill-card">
-      <h3>business-process-wdio-tests</h3>
-      <p>Писать и исправлять E2E-тесты бизнес-процессов в Tauri через WebdriverIO.</p>
+      <div class="skill-links">
+        <a href="/skills/verify/SKILL.md" download="verify.md">Скачать SKILL.md</a>
+      </div>
     </article>
   </div>
 </section>
@@ -462,28 +545,29 @@
       <h3>diagnosing-bugs</h3>
       <p>Исследовать сложную ошибку или замедление</p>
       <div class="skill-links">
+        <a href="/skills/diagnosing-bugs.zip" download="diagnosing-bugs.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
     <article class="skill-card">
       <h3>codebase-memory</h3>
       <p>Исследовать код через граф связей</p>
+      <div class="skill-links">
+        <a href="/skills/codebase-memory/SKILL.md" download="codebase-memory.md"
+          >Скачать SKILL.md</a
+        >
+      </div>
     </article>
     <article class="skill-card">
       <h3>request-performance-analyzer</h3>
       <p>Анализировать частоту, длительность и долю ошибок запросов по агрегированным метрикам.</p>
-    </article>
-    <article class="skill-card">
-      <h3>server-log-analyzer</h3>
-      <p>Исследовать серверные логи и состояние контейнеров</p>
-    </article>
-    <article class="skill-card">
-      <h3>sync-problem-report-aggregator</h3>
-      <p>Собирать серверные отчёты о сбоях синхронизации и сопоставлять их.</p>
-    </article>
-    <article class="skill-card">
-      <h3>portable-db-mcp</h3>
-      <p>Исследовать данные в portable MySQL через MCP с доступом только для чтения.</p>
+      <div class="skill-links">
+        <a
+          href="/skills/request-performance-analyzer.zip"
+          download="request-performance-analyzer.zip"
+          >Скачать архив</a
+        >
+      </div>
     </article>
   </div>
 </section>
@@ -504,6 +588,13 @@
         После приёмки описать реализованный бизнес-процесс в постоянной документации. Временные
         материалы удалять по подтверждённому списку.
       </p>
+      <div class="skill-links">
+        <a
+          href="/skills/spec-to-module-documentation.zip"
+          download="spec-to-module-documentation.zip"
+          >Скачать архив</a
+        >
+      </div>
     </article>
     <article class="skill-card">
       <h3>technical-writing-cursor</h3>
@@ -511,6 +602,11 @@
         Явно запросить редактуру по правилам Cursor; полный навык требует дополнительный
         <code>unslop</code>
       </p>
+      <div class="skill-links">
+        <a href="/skills/technical-writing-cursor.zip" download="technical-writing-cursor.zip"
+          >Скачать архив</a
+        >
+      </div>
     </article>
     <article class="skill-card">
       <h3>technical-writing-riekelt</h3>
@@ -518,11 +614,17 @@
         Явно запросить стиль и правила источников riekelt; полный маршрут требует дополнительных
         навыков типов документов
       </p>
+      <div class="skill-links">
+        <a href="/skills/technical-writing-riekelt.zip" download="technical-writing-riekelt.zip"
+          >Скачать архив</a
+        >
+      </div>
     </article>
     <article class="skill-card">
       <h3>writing-beats</h3>
       <p>Собрать последовательность смысловых частей текста</p>
       <div class="skill-links">
+        <a href="/skills/writing-beats.zip" download="writing-beats.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -533,14 +635,7 @@
         русском
       </p>
       <div class="skill-links">
-        <a href="/examples/harness/writing-for-agents/SKILL.md" download="writing-for-agents.md"
-          >Скачать SKILL.md</a
-        >
-        <a
-          href="/examples/harness/writing-for-agents/SKILL-MECHANICS.md"
-          download="SKILL-MECHANICS.md"
-          >Справка по скилам</a
-        >
+        <a href="/skills/writing-for-agents.zip" download="writing-for-agents.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -548,6 +643,7 @@
       <h3>writing-fragments</h3>
       <p>Собрать исходные фрагменты для текста</p>
       <div class="skill-links">
+        <a href="/skills/writing-fragments.zip" download="writing-fragments.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -555,17 +651,15 @@
       <h3>writing-shape</h3>
       <p>Сформировать структуру статьи и абзацев</p>
       <div class="skill-links">
+        <a href="/skills/writing-shape.zip" download="writing-shape.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
-    </article>
-    <article class="skill-card">
-      <h3>i18n</h3>
-      <p>Добавить, изменить или удалить тексты Angular</p>
     </article>
     <article class="skill-card">
       <h3>handoff</h3>
       <p>Подготовить документ для передачи работы</p>
       <div class="skill-links">
+        <a href="/skills/handoff.zip" download="handoff.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -573,6 +667,7 @@
       <h3>claude-handoff</h3>
       <p>Передать работу новому фоновому агенту</p>
       <div class="skill-links">
+        <a href="/skills/claude-handoff.zip" download="claude-handoff.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -580,6 +675,7 @@
       <h3>pr</h3>
       <p>Подготовить описание запроса на слияние</p>
       <div class="skill-links">
+        <a href="/skills/pr.zip" download="pr.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -600,26 +696,16 @@
     <article class="skill-card">
       <h3>commit</h3>
       <p>Commit/push по явному запросу</p>
-    </article>
-    <article class="skill-card">
-      <h3>deploy</h3>
-      <p>По явному запросу выпустить Desktop или обновить Web Sync.</p>
-    </article>
-    <article class="skill-card">
-      <h3>update-backend</h3>
-      <p>Обновить прежнюю версию бэкенда по явному запросу.</p>
-    </article>
-    <article class="skill-card">
-      <h3>server-cleanup</h3>
-      <p>Очистить сервер в явно разрешённой области</p>
-    </article>
-    <article class="skill-card">
-      <h3>server-command-executor</h3>
-      <p>Выполнять явно разрешённые серверные команды с учётом области и последствий.</p>
+      <div class="skill-links">
+        <a href="/skills/commit/SKILL.md" download="commit.md">Скачать SKILL.md</a>
+      </div>
     </article>
     <article class="skill-card">
       <h3>server-deploy</h3>
       <p>Проверить готовность и возможность отката перед согласованным серверным обновлением.</p>
+      <div class="skill-links">
+        <a href="/skills/server-deploy.zip" download="server-deploy.zip">Скачать архив</a>
+      </div>
     </article>
   </div>
 </section>
@@ -631,6 +717,7 @@
       <h3>ask-matt</h3>
       <p>Подобрать навык и порядок работы</p>
       <div class="skill-links">
+        <a href="/skills/ask-matt.zip" download="ask-matt.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -638,17 +725,22 @@
       <h3>find-skills</h3>
       <p>Найти подходящие навыки</p>
       <div class="skill-links">
+        <a href="/skills/find-skills/SKILL.md" download="find-skills.md">Скачать SKILL.md</a>
         <a href="https://github.com/vercel-labs/skills">vercel-labs/skills</a>
       </div>
     </article>
     <article class="skill-card">
       <h3>skill-creator</h3>
       <p>Создать или изменить навык</p>
+      <div class="skill-links">
+        <a href="/skills/skill-creator.zip" download="skill-creator.zip">Скачать архив</a>
+      </div>
     </article>
     <article class="skill-card">
       <h3>computer-use</h3>
       <p>Управлять видимыми окнами через Orca</p>
       <div class="skill-links">
+        <a href="/skills/computer-use/SKILL.md" download="computer-use.md">Скачать SKILL.md</a>
         <a href="https://github.com/stablyai/orca">stablyai/orca</a>
       </div>
     </article>
@@ -656,6 +748,7 @@
       <h3>orca-cli</h3>
       <p>Работать с каталогами, терминалами и задачами Orca</p>
       <div class="skill-links">
+        <a href="/skills/orca-cli/SKILL.md" download="orca-cli.md">Скачать SKILL.md</a>
         <a href="https://github.com/stablyai/orca">stablyai/orca</a>
       </div>
     </article>
@@ -663,6 +756,9 @@
       <h3>migrate-to-shoehorn</h3>
       <p>Перенести подготовку тестовых данных на shoehorn</p>
       <div class="skill-links">
+        <a href="/skills/migrate-to-shoehorn.zip" download="migrate-to-shoehorn.zip"
+          >Скачать архив</a
+        >
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -670,6 +766,9 @@
       <h3>setup-matt-pocock-skills</h3>
       <p>Настроить учёт задач и документы для набора Matt Pocock</p>
       <div class="skill-links">
+        <a href="/skills/setup-matt-pocock-skills.zip" download="setup-matt-pocock-skills.zip"
+          >Скачать архив</a
+        >
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -677,6 +776,7 @@
       <h3>teach</h3>
       <p>Объяснить новый приём или понятие</p>
       <div class="skill-links">
+        <a href="/skills/teach.zip" download="teach.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -684,6 +784,7 @@
       <h3>wait-what</h3>
       <p>Переформулировать непонятное объяснение</p>
       <div class="skill-links">
+        <a href="/skills/wait-what.zip" download="wait-what.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -691,6 +792,7 @@
       <h3>wizard</h3>
       <p>Подготовить пошаговую командную инструкцию для пользователя</p>
       <div class="skill-links">
+        <a href="/skills/wizard.zip" download="wizard.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
@@ -698,6 +800,7 @@
       <h3>scaffold-exercises</h3>
       <p>Подготовить структуру учебных упражнений</p>
       <div class="skill-links">
+        <a href="/skills/scaffold-exercises.zip" download="scaffold-exercises.zip">Скачать архив</a>
         <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
       </div>
     </article>
