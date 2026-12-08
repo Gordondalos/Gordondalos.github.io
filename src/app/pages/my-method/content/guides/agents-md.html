@@ -37,11 +37,11 @@
 <pre><code># AGENTS.md
 
 ## Project overview
-Система автоматизации финансовых операций.
+Веб-приложение с клиентской и серверной частями.
 
 ## Repository map
-- operator/ — desktop application
-- websync/ — central synchronization service
+- frontend/ — client application
+- backend/ — application API
 - docs/ — project knowledge base
 
 ## Sources of truth
@@ -51,7 +51,7 @@
 - PLANS.md — правила планирования
 
 ## Engineering rules
-- Preserve monetary atomicity.
+- Preserve transactional consistency.
 - Preserve backward compatibility.
 - Do not bypass domain invariants.
 - Do not modify unrelated modules.
@@ -116,23 +116,20 @@ See synchronization architecture and applicable ADRs.</code></pre>
   <li>Cross-cutting concerns — безопасность, логирование, observability.</li>
   <li>References — ссылки на детальные документы и ADR.</li>
 </ul>
-<pre><code>Локальная точка:
-Angular → Tauri / Rust → MySQL
-                 ↓
-        Synchronization workers
-             BI / UP-only
-                 ↓
-Центр:        WebSync → MySQL</code></pre>
+<pre><code>Client → API → Application → Domain
+                  ↓
+             Infrastructure → Database
+                  ↓
+             Background workers</code></pre>
 <p>Схема компонентов — только часть документа. Важнее семантика взаимодействий:</p>
 <pre><code>## Data consistency
-- Local operations remain available offline.
-- Synchronization provides eventual consistency.
-- Financial operations use local transactions.
+- Database updates use transactions where required.
+- Background processing may use eventual consistency.
 - Retries must preserve idempotency.
 
 ## Failure model
-Network failure must not corrupt local data.
-Interrupted synchronization must be recoverable.
+Network failure must not corrupt persisted data.
+Interrupted background processing must be recoverable.
 
 ## Dependency rules
 Presentation → Application → Domain
@@ -149,25 +146,19 @@ Domain must not depend on infrastructure.</code></pre>
 </ul>
 <pre><code># Domain glossary
 
-## Залоговый билет (Pledge Ticket)
-Документ, представляющий обязательства сторон
-по залоговой сделке.
-Code: Ticket
+## Заказ (Order)
+Запрос клиента на приобретение товаров или услуг.
+Code: Order
 
-## Тело займа (Principal)
-Основная сумма задолженности без процентов.
+## Позиция заказа (Order Item)
+Отдельная строка заказа с товаром и количеством.
+Code: OrderItem
 
-## Бизнес-день (Business Day)
-Учётный период кассовых и финансовых операций.
-Не обязательно совпадает с календарным днём.
-Code: BusinessDay
-
-## BI synchronization
-Двусторонняя синхронизация между точкой и центром.
-
-## UP-only synchronization
-Односторонняя передача данных от точки в центр.</code></pre>
-<p>Не путайте оплату процентов и погашение тела займа, доставку и применение события, идемпотентность и отсутствие повторной доставки. Не определяйте HTTP, JSON, SQL и прочие общеизвестные понятия без специфической проектной семантики.</p>
+## Резервирование (Reservation)
+Временное закрепление доступного остатка за заказом.
+Не означает завершение продажи.
+Code: Reservation</code></pre>
+<p>Не путайте создание заказа и его подтверждение, резервирование и списание остатков, доставку и обработку события. Не определяйте HTTP, JSON, SQL и прочие общеизвестные понятия без специфической проектной семантики.</p>
 <table>
   <thead><tr><th>Артефакт</th><th>Описывает</th></tr></thead>
   <tbody><tr><td>Glossary</td><td>Термины и значения</td></tr><tr><td>Domain model</td><td>Сущности и отношения</td></tr><tr><td>Business rules</td><td>Бизнес-инварианты</td></tr><tr><td>State machines</td><td>Состояния и переходы</td></tr><tr><td>Business processes</td><td>Последовательности операций</td></tr></tbody>
@@ -214,7 +205,7 @@ sufficient diagnostic evidence.
 - Regression test reproduces the defect.
 - Regression test passes after the fix.</code></pre>
 <p>Не дублируйте архитектуру, постоянные инструкции и контекст конкретной задачи. Не микроменеджируйте очевидные действия модели без доказанной необходимости. Большие справочные материалы загружайте отдельно.</p>
-<p>В AGENTS.md можно закрепить обязательную активацию Skill для определённого класса задач, например при диагностике неизвестного дефекта или изменении финансовой логики. Сама методология остаётся в SKILL.md.</p>
+<p>В AGENTS.md можно закрепить обязательную активацию Skill для определённого класса задач, например при диагностике неизвестного дефекта или изменении критической бизнес-логики. Сама методология остаётся в SKILL.md.</p>
 
 <h2>7. ADR — Architecture Decision Record</h2>
 <p><strong>Назначение:</strong> сохранять значимые архитектурные решения и основания выбора. Код показывает, что используется MySQL, но не обязательно объясняет, почему отказались от отдельного брокера сообщений.</p>
@@ -229,7 +220,7 @@ sufficient diagnostic evidence.
 Status: Proposed
 
 ## Context
-Local nodes have limited hardware resources.
+The service has limited infrastructure resources.
 Events must survive restarts.
 
 ## Alternatives
@@ -333,7 +324,7 @@ Acceptance criteria are satisfied and evidence is recorded.</code></pre>
   <thead><tr><th>Правило</th><th>Механизм контроля</th></tr></thead>
   <tbody>
     <tr><td>Domain не импортирует Infrastructure</td><td>Architecture test</td></tr>
-    <tr><td>Денежные операции атомарны</td><td>Integration tests с откатом</td></tr>
+    <tr><td>Связанные изменения данных атомарны</td><td>Integration tests с откатом</td></tr>
     <tr><td>События применяются идемпотентно</td><td>Повторное применение события</td></tr>
     <tr><td>Миграции сохраняют данные</td><td>Migration tests</td></tr>
     <tr><td>Секреты не попадают в Git</td><td>Secret scanner</td></tr>
@@ -346,7 +337,7 @@ mise run check:types
 mise run check:architecture
 mise run test:unit
 mise run test:integration
-mise run test:financial-invariants
+mise run test:domain-invariants
 mise run test:sync
 mise run check:docs
 mise run quality-gates</code></pre>
@@ -394,10 +385,10 @@ mise run quality-gates</code></pre>
 │   ├── integration/
 │   ├── invariants/
 │   └── e2e/
-├── operator/
+├── frontend/
 │   ├── AGENTS.md
 │   └── src/
-└── websync/
+└── backend/
     ├── AGENTS.md
     └── src/</code></pre>
 <h3>Совместимость Codex и Claude Code</h3>
