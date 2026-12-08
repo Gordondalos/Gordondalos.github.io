@@ -23,6 +23,7 @@ class MethodGuidesHarness {}
 
 @Component({
   selector: 'app-method-guides-agents-md',
+  styleUrl: './guides/agents-md.css',
   templateUrl: './guides/agents-md.html',
 })
 class MethodGuidesAgentsMd {}

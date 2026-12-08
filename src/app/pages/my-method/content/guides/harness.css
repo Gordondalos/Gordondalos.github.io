@@ -25,7 +25,9 @@
 
 .harness-starter {
   padding: clamp(1.25rem, 4.5cqi, 3.5rem);
+  border: 1px solid #b1d3c7;
   border-radius: 0.9rem;
+  background: var(--signal-soft);
 }
 
 .harness-source,
@@ -142,6 +144,16 @@
   margin-top: 0.6rem;
 }
 
+.harness-prompt {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--stroke);
+  border-radius: 0.4rem;
+  background: var(--diagram);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .harness-figure {
   display: grid;
   gap: 0.62rem;
@@ -150,12 +162,6 @@
 
 .harness-figure figcaption {
   color: var(--signal);
-}
-
-.harness-starter > p {
-  color: var(--ink-soft);
-  font-size: 0.92rem;
-  line-height: 1.5;
 }
 
 .harness-lesson details {
@@ -170,13 +176,6 @@
 
 .harness-lesson details dl {
   padding-inline: 0.55rem;
-}
-
-.harness-starter {
-  display: grid;
-  gap: 0.95rem;
-  border: 1px solid #b1d3c7;
-  background: var(--signal-soft);
 }
 
 .harness-footer {
