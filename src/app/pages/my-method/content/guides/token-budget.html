@@ -49,47 +49,370 @@
     группируем повторяющиеся ошибки перед передачей в контекст.
   </li>
 </ul>
+<h3 id="output-tools">Инструменты для больших выводов</h3>
+<ul>
+  <li>
+    <strong><a href="https://github.com/rtk-ai/rtk">RTK</a>.</strong> Сокращает вывод поддерживаемых
+    команд. Запускайте их с префиксом <code>rtk</code>, например
+    <code>rtk git status --short</code> или <code>rtk git diff --stat</code>. Для полного diff
+    запускайте обычный <code>git diff</code>.
+  </li>
+  <li>
+    <strong><a href="https://github.com/mksglu/context-mode">Context Mode</a>.</strong> Сохраняет
+    большие результаты инструментов в локальном индексе. Агент запрашивает из него нужные фрагменты.
+    Удобно, когда к одному большому логу приходится возвращаться несколько раз.
+  </li>
+</ul>
+<p>Проверьте фильтрацию на реальном падении и убедитесь, что сводки хватает для диагностики.</p>
+
+<h3 id="rtk-flow">Как работает RTK</h3>
+<figure class="guide-figure">
+  <figcaption>Запуск с подключённым хуком</figcaption>
+  <ol class="guide-nodes guide-flow guide-flow-vertical" role="list">
+    <li>
+      <strong>Codex или Claude Code</strong>
+      <span>Агент запрашивает запуск <code>cargo test</code>.</span>
+    </li>
+    <li>
+      <strong>Хук RTK</strong>
+      <span>Подставляет <code>rtk cargo test</code>.</span>
+    </li>
+    <li>
+      <strong>Выполнение</strong>
+      <span>Cargo запускает тесты, RTK получает их вывод.</span>
+    </li>
+    <li>
+      <strong>Фильтрация</strong>
+      <span>RTK сокращает повторяющиеся строки и оставляет сведения о сбоях.</span>
+    </li>
+    <li>
+      <strong>Ответ агенту</strong>
+      <span>Модель получает компактную сводку прогона.</span>
+    </li>
+  </ol>
+</figure>
 <p>
-  Если длинный вывод команд регулярно съедает контекст, проверьте фильтрацию на реальном падении.
-  RTK сокращает вывод поддерживаемых команд. Context Mode позволяет искать нужные фрагменты в
-  собранных данных. Для сравнения берите одну и ту же проверку и смотрите, сохранились ли детали,
-  нужные для исправления. <a href="https://github.com/rtk-ai/rtk">RTK</a> ·
-  <a href="https://github.com/mksglu/context-mode">Context Mode</a>.
+  Агент может вызвать обёртку напрямую через <code>rtk test npm test</code>. Если из 500 тестов 498
+  прошли и два упали, для диагностики нужна сводка прогона и сообщения о двух сбоях. Если фильтр
+  оставил только последние строки, откройте полный вывод командой <code>rtk recall</code> из
+  подсказки.
+  <a
+    href="https://github.com/rtk-ai/rtk/blob/develop/docs/usage/FEATURES.md#rtk-test----generic-test-wrapper"
+    >RTK для тестовых команд</a
+  >.
+</p>
+
+<h3 id="rtk-savings">Насколько сокращается вывод</h3>
+<p>
+  Разработчики RTK заявляют сокращение до <strong>90% объёма вывода поддерживаемых команд</strong>.
+  <a href="https://github.com/rtk-ai/rtk">Оценка разработчиков RTK</a>.
+</p>
+<figure class="guide-figure output-comparison">
+  <figcaption>Условный пример сокращения вывода</figcaption>
+  <div>
+    <label for="rtk-output-original"
+      ><span>Обычная команда</span><strong>10 000 токенов</strong></label
+    >
+    <meter id="rtk-output-original" class="rtk-original" max="10000" value="10000"></meter>
+  </div>
+  <div>
+    <label for="rtk-output-filtered"
+      ><span>Команда через RTK</span><strong>1 000 токенов</strong></label
+    >
+    <meter id="rtk-output-filtered" max="10000" value="1000"></meter>
+  </div>
+</figure>
+<p>
+  Оценка относится к выводу команд. В общий расход входят также инструкции, исходники и ответы
+  агента.
+</p>
+
+<h3 id="rtk-commands">Какие команды поддерживает RTK</h3>
+<p>
+  В RTK больше 100 поддерживаемых команд.
+  <a href="https://www.rtk-ai.app/docs/resources/what-rtk-covers/">Каталог команд RTK</a>.
+</p>
+<table aria-labelledby="rtk-commands">
+  <thead>
+    <tr>
+      <th scope="col">Вызов через RTK</th>
+      <th scope="col">Как меняется вывод</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>rtk git status</code></td>
+      <td>Компактный статус файлов и ветки.</td>
+    </tr>
+    <tr>
+      <td><code>rtk git diff</code></td>
+      <td>Сокращённый diff со сводкой изменений.</td>
+    </tr>
+    <tr>
+      <td><code>rtk git log</code></td>
+      <td>Компактная история коммитов.</td>
+    </tr>
+    <tr>
+      <td><code>rtk test npm test</code></td>
+      <td>Фильтрация вывода тестов с акцентом на ошибки.</td>
+    </tr>
+    <tr>
+      <td><code>rtk cargo test</code></td>
+      <td>Сводка тестов и подробности падений.</td>
+    </tr>
+    <tr>
+      <td><code>rtk lint src</code></td>
+      <td>Нарушения ESLint сгруппированы по правилам.</td>
+    </tr>
+    <tr>
+      <td><code>rtk tsc --noEmit</code></td>
+      <td>Сгруппированные ошибки TypeScript.</td>
+    </tr>
+    <tr>
+      <td><code>rtk rg pattern src</code></td>
+      <td>Совпадения сгруппированы по файлам.</td>
+    </tr>
+    <tr>
+      <td><code>rtk ls src</code>, <code>rtk tree</code></td>
+      <td>Компактный список файлов или дерево каталогов.</td>
+    </tr>
+    <tr>
+      <td><code>rtk docker ps</code></td>
+      <td>Сокращённый список контейнеров.</td>
+    </tr>
+    <tr>
+      <td><code>rtk kubectl pods</code></td>
+      <td>Компактный список подов Kubernetes.</td>
+    </tr>
+    <tr>
+      <td><code>rtk ng build</code></td>
+      <td>Сокращённый отчёт сборки Angular.</td>
+    </tr>
+    <tr>
+      <td><code>rtk playwright test</code></td>
+      <td>Краткий результат прогона Playwright.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="context-mode-flow">Как работает Context Mode</h3>
+<p>
+  Context Mode подключается к Codex, Claude Code и другим агентам через интеграции клиента. Большие
+  результаты можно индексировать локально и по запросу возвращать нужные фрагменты.
+  <a href="https://github.com/mksglu/context-mode#how-it-works">Устройство Context Mode</a>.
+</p>
+<figure class="guide-figure">
+  <figcaption>Куда попадают данные</figcaption>
+  <ol class="guide-nodes guide-flow guide-flow-vertical" role="list">
+    <li>
+      <strong>Codex или Claude Code</strong>
+      <span>Агент запрашивает логи, документацию или ответ API.</span>
+    </li>
+    <li>
+      <strong>Hooks и MCP</strong>
+      <span>Интеграция направляет большие запросы в инструменты Context Mode.</span>
+    </li>
+    <li>
+      <strong>Локальная обработка</strong>
+      <span>Context Mode обрабатывает результат и индексирует материалы для поиска.</span>
+    </li>
+    <li class="context-mode-split">
+      <div>
+        <strong>Локальная база SQLite FTS5</strong>
+        <span>Хранит проиндексированные данные.</span>
+        <b class="context-mode-volume">281,3 КБ исходного вывода</b>
+      </div>
+      <div>
+        <strong>Контекст агента</strong>
+        <span>Получает нужные фрагменты.</span>
+        <b class="context-mode-volume">3,3 КБ в контексте</b>
+      </div>
+    </li>
+  </ol>
+</figure>
+<p>
+  К сохранённому результату агент возвращается через <code>ctx_search</code>. Объёмы на схеме взяты
+  из тестовой сессии разработчиков от 1 ноября 2026 года.
+  <a href="https://github.com/mksglu/context-mode#use-cases">Результаты тестовой сессии</a>.
+</p>
+
+<h3 id="context-mode-benchmarks">Что показали тесты Context Mode</h3>
+<figure class="guide-figure output-comparison output-comparison-compact">
+  <figcaption>Доля вывода, оставшаяся вне контекста</figcaption>
+  <div>
+    <label for="ctx-bench-docker"><span>Логи Docker</span><strong>99,0%</strong></label>
+    <meter id="ctx-bench-docker" max="100" value="99"></meter>
+  </div>
+  <div>
+    <label for="ctx-bench-git"><span>История Git</span><strong>99,8%</strong></label>
+    <meter id="ctx-bench-git" max="100" value="99.8"></meter>
+  </div>
+  <div>
+    <label for="ctx-bench-vitest"><span>Vitest, 1 106 тестов</span><strong>99,3%</strong></label>
+    <meter id="ctx-bench-vitest" max="100" value="99.3"></meter>
+  </div>
+  <div>
+    <label for="ctx-bench-github"><span>Ответ GitHub API</span><strong>98,1%</strong></label>
+    <meter id="ctx-bench-github" max="100" value="98.1"></meter>
+  </div>
+  <div>
+    <label for="ctx-bench-context7"><span>Документация Context7</span><strong>93,2%</strong></label>
+    <meter id="ctx-bench-context7" max="100" value="93.2"></meter>
+  </div>
+  <div>
+    <label for="ctx-bench-file"><span>Чтение большого файла</span><strong>99,6%</strong></label>
+    <meter id="ctx-bench-file" max="100" value="99.6"></meter>
+  </div>
+  <div>
+    <label for="ctx-bench-session"
+      ><span>Полная сессия диагностики</span><strong>98,8%</strong></label
+    >
+    <meter id="ctx-bench-session" max="100" value="98.8"></meter>
+  </div>
+</figure>
+<p>
+  Данные разработчиков от 1 ноября 2026 года. Для каждой строки взята медиана пяти прогонов.
+  Сравнивается объём вывода в байтах. Стоимость всей сессии можно оценить по данным провайдера.
+  <a
+    href="https://github.com/mksglu/context-mode/blob/main/bench/results/2026-11-01-darwin-arm64.md"
+    >Исходные результаты и методика</a
+  >.
+</p>
+
+<h3 id="context-mode-tools">Какие инструменты получает агент</h3>
+<table aria-labelledby="context-mode-tools">
+  <thead>
+    <tr>
+      <th scope="col">Инструмент</th>
+      <th scope="col">Для чего нужен</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>ctx_execute</code></td>
+      <td>Выполнить код локально и получить напечатанный результат.</td>
+    </tr>
+    <tr>
+      <td><code>ctx_index</code></td>
+      <td>Добавить материал в локальный индекс.</td>
+    </tr>
+    <tr>
+      <td><code>ctx_search</code></td>
+      <td>Найти нужные фрагменты в сохранённых данных.</td>
+    </tr>
+    <tr>
+      <td><code>ctx_batch</code></td>
+      <td>Выполнить несколько команд и обработать их вывод за один вызов.</td>
+    </tr>
+    <tr>
+      <td><code>ctx_resume</code></td>
+      <td>Восстановить сохранённое состояние после сжатия контекста.</td>
+    </tr>
+    <tr>
+      <td><code>ctx_stats</code></td>
+      <td>Посмотреть, какой объём вывода остался вне контекста.</td>
+    </tr>
+  </tbody>
+</table>
+<h3 id="context-mode-code">Code Mode для большого JSON</h3>
+<p>
+  Ответ API на 10 МБ можно обработать скриптом через <code>ctx_execute</code>. Скрипт считает
+  записи, ошибки и повторы, а агент получает краткую сводку. Вот как может выглядеть результат.
+</p>
+<pre><code>Всего записей: 52 310
+Записей с ошибкой: 128
+Дублирующихся ID: 14</code></pre>
+
+<h3 id="observability">Обратная связь через Grafana MCP</h3>
+<p>
+  Наблюдаемость проектируем при постановке задачи. Отмечаем на схеме шаги процесса и определяем,
+  какие события, метрики или трассы подтвердят выполнение каждого шага. Заранее указываем
+  идентификатор прогона или трассы, по которому можно связать события.
+</p>
+<p>
+  Агент ограничивает запрос по сервису, среде, времени и идентификатору прогона. В контекст попадает
+  только то, что нужно для диагностики, например последний успешный шаг и ошибка следующего. Так
+  уменьшается повторное чтение логов и расход токенов.
+  <a href="https://github.com/grafana/mcp-grafana">Grafana MCP</a> ·
+  <a routerLink="/my-method/guides/production-monitoring">Мониторинг в продакшене</a>.
 </p>
 
 <h3 id="console-search">Поиск и чтение в консоли</h3>
 <ul>
   <li>
-    <strong>Найти файл по имени или расширению.</strong> Сузьте поиск до нужного каталога.
-    <a href="https://github.com/sharkdp/fd">fd</a>.
+    <strong><a href="https://github.com/sharkdp/fd">fd</a> ищет по имени файла.</strong>
+    <code>fd -t f order src</code> выведет файлы с <code>order</code> в имени внутри
+    <code>src/</code>.
   </li>
   <li>
-    <strong>Найти строку и соседний код.</strong> Команда <code>rg -n -C 3 'имя' src</code>
-    покажет совпадения с номерами строк и тремя строками вокруг каждого.
-    <a href="https://github.com/BurntSushi/ripgrep">ripgrep</a>.
+    <strong
+      ><a href="https://github.com/BurntSushi/ripgrep">ripgrep (rg)</a> ищет по содержимому.</strong
+    >
+    <code>rg -n -C 3 'reserveStock' src</code> покажет номера совпавших строк и три строки до и
+    после.
   </li>
   <li>
-    <strong>Прочитать нужный диапазон.</strong> Команда <code>sed -n '40,85p' path/to/file</code>
-    выведет только строки 40–85. Для просмотра с номерами строк и подсветкой используйте
-    <a href="https://github.com/sharkdp/bat">bat</a>.
+    <strong>sed и <a href="https://github.com/sharkdp/bat">bat</a> читают нужный фрагмент.</strong>
+    <code>sed -n '40,85p' path/to/file</code> выведет строки 40–85. У <code>bat</code> есть
+    нумерация и подсветка синтаксиса.
   </li>
   <li>
-    <strong>Найти похожие конструкции.</strong> Ищите вызовы или импорты по структуре кода, даже
-    если они отформатированы по-разному.
-    <a href="https://ast-grep.github.io/guide/introduction.html">ast-grep</a>.
+    <strong
+      ><a href="https://ast-grep.github.io/guide/introduction.html">ast-grep</a> ищет по структуре
+      кода.</strong
+    >
+    Подходит для поиска одинаковых вызовов или импортов с разным форматированием.
   </li>
 </ul>
+
+<h3 id="agent-search-setup">Как подключить поиск для агента</h3>
+<p>
+  Установите утилиты в той среде, где агент запускает команды. Для Ubuntu и Debian используйте
+  <code>sudo apt install ripgrep fd-find</code>. В терминале агента проверьте
+  <code>rg --version</code> и <code>command -v fd || command -v fdfind</code>. В этих дистрибутивах
+  пакет <code>fd-find</code> предоставляет команду <code>fdfind</code>.
+</p>
+<p>Добавьте в <code>AGENTS.md</code> или <code>CLAUDE.md</code> правило поиска.</p>
+<pre><code>Для поиска символов и связей сначала используй граф проекта.
+Имена файлов ищи через fd или fdfind. Если их нет, используй rg --files.
+Текст и конфиги ищи через rg в нужном каталоге.
+Читай найденный участок по номерам строк.
+При обзоре соблюдай исключения из .gitignore и .ignore.</code></pre>
+
+<h3 id="ignore-paths">Как исключить лишние файлы</h3>
+<p>
+  При обычном поиске <code>rg</code> и <code>fd</code> учитывают <code>.gitignore</code>. Для
+  дополнительных исключений из поиска положите в корень репозитория <code>.ignore</code>. Результат
+  проверьте командой <code>rg --files</code>.
+  <a href="https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#automatic-filtering"
+    >Правила ripgrep</a
+  >.
+</p>
+<pre><code>node_modules/
+dist/
+coverage/
+*.log</code></pre>
+<p>
+  Для встроенных инструментов некоторых клиентов действуют свои настройки. Например, в Cursor
+  используется <code>.cursorignore</code>, а в Claude Code доступ к чтению задают правила
+  <code>Read</code>. Для консольного поиска в обоих случаях действуют правила самих
+  <code>rg</code> и <code>fd</code>.
+  <a href="https://cursor.com/docs/context/ignore-files">Файлы исключений Cursor</a> ·
+  <a href="https://code.claude.com/docs/en/permissions#read-and-edit">Правила чтения Claude Code</a
+  >.
+</p>
 
 <h3 id="code-search-alternatives">Альтернативы Codebase Memory MCP</h3>
 <ul>
   <li>
-    Для поиска определений и ссылок на конкретный символ используйте навигацию по коду через
-    языковой сервер. <a href="https://github.com/oraios/serena">Serena</a>.
+    <strong><a href="https://github.com/oraios/serena">Serena</a>.</strong> Находит определения
+    символов и места их использования через языковой сервер.
   </li>
   <li>
-    Для разбора цепочки вызовов и зависимостей между модулями подойдёт индекс в виде графа с
-    доступом через CLI и MCP.
-    <a href="https://codegraphcontext.github.io/guides/indexing/">CodeGraphContext</a>.
+    <strong
+      ><a href="https://codegraphcontext.github.io/guides/indexing/">CodeGraphContext</a>.</strong
+    >
+    Строит граф проекта для разбора цепочек вызовов и зависимостей. Доступен через CLI и MCP.
   </li>
 </ul>
 <p>

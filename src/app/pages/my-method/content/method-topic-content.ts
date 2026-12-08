@@ -40,7 +40,7 @@ class MethodGuidesAntislop {}
 @Component({
   imports: [RouterLink],
   selector: 'app-method-guides-token-budget',
-  styleUrl: './guides/guide-article.css',
+  styleUrls: ['./guides/guide-article.css', './guides/token-budget.css'],
   templateUrl: './guides/token-budget.html',
 })
 class MethodGuidesTokenBudget {}

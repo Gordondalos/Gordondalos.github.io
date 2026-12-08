@@ -1,0 +1,81 @@
+.output-comparison {
+  --meter-color: var(--guide-accent);
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1px solid var(--guide-line);
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.output-comparison label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 0.85rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.output-comparison meter {
+  display: block;
+  width: 100%;
+  height: 1.45rem;
+  appearance: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.32rem;
+  background: var(--guide-tint);
+}
+
+.rtk-original {
+  --meter-color: #8393a9;
+}
+
+.output-comparison-compact meter {
+  height: 0.6rem;
+}
+
+.output-comparison meter::-webkit-meter-bar {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: var(--guide-tint);
+}
+
+.output-comparison meter::-webkit-meter-optimum-value {
+  background: var(--meter-color);
+}
+
+.output-comparison meter::-moz-meter-bar {
+  background: var(--meter-color);
+}
+
+.guide-flow-vertical > .context-mode-split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.context-mode-split > div {
+  height: 100%;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--guide-line);
+  border-top: 2px solid #a6cdbf;
+  border-radius: 0.45rem;
+  background: var(--guide-tint);
+}
+
+.context-mode-volume {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--guide-accent);
+  font-size: 0.88rem;
+}
+
+@container article-guide (max-width: 32rem) {
+  .guide-flow-vertical > .context-mode-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
