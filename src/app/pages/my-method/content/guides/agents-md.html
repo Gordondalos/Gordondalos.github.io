@@ -1,7 +1,468 @@
-<h1>AGENTS.md</h1>
+<h1>Управляющие конструкции</h1>
+<p class="method-lead">Как организовать инструкции, знания, процедуры и автоматические проверки в репозитории для агентной разработки с Codex и Claude Code.</p>
 
-<p class="method-lead">
-  Как зафиксировать правила проекта и подсказать агенту, где искать нужную информацию.
-</p>
+<h2>1. Общая концепция</h2>
+<p>Задача Harness Engineering — создать среду, в которой агент способен самостоятельно исследовать проект, понимать предметную область, принимать корректные технические решения, реализовывать изменения и верифицировать результат. Не нужно помещать все знания в один промпт. Разделяйте их по назначению, области действия и моменту использования.</p>
+<p>Основной принцип — Progressive Disclosure (постепенное раскрытие контекста): агент получает минимум постоянной информации, а остальные знания загружает по необходимости. OpenAI описывает этот подход в статье о Harness Engineering: AGENTS.md выступает оглавлением, а не энциклопедией.</p>
+<table>
+  <thead><tr><th>Конструкция</th><th>На какой вопрос отвечает</th></tr></thead>
+  <tbody>
+    <tr><td>Корневой AGENTS.md</td><td>Какие правила действуют во всём проекте?</td></tr>
+    <tr><td>Модульный AGENTS.md</td><td>Какие ограничения действуют здесь?</td></tr>
+    <tr><td>ARCHITECTURE.md</td><td>Как устроена система?</td></tr>
+    <tr><td>GLOSSARY.md</td><td>Что означают термины предметной области?</td></tr>
+    <tr><td>ADR</td><td>Почему принято это решение?</td></tr>
+    <tr><td>SKILL.md</td><td>Как выполнять определённый класс задач?</td></tr>
+    <tr><td>PLANS.md</td><td>Как планировать и исполнять изменения?</td></tr>
+    <tr><td>Hooks</td><td>Когда автоматически запускать действия?</td></tr>
+    <tr><td>Quality Gates</td><td>Можно ли принять результат?</td></tr>
+  </tbody>
+</table>
+<p>Это предлагаемая инженерная классификация, а не единый официальный стандарт. AGENTS.md и SKILL.md имеют определённые механизмы обнаружения; остальные документы являются соглашениями проекта и должны быть явно связаны с инструкциями агента.</p>
 
-<!-- Добавляйте текст страницы сюда. -->
+<h2>2. Корневой AGENTS.md</h2>
+<p><strong>Назначение:</strong> точка входа для агента и общепроектный инженерный контракт. Включайте информацию, необходимую практически при любой работе с репозиторием.</p>
+<h3>Что должно находиться внутри</h3>
+<ul>
+  <li>Project overview — краткое назначение проекта.</li>
+  <li>Repository map — основные директории и компоненты.</li>
+  <li>Commands — реальные команды сборки, запуска, тестирования и проверки.</li>
+  <li>Global constraints — общепроектные ограничения и инварианты.</li>
+  <li>Development workflow — краткий порядок работы и ссылки на методологию.</li>
+  <li>Documentation map — ссылки на архитектуру, глоссарий, ADR, планы и доменные знания.</li>
+  <li>Verification — требования к доказательствам корректности результата.</li>
+  <li>Safety — границы разрешённых операций, работа с секретами и данными.</li>
+</ul>
+<h3>Пример</h3>
+<pre><code># AGENTS.md
+
+## Project overview
+Система автоматизации финансовых операций.
+
+## Repository map
+- operator/ — desktop application
+- websync/ — central synchronization service
+- docs/ — project knowledge base
+
+## Sources of truth
+- ARCHITECTURE.md — архитектура
+- GLOSSARY.md — доменная терминология
+- docs/adr/ — архитектурные решения
+- PLANS.md — правила планирования
+
+## Engineering rules
+- Preserve monetary atomicity.
+- Preserve backward compatibility.
+- Do not bypass domain invariants.
+- Do not modify unrelated modules.
+
+## Workflow
+For complex changes, follow PLANS.md.
+
+## Verification
+Run applicable quality gates.
+Never claim unverified results are verified.</code></pre>
+<h3>Что здесь не нужно хранить</h3>
+<p>Подробную архитектуру, полную схему БД, описание всех бизнес-процессов, пошаговые методологии TDD и диагностики, историю решений, общеизвестные знания о языках и фреймворках. Проверяемое правило не должно оставаться только текстовой инструкцией.</p>
+<p>50–150 строк — практический ориентир, а не стандарт. Критерий включения: возрастёт ли вероятность систематических ошибок агента, если убрать эту инструкцию?</p>
+
+<h2>3. AGENTS.md отдельных модулей</h2>
+<p><strong>Назначение:</strong> локальный контракт разработки внутри конкретной области. Codex использует иерархию инструкций по директориям; более локальные файлы уточняют общие правила. Учитывайте рабочую директорию и проверяйте, какие инструкции клиент действительно загрузил.</p>
+<ul>
+  <li>Responsibility — ответственность модуля.</li>
+  <li>Boundaries — границы и публичные контракты.</li>
+  <li>Dependencies — допустимые зависимости.</li>
+  <li>Invariants — локальные инварианты.</li>
+  <li>Patterns — специфические соглашения.</li>
+  <li>Testing — особенности тестирования.</li>
+  <li>References — ссылки на применимые ADR и документацию.</li>
+</ul>
+<pre><code># Synchronization module
+
+## Responsibility
+Delivery and application of synchronization events.
+
+## Invariants
+- Applying an event twice must not duplicate its effect.
+- Acknowledgment follows successful persistence.
+- Failed events must remain recoverable.
+- Preserve ordering where required by domain semantics.
+
+## Boundaries
+Workers must not bypass domain validation.
+
+## Verification
+- Duplicate event delivery
+- Interrupted synchronization
+- Concurrent updates
+- Process restart
+- Transaction rollback
+
+## Documentation
+See synchronization architecture and applicable ADRs.</code></pre>
+<p>Модульный AGENTS.md дополняет корневой, а не копирует его. Создавайте такие файлы только там, где действительно меняется инженерный контекст.</p>
+
+<h2>4. ARCHITECTURE.md</h2>
+<p><strong>Назначение:</strong> сформировать корректную ментальную модель системы. После прочтения агент должен понимать, где реализовать функциональность, какие компоненты будут затронуты и какие архитектурные границы нельзя нарушать.</p>
+<ul>
+  <li>System overview и context — устройство системы, внешние системы и интеграции.</li>
+  <li>Components — компоненты и ответственность каждого.</li>
+  <li>Domain boundaries — границы предметных областей.</li>
+  <li>Layers и dependency rules — слои и направления зависимостей.</li>
+  <li>Data ownership и data flows — владельцы данных и потоки.</li>
+  <li>Runtime model — процессы, воркеры, очереди.</li>
+  <li>Consistency model — транзакционность и согласованность.</li>
+  <li>Failure model — поведение при сбоях, восстановление.</li>
+  <li>Cross-cutting concerns — безопасность, логирование, observability.</li>
+  <li>References — ссылки на детальные документы и ADR.</li>
+</ul>
+<pre><code>Локальная точка:
+Angular → Tauri / Rust → MySQL
+                 ↓
+        Synchronization workers
+             BI / UP-only
+                 ↓
+Центр:        WebSync → MySQL</code></pre>
+<p>Схема компонентов — только часть документа. Важнее семантика взаимодействий:</p>
+<pre><code>## Data consistency
+- Local operations remain available offline.
+- Synchronization provides eventual consistency.
+- Financial operations use local transactions.
+- Retries must preserve idempotency.
+
+## Failure model
+Network failure must not corrupt local data.
+Interrupted synchronization must be recoverable.
+
+## Dependency rules
+Presentation → Application → Domain
+Infrastructure implements domain contracts.
+Domain must not depend on infrastructure.</code></pre>
+<p>Не перечисляйте все классы, методы, endpoints и таблицы; не пересказывайте код и не представляйте целевую архитектуру как уже реализованную. Для сложных подсистем создавайте отдельные документы. ARCHITECTURE.md описывает, как устроена система; ADR объясняет, почему.</p>
+
+<h2>5. GLOSSARY.md</h2>
+<p><strong>Назначение:</strong> формирование единого языка предметной области (Ubiquitous Language в Domain-Driven Design). Агент знает программирование, но не знает внутреннюю семантику бизнеса.</p>
+<ul>
+  <li>Бизнес-сущности, операции, события и состояния.</li>
+  <li>Роли участников, сокращения и канонические названия.</li>
+  <li>Неоднозначные термины, различия между близкими понятиями, соответствие именам в коде.</li>
+</ul>
+<pre><code># Domain glossary
+
+## Залоговый билет (Pledge Ticket)
+Документ, представляющий обязательства сторон
+по залоговой сделке.
+Code: Ticket
+
+## Тело займа (Principal)
+Основная сумма задолженности без процентов.
+
+## Бизнес-день (Business Day)
+Учётный период кассовых и финансовых операций.
+Не обязательно совпадает с календарным днём.
+Code: BusinessDay
+
+## BI synchronization
+Двусторонняя синхронизация между точкой и центром.
+
+## UP-only synchronization
+Односторонняя передача данных от точки в центр.</code></pre>
+<p>Не путайте оплату процентов и погашение тела займа, доставку и применение события, идемпотентность и отсутствие повторной доставки. Не определяйте HTTP, JSON, SQL и прочие общеизвестные понятия без специфической проектной семантики.</p>
+<table>
+  <thead><tr><th>Артефакт</th><th>Описывает</th></tr></thead>
+  <tbody><tr><td>Glossary</td><td>Термины и значения</td></tr><tr><td>Domain model</td><td>Сущности и отношения</td></tr><tr><td>Business rules</td><td>Бизнес-инварианты</td></tr><tr><td>State machines</td><td>Состояния и переходы</td></tr><tr><td>Business processes</td><td>Последовательности операций</td></tr></tbody>
+</table>
+<p>Глоссарий — только часть онтологии проекта. Остальные доменные знания можно разместить в docs/domain/.</p>
+
+<h2>6. SKILL.md</h2>
+<p><strong>Назначение:</strong> формализовать повторяемую методологию работы агента. AGENTS.md задаёт правила, Skill — процедуру. Примеры: TDD, диагностика, подготовка спецификации, архитектурное ревью, проверка миграций.</p>
+<pre><code>diagnose-bug/
+├── SKILL.md
+├── scripts/
+├── references/
+└── assets/</code></pre>
+<p>Дополнительные директории необязательны. По спецификации Agent Skills обязательны поля name и description в YAML front matter; описание должно помогать агенту определить условия применения.</p>
+<ul>
+  <li>Предварительные условия и входные данные.</li>
+  <li>Последовательность действий и точки принятия решений.</li>
+  <li>Ограничения, верификация и ожидаемый результат.</li>
+  <li>Ссылки на дополнительные материалы и исполняемые скрипты.</li>
+</ul>
+<pre><code>---
+name: diagnose-bug
+description: Diagnose complex defects when the root cause is unknown.
+---
+
+# Diagnose Bug
+
+## Workflow
+1. Establish a reproducible failure.
+2. Collect evidence.
+3. Form falsifiable hypotheses.
+4. Test hypotheses independently.
+5. Identify the root cause.
+6. Implement a minimal fix.
+7. Add a regression test.
+8. Verify the corrected behavior.
+
+## Constraints
+Do not modify production code before establishing
+sufficient diagnostic evidence.
+
+## Completion criteria
+- Root cause is documented.
+- Regression test reproduces the defect.
+- Regression test passes after the fix.</code></pre>
+<p>Не дублируйте архитектуру, постоянные инструкции и контекст конкретной задачи. Не микроменеджируйте очевидные действия модели без доказанной необходимости. Большие справочные материалы загружайте отдельно.</p>
+<p>В AGENTS.md можно закрепить обязательную активацию Skill для определённого класса задач, например при диагностике неизвестного дефекта или изменении финансовой логики. Сама методология остаётся в SKILL.md.</p>
+
+<h2>7. ADR — Architecture Decision Record</h2>
+<p><strong>Назначение:</strong> сохранять значимые архитектурные решения и основания выбора. Код показывает, что используется MySQL, но не обязательно объясняет, почему отказались от отдельного брокера сообщений.</p>
+<ul>
+  <li>Название, статус (Proposed / Accepted / Superseded), дата.</li>
+  <li>Контекст, исходная проблема и факторы выбора.</li>
+  <li>Рассмотренные альтернативы, принятое решение и обоснование.</li>
+  <li>Положительные и отрицательные последствия.</li>
+  <li>Связанные документы и условия пересмотра.</li>
+</ul>
+<pre><code># ADR-042: Database-backed synchronization queue
+Status: Proposed
+
+## Context
+Local nodes have limited hardware resources.
+Events must survive restarts.
+
+## Alternatives
+- RabbitMQ
+- Kafka
+- MySQL-backed event queue
+
+## Decision
+Use a MySQL-backed event queue.
+
+## Rationale
+No additional broker infrastructure.
+Transactional integration with local data.
+
+## Consequences
+Reduced deployment complexity.
+Additional load on MySQL and queue maintenance.
+
+## Reconsider when
+Measured throughput or latency exceeds operational limits.</code></pre>
+<p>Это иллюстративное решение, а не утверждение о существующей системе. Создавайте ADR при изменении архитектурных границ, хранения данных, надёжности, безопасности, публичных контрактов и долгосрочной сопровождаемости, а не на каждое изменение функции. При пересмотре существенного решения создавайте новый ADR, сохраняя историю старого.</p>
+
+<h2>8. PLANS.md</h2>
+<p><strong>Назначение:</strong> стандарт планирования и исполнения сложных изменений. PLANS.md задаёт правила, а конкретный execution plan описывает реализацию определённой функциональности.</p>
+<ul>
+  <li>Когда план обязателен и какова его структура.</li>
+  <li>Правила декомпозиции, зависимости и связь со спецификацией.</li>
+  <li>Порядок исполнения, критерии приёмки и проверки этапов.</li>
+  <li>Прогресс, журнал решений, риски, откат и завершение.</li>
+  <li>Архивирование завершённых планов.</li>
+</ul>
+<pre><code># Execution planning standard
+
+## When a plan is required
+- Complex features
+- Architectural changes
+- Database migrations
+- Cross-module changes
+- Significant refactoring
+
+## Required sections
+Objective, scope, non-goals, specification references,
+implementation steps, dependencies, acceptance criteria,
+verification commands, risks, rollback, progress, decisions.
+
+## Decomposition
+Each task delivers a meaningful change, references
+requirements and has verifiable acceptance criteria.
+
+## Execution
+Do not expand the approved scope.
+Validate each milestone before dependent work.
+
+## Completion
+Acceptance criteria are satisfied and evidence is recorded.</code></pre>
+<p>Для Spec-Driven Development полезно разделить этапы: спецификация → исследование и проектирование → план → задачи реализации → верификация и ревью → интеграция и актуализация документации. Основное исследование проводится до декомпозиции. Самостоятельный исследовательский этап оправдан, когда существенную неопределённость невозможно устранить при проектировании.</p>
+
+<h2>9. Hooks</h2>
+<p><strong>Назначение:</strong> автоматически запускать действия при наступлении определённых событий, не полагаясь на то, что агент вспомнит текстовую инструкцию.</p>
+<table>
+  <thead><tr><th>Событие</th><th>Действие</th></tr></thead>
+  <tbody>
+    <tr><td>SessionStart</td><td>Проверка окружения</td></tr>
+    <tr><td>PreToolUse</td><td>Проверка допустимости операции</td></tr>
+    <tr><td>PostToolUse</td><td>Проверка изменённых файлов</td></tr>
+    <tr><td>Stop</td><td>Проверка готовности результата</td></tr>
+    <tr><td>pre-commit (Git)</td><td>Быстрые проверки перед коммитом</td></tr>
+    <tr><td>pre-push (Git)</td><td>Расширенные проверки перед отправкой</td></tr>
+  </tbody>
+</table>
+<p>События и возможности блокировки зависят от клиента и его версии. Git Hooks и агентные Hooks — разные механизмы. Автоматизируйте проверку окружения, форматирование, поиск секретов, контроль опасных команд, защиту критических файлов, проверку документации и условий завершения. Например, после изменения TypeScript-файла можно запустить быстрый lint и вернуть диагностический вывод агенту.</p>
+<p>Не запускайте тяжёлые E2E после каждого редактирования, дорогостоящие LLM-ревью каждого действия или необратимые операции без разрешения. Hook должен быть быстрым, предсказуемым и давать понятную обратную связь. Для обязательных ограничений используйте также независимые механизмы защиты.</p>
+
+<h2>10. Quality Gates</h2>
+<p><strong>Назначение:</strong> программно контролировать соответствие результата требованиям. Quality Gate — условие допуска к следующему этапу, а не просто рекомендация.</p>
+<table>
+  <thead><tr><th>Категория</th><th>Инструменты и проверки</th></tr></thead>
+  <tbody>
+    <tr><td>Compilation</td><td>TypeScript, Cargo</td></tr>
+    <tr><td>Formatting</td><td>Prettier, rustfmt</td></tr>
+    <tr><td>Static analysis</td><td>ESLint, Clippy, SonarQube</td></tr>
+    <tr><td>Architecture</td><td>dependency-cruiser, архитектурные тесты</td></tr>
+    <tr><td>Unit / Integration</td><td>Vitest, Jest, Cargo test, Testcontainers</td></tr>
+    <tr><td>E2E</td><td>Playwright</td></tr>
+    <tr><td>Security</td><td>Gitleaks, Semgrep</td></tr>
+    <tr><td>Database</td><td>Миграции, ограничения, совместимость</td></tr>
+    <tr><td>Domain invariants</td><td>Специализированные бизнес-тесты</td></tr>
+    <tr><td>Documentation</td><td>Ссылки, схемы, актуальность</td></tr>
+    <tr><td>Specification</td><td>Проверки критериев приёмки</td></tr>
+  </tbody>
+</table>
+<h3>Уровни применения</h3>
+<ul>
+  <li>File Gate — форматирование и быстрый lint.</li>
+  <li>Task Gate — typecheck, unit и целевые integration tests.</li>
+  <li>Pull Request Gate — сборка, архитектура, регрессия и ревью.</li>
+  <li>Release Gate — E2E, миграции, безопасность, smoke tests.</li>
+</ul>
+<h3>Архитектурные и доменные проверки</h3>
+<table>
+  <thead><tr><th>Правило</th><th>Механизм контроля</th></tr></thead>
+  <tbody>
+    <tr><td>Domain не импортирует Infrastructure</td><td>Architecture test</td></tr>
+    <tr><td>Денежные операции атомарны</td><td>Integration tests с откатом</td></tr>
+    <tr><td>События применяются идемпотентно</td><td>Повторное применение события</td></tr>
+    <tr><td>Миграции сохраняют данные</td><td>Migration tests</td></tr>
+    <tr><td>Секреты не попадают в Git</td><td>Secret scanner</td></tr>
+    <tr><td>Документация не содержит битых ссылок</td><td>Documentation linter</td></tr>
+  </tbody>
+</table>
+<p>Одни и те же проверки должны использоваться разработчиком, агентами, Hooks и CI/CD. Например, через mise или Make можно организовать единые команды (названия условные):</p>
+<pre><code>mise run check:format
+mise run check:types
+mise run check:architecture
+mise run test:unit
+mise run test:integration
+mise run test:financial-invariants
+mise run test:sync
+mise run check:docs
+mise run quality-gates</code></pre>
+<p><strong>Hook определяет момент запуска проверки. Quality Gate определяет, удовлетворяет ли результат требованиям.</strong> Обязательные проверки закрепляйте в CI и правилах защищённых веток: локальные Hooks могут быть отключены или обойдены. Проверяйте сами gates на положительных и отрицательных примерах, чтобы исключить формальное прохождение.</p>
+
+<h2>11. Итоговая структура репозитория</h2>
+<pre><code>project/
+├── AGENTS.md
+├── CLAUDE.md
+├── ARCHITECTURE.md
+├── GLOSSARY.md
+├── PLANS.md
+├── README.md
+├── mise.toml
+├── docs/
+│   ├── architecture/
+│   │   ├── synchronization.md
+│   │   ├── persistence.md
+│   │   └── security.md
+│   ├── domain/
+│   │   ├── entities.md
+│   │   ├── business-rules.md
+│   │   └── state-machines.md
+│   ├── adr/
+│   ├── specifications/
+│   └── execution-plans/
+│       ├── active/
+│       └── completed/
+├── .agents/
+│   └── skills/
+│       ├── tdd/
+│       ├── diagnose-bug/
+│       ├── create-specification/
+│       ├── create-plan/
+│       └── code-review/
+├── .claude/
+│   ├── settings.json
+│   ├── rules/
+│   └── skills/
+├── scripts/
+│   ├── hooks/
+│   └── quality-gates/
+├── tests/
+│   ├── architecture/
+│   ├── integration/
+│   ├── invariants/
+│   └── e2e/
+├── operator/
+│   ├── AGENTS.md
+│   └── src/
+└── websync/
+    ├── AGENTS.md
+    └── src/</code></pre>
+<h3>Совместимость Codex и Claude Code</h3>
+<p>Не поддерживайте два независимых комплекта общих инструкций. В Claude Code можно использовать импорт общего файла из CLAUDE.md:</p>
+<pre><code>&#64;AGENTS.md</code></pre>
+<p>Специфические инструкции клиента храните отдельно. Механизмы обнаружения модульных инструкций, Skills и Hooks различаются; проверяйте их загрузку в используемых версиях. Общие Skills желательно поддерживать из единого источника, а не редактировать две расходящиеся копии.</p>
+
+<h2>12. Как выбрать управляющую конструкцию</h2>
+<table>
+  <thead><tr><th>Вопрос</th><th>Место хранения</th></tr></thead>
+  <tbody>
+    <tr><td>Постоянное общепроектное правило?</td><td>Корневой AGENTS.md</td></tr>
+    <tr><td>Правило конкретного модуля?</td><td>Модульный AGENTS.md</td></tr>
+    <tr><td>Устройство системы?</td><td>ARCHITECTURE.md</td></tr>
+    <tr><td>Определение бизнес-термина?</td><td>GLOSSARY.md</td></tr>
+    <tr><td>Обоснование технического решения?</td><td>ADR</td></tr>
+    <tr><td>Повторяемая методология?</td><td>SKILL.md</td></tr>
+    <tr><td>Правило планирования?</td><td>PLANS.md</td></tr>
+    <tr><td>Действие при событии?</td><td>Hook</td></tr>
+    <tr><td>Программно проверяемое требование?</td><td>Quality Gate</td></tr>
+    <tr><td>Требование конкретной функциональности?</td><td>Specification</td></tr>
+  </tbody>
+</table>
+<p>У каждого знания должен быть основной источник истины. Другие артефакты ссылаются на него или обеспечивают исполнение требования.</p>
+
+<h2>13. Основные антипаттерны</h2>
+<table>
+  <thead><tr><th>Антипаттерн</th><th>Решение</th></tr></thead>
+  <tbody>
+    <tr><td>Монолитный AGENTS.md на тысячу строк</td><td>Разделение контекста</td></tr>
+    <tr><td>Дублирование инструкций</td><td>Иерархия и единый источник истины</td></tr>
+    <tr><td>Чтение всей документации перед каждой задачей</td><td>Progressive Disclosure</td></tr>
+    <tr><td>Документация пересказывает код</td><td>Описание неочевидной семантики</td></tr>
+    <tr><td>Устаревшая архитектура</td><td>Актуализация при изменениях</td></tr>
+    <tr><td>Skills на каждое действие</td><td>Только полезные повторяемые процедуры</td></tr>
+    <tr><td>ADR без обоснования</td><td>Контекст, альтернативы, последствия</td></tr>
+    <tr><td>План без критериев приёмки</td><td>Верифицируемая декомпозиция</td></tr>
+    <tr><td>Запреты только в промптах</td><td>Программные ограничения</td></tr>
+    <tr><td>Формальное прохождение тестов</td><td>Проверка реальных инвариантов</td></tr>
+    <tr><td>Разработка прямо в основной ветке</td><td>Feature branches и обязательный PR Gate</td></tr>
+  </tbody>
+</table>
+
+<h2>14. Первоисточники</h2>
+<ul>
+  <li><a href="https://openai.com/ru-RU/index/harness-engineering/">OpenAI — Harness Engineering (на русском)</a>: организация Harness и базы знаний.</li>
+  <li><a href="https://developers.openai.com/codex/guides/agents-md">OpenAI — AGENTS.md</a>: иерархия инструкций.</li>
+  <li><a href="https://developers.openai.com/cookbook/articles/codex_exec_plans">OpenAI — Using PLANS.md</a>: долгосрочное планирование.</li>
+  <li><a href="https://developers.openai.com/codex/hooks">OpenAI — Codex Hooks</a>: события и автоматизация.</li>
+  <li><a href="https://code.claude.com/docs/en/best-practices">Anthropic — Best Practices</a>: инженерные практики.</li>
+  <li><a href="https://code.claude.com/docs/en/memory">Anthropic — Project Memory</a>: проектные инструкции.</li>
+  <li><a href="https://code.claude.com/docs/en/hooks">Anthropic — Hooks</a>: автоматизация.</li>
+  <li><a href="https://agentskills.io/specification">Agent Skills — Specification</a>: формат SKILL.md.</li>
+  <li><a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions.html">Michael Nygard — Documenting Architecture Decisions</a>: методология ADR.</li>
+</ul>
+
+<h2>15. Последовательность внедрения</h2>
+<ol>
+  <li>Аудит корневых и модульных AGENTS.md, удаление дублей.</li>
+  <li>Формирование базы знаний: архитектура, глоссарий, доменная документация.</li>
+  <li>Фиксация значимых архитектурных решений.</li>
+  <li>Аудит PLANS.md, спецификаций и декомпозиции задач.</li>
+  <li>Проверка назначения, активации и пересечения Skills.</li>
+  <li>Перенос проверяемых требований в Quality Gates и Hooks.</li>
+  <li>Контроль актуальности документации и эффективности Harness.</li>
+</ol>
+<p>Документация формирует знания агента. Инструкции задают ограничения. Skills формируют компетенции. Спецификации определяют результат. Планы организуют исполнение. Hooks автоматизируют действия. Quality Gates обеспечивают контроль.</p>
+<p><strong>Чем больше критических требований перенесено из текстовых инструкций в исполняемые проверки, тем меньше качество разработки зависит от конкретной модели.</strong></p>

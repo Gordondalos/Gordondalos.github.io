@@ -16,7 +16,7 @@ export const automationIllustration = {
 export const methodMapTopics: readonly MethodMapTopic[] = [
   { id: 'introduction', section: 'guides', title: 'Введение' },
   { id: 'harness', section: 'guides', title: 'Харнес' },
-  { id: 'agents-md', section: 'guides', title: 'AGENTS.md' },
+  { id: 'agents-md', section: 'guides', title: 'Управляющие конструкции' },
   { id: 'antislop', section: 'guides', title: 'Антислоп' },
   { id: 'token-budget', section: 'guides', title: 'Управление расходом токенов' },
   { id: 'methodology-introduction', section: 'methodology', title: 'Введение' },
