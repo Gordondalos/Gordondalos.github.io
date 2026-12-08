@@ -1,0 +1,182 @@
+:host {
+  display: block;
+}
+
+.harness-guide {
+  --paper: #fff;
+  --ink-soft: #455365;
+  --stroke: #dce2ea;
+  --diagram: #f3f6fa;
+  --signal: #076a58;
+  --signal-soft: #e4f4ee;
+  max-width: 46rem;
+  container: harness / inline-size;
+}
+
+.harness-guide,
+.harness-guide [id] {
+  scroll-margin-top: calc(var(--header-height, 4rem) + 1rem);
+}
+
+.harness-guide code {
+  overflow-wrap: anywhere;
+  font: 0.88em var(--mono);
+}
+
+.harness-starter {
+  padding: clamp(1.25rem, 4.5cqi, 3.5rem);
+  border-radius: 0.9rem;
+}
+
+.harness-source,
+.harness-figure figcaption {
+  font: 600 0.75rem/1.4 var(--mono);
+  letter-spacing: 0.035em;
+}
+
+.harness-intro p {
+  max-width: 64ch;
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.harness-byline {
+  font-size: 0.88rem;
+  text-underline-offset: 0.2em;
+}
+
+.harness-guide a:focus-visible,
+.harness-guide summary:focus-visible {
+  outline-color: var(--signal);
+}
+
+.harness-index {
+  padding-block: clamp(1.5rem, 3cqi, 2.1rem);
+}
+
+.harness-index h2 {
+  font-size: 1.42rem;
+}
+
+.harness-index ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.4rem;
+  margin: 0.65rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.harness-index li a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--stroke);
+  font-size: 0.91rem;
+  text-decoration: none;
+}
+
+.harness-index a:hover {
+  color: var(--signal);
+  text-decoration: underline;
+}
+
+.harness-index span {
+  color: var(--signal);
+  font: 0.75rem var(--mono);
+}
+
+.harness-index-end {
+  color: var(--signal);
+  font-size: 0.91rem;
+  text-underline-offset: 0.2em;
+}
+
+.harness-lesson {
+  padding-block: clamp(1.65rem, 4cqi, 3.1rem);
+  border-top: 1px solid var(--stroke);
+}
+
+.harness-lesson:focus-visible {
+  outline: none;
+  border-top-color: var(--signal);
+  box-shadow: 0 -1px var(--signal);
+}
+
+.harness-lesson h2 {
+  margin-block: 0.43rem 0.85rem;
+  font-size: clamp(1.65rem, 3.4cqi, 2.55rem);
+  text-wrap: balance;
+}
+
+.harness-source {
+  color: var(--signal);
+  text-decoration-color: #91b9ad;
+  text-underline-offset: 0.2em;
+}
+
+.harness-source:hover {
+  text-decoration-color: currentColor;
+}
+
+.harness-lesson > p {
+  max-width: 69ch;
+  margin-block: 0.8rem;
+  font-size: clamp(1rem, 1.6cqi, 1.1rem);
+  line-height: 1.68;
+}
+
+.harness-figure {
+  display: grid;
+  gap: 0.62rem;
+  margin: 1.3rem 0;
+}
+
+.harness-figure figcaption {
+  color: var(--signal);
+}
+
+.harness-starter > p {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.harness-lesson details {
+  border-block: 1px solid var(--stroke);
+}
+
+.harness-lesson summary {
+  padding: 0.5rem 0.55rem;
+  color: var(--signal);
+  font-size: 0.83rem;
+}
+
+.harness-lesson details dl {
+  padding-inline: 0.55rem;
+}
+
+.harness-starter {
+  display: grid;
+  gap: 0.95rem;
+  border: 1px solid #b1d3c7;
+  background: var(--signal-soft);
+}
+
+.harness-footer {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  font-size: 0.83rem;
+  text-align: right;
+}
+
+.harness-footer a {
+  text-underline-offset: 0.22em;
+}
+
+@container harness (max-width: 37rem) {
+  .harness-index ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

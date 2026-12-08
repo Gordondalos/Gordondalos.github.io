@@ -1,0 +1,220 @@
+.harness-flow,
+.harness-gates,
+.harness-checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.harness-flow {
+  display: flex;
+  gap: 1rem;
+}
+
+.harness-flow li,
+.harness-node {
+  min-width: 0;
+  padding: 0.58rem 0.62rem;
+  border: 1px solid var(--stroke);
+  border-radius: 0.4rem;
+  background: var(--diagram);
+  overflow-wrap: anywhere;
+}
+
+.harness-flow li {
+  position: relative;
+  flex: 1;
+}
+
+.harness-flow li + li::before {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 1rem;
+  color: var(--signal);
+  font-size: 0.85rem;
+  line-height: 1;
+  text-align: center;
+  content: '→' / '';
+  transform: translateY(-50%);
+}
+
+.harness-flow strong,
+.harness-flow span,
+.harness-node strong,
+.harness-node span {
+  display: block;
+}
+
+.harness-flow strong,
+.harness-node strong {
+  font-size: 0.91rem;
+  line-height: 1.22;
+}
+
+.harness-flow span,
+.harness-node span {
+  margin-top: 0.2rem;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.28;
+}
+
+.harness-branch {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.harness-rows,
+.harness-scope dl {
+  margin: 0;
+}
+
+.harness-rows > div,
+.harness-scope dl > div,
+.harness-checks li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 0.45rem;
+  padding-block: 0.35rem;
+  border-top: 1px solid var(--stroke);
+  font-size: 0.83rem;
+  line-height: 1.38;
+}
+
+.harness-rows dd,
+.harness-scope dd,
+.harness-checks span,
+.harness-gates span {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.harness-gates,
+.harness-checks,
+.harness-scope {
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.4rem;
+  background: var(--diagram);
+}
+
+.harness-scope dl > div:first-child,
+.harness-checks li:first-child {
+  border-top: 0;
+}
+
+.harness-tree > .harness-node {
+  text-align: center;
+}
+
+.harness-branches {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.45rem;
+}
+
+.harness-tree .harness-branches {
+  margin-top: 0.7rem;
+}
+
+.harness-tree .harness-branches::before {
+  position: absolute;
+  inset: -0.7rem 25% auto;
+  height: 0.7rem;
+  background:
+    linear-gradient(var(--signal), var(--signal)) center top / 1px 55%,
+    linear-gradient(var(--signal), var(--signal)) center 55% / 100% 1px,
+    linear-gradient(var(--signal), var(--signal)) left bottom / 1px 45%,
+    linear-gradient(var(--signal), var(--signal)) right bottom / 1px 45%;
+  background-repeat: no-repeat;
+  content: '';
+}
+
+.harness-routing .harness-branches::before {
+  inset-inline: 16.67%;
+  background:
+    linear-gradient(var(--signal), var(--signal)) center / 1px 100%,
+    linear-gradient(var(--signal), var(--signal)) center 55% / 100% 1px,
+    linear-gradient(var(--signal), var(--signal)) left bottom / 1px 45%,
+    linear-gradient(var(--signal), var(--signal)) right bottom / 1px 45%;
+  background-repeat: no-repeat;
+}
+
+.harness-scope {
+  padding-top: 0.6rem;
+}
+
+.harness-wip {
+  display: inline-block;
+  padding: 0.23rem 0.48rem;
+  border-radius: 0.25rem;
+  color: var(--signal);
+  background: var(--signal-soft);
+  font: 650 0.82rem var(--mono);
+}
+
+.harness-guide .harness-positive {
+  border-color: #a6cdbf;
+  background: var(--signal-soft);
+}
+
+.harness-lesson .harness-branch {
+  color: var(--signal);
+  font-size: 0.8rem;
+}
+
+.harness-gates {
+  counter-reset: gate;
+}
+
+.harness-gates li {
+  display: grid;
+  grid-template-columns: 1.35rem minmax(0, 0.45fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 0.45rem;
+  padding-block: 0.32rem;
+  font-size: 0.83rem;
+  line-height: 1.38;
+  counter-increment: gate;
+}
+
+.harness-gates li::before {
+  border: 1px solid #a6cdbf;
+  border-radius: 50%;
+  color: var(--signal);
+  background: var(--signal-soft);
+  font: 650 0.73rem/1.2rem var(--mono);
+  text-align: center;
+  content: counter(gate) / '';
+}
+
+.harness-observation .harness-node:first-child {
+  border-top: 2px solid #8ca7ce;
+}
+
+.harness-observation .harness-node:last-child {
+  border-top: 2px solid #a6cdbf;
+}
+
+.harness-starter .harness-flow li {
+  background: var(--paper);
+}
+
+@container harness (max-width: 28rem) {
+  .harness-flow {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .harness-flow li + li::before {
+    top: auto;
+    bottom: 100%;
+    left: 0.55rem;
+    content: '↓' / '';
+    transform: none;
+  }
+}

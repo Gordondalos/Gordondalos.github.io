@@ -1,4 +1,5 @@
 import { Component, type Type } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import type { MethodTopicSection } from '../method-map-topics';
 
 @Component({
@@ -8,7 +9,14 @@ import type { MethodTopicSection } from '../method-map-topics';
 class MethodGuidesIntroduction {}
 
 @Component({
+  imports: [RouterLink],
   selector: 'app-method-guides-harness',
+  styleUrls: [
+    './guides/harness.css',
+    './guides/harness-diagrams.css',
+    './guides/harness-note.css',
+    './guides/harness-trees.css',
+  ],
   templateUrl: './guides/harness.html',
 })
 class MethodGuidesHarness {}

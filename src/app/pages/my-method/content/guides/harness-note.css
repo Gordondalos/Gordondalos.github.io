@@ -1,0 +1,142 @@
+.harness-author-note {
+  margin-block: 1.5rem;
+  padding-block: 1.15rem;
+  border-block: 1px solid var(--stroke);
+  border-top-color: var(--signal);
+  line-height: 1.6;
+}
+
+.harness-author-note h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.harness-note-byline {
+  margin-top: 0.25rem;
+  color: var(--signal);
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+.harness-author-note h4 {
+  margin: 1rem 0 0.15rem;
+  font-size: 1.08rem;
+}
+
+.harness-note-subheading {
+  margin: 1.05rem 0 0.25rem;
+  font-size: 1rem;
+}
+
+.harness-author-note > ul {
+  margin: 0.45rem 0;
+  padding-inline-start: 1.25rem;
+}
+
+.harness-author-note > ul li + li {
+  margin-top: 0.2rem;
+}
+
+.harness-map {
+  --map-link: clamp(0.68rem, 4.5cqi, 2.35rem);
+  --map-join: 1.45rem;
+  --map-port-height: 2.25rem;
+  --tree-gap: 1.1rem;
+  --tree-tail: 0px;
+  display: grid;
+  gap: var(--map-join);
+  padding: clamp(0.62rem, 3cqi, 1.4rem);
+  border-radius: 0.65rem;
+  background: var(--diagram);
+}
+
+.harness-map-flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: calc(var(--map-link) * 2);
+}
+
+.harness-map-flow::before {
+  position: absolute;
+  top: calc(-0.5 * var(--map-join));
+  bottom: 50%;
+  left: 50%;
+  border-left: 1px solid var(--signal);
+  content: '';
+}
+
+.harness-map-feedback,
+.harness-map-port,
+.harness-map-core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0.42rem 0.3rem;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: clamp(0.82rem, 2.4cqi, 1rem);
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.harness-map-port {
+  width: min(100%, 14rem);
+  min-height: var(--map-port-height);
+  justify-self: end;
+  border-color: #a6cdbf;
+  font-weight: 750;
+}
+
+.harness-map-port::after {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  display: grid;
+  width: 0.75rem;
+  height: calc(var(--tree-gap) + var(--tree-tail) + 1px);
+  place-items: end center;
+  color: var(--signal);
+  background: linear-gradient(var(--signal), var(--signal)) center top / 1px calc(100% - 0.35rem)
+    no-repeat;
+  font-size: 0.9rem;
+  line-height: 0.55rem;
+  content: '↓' / '';
+  transform: translateX(-50%);
+}
+
+.harness-map-core {
+  min-height: 4.3rem;
+  border-color: #a6cdbf;
+  background: var(--signal-soft);
+  color: var(--signal);
+  font-size: clamp(1rem, 3cqi, 1.35rem);
+}
+
+.harness-map-arrow {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: var(--map-link);
+  border-top: 1px solid var(--signal);
+}
+
+.harness-map-arrow::after {
+  position: absolute;
+  inset: -0.23rem 0.06rem auto auto;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-block-start: 1px solid var(--signal);
+  border-inline-end: 1px solid var(--signal);
+  content: '';
+  transform: rotate(45deg);
+}
+
+.harness-map-core .harness-map-arrow {
+  right: 100%;
+  left: auto;
+}

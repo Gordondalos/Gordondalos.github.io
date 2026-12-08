@@ -1,7 +1,1086 @@
-<h1>Харнес</h1>
+<div class="harness-guide" id="harness-top">
+  <header class="harness-intro">
+    <h1>Харнес</h1>
+    <p>
+      Как сделать работу ИИ-агента воспроизводимой. Харнес даёт агенту рабочую среду и инструменты,
+      сохраняет прогресс и помогает проверить результат.
+    </p>
+    <p class="harness-byline">
+      По 14 лекциям WalkingLabs.
+      <a href="https://walkinglabs.github.io/learn-harness-engineering/ru/">
+        Открыть курс Learn Harness Engineering на русском
+      </a>
+    </p>
+  </header>
 
-<p class="method-lead">
-  Инструменты, рабочая среда и проверочные команды, на которые опирается агент.
-</p>
+  <nav class="harness-index" aria-label="Оглавление статьи">
+    <h2>Оглавление</h2>
+    <ol role="list">
+      <li>
+        <a [routerLink]="[]" fragment="harness-01"
+          ><span aria-hidden="true">01</span> Почему модели ошибаются</a
+        >
+      </li>
+      <li>
+        <a [routerLink]="[]" fragment="harness-02"
+          ><span aria-hidden="true">02</span> Пять частей харнеса</a
+        >
+      </li>
+      <li>
+        <a [routerLink]="[]" fragment="harness-03"
+          ><span aria-hidden="true">03</span> Репозиторий как источник знаний</a
+        >
+      </li>
+      <li>
+        <a [routerLink]="[]" fragment="harness-04"
+          ><span aria-hidden="true">04</span> Структура инструкций</a
+        >
+      </li>
+      <li>
+        <a [routerLink]="[]" fragment="harness-05"
+          ><span aria-hidden="true">05</span> Контекст между сессиями</a
+        >
+      </li>
+      <li>
+        <a [routerLink]="[]" fragment="harness-06"
+          ><span aria-hidden="true">06</span> Подготовка проекта к сессии</a
+        >
+      </li>
+      <li>
+        <a [routerLink]="[]" fragment="harness-07"
+          ><span aria-hidden="true">07</span> Границы задачи и WIP = 1</a
+        >
+      </li>
+      <li>
+        <a [routerLink]="[]" fragment="harness-08"
+          ><span aria-hidden="true">08</span> Список фич и статусы</a
+        >
+      </li>
+      <li>
+        <a [routerLink]="[]" fragment="harness-09"
+          ><span aria-hidden="true">09</span> Три уровня готовности</a
+        >
+      </li>
+      <li>
+        <a [routerLink]="[]" fragment="harness-10"
+          ><span aria-hidden="true">10</span> Сквозная проверка</a
+        >
+      </li>
+      <li>
+        <a [routerLink]="[]" fragment="harness-11"
+          ><span aria-hidden="true">11</span> Наблюдаемость прогона</a
+        >
+      </li>
+      <li>
+        <a [routerLink]="[]" fragment="harness-12"
+          ><span aria-hidden="true">12</span> Завершение и передача сессии</a
+        >
+      </li>
+      <li>
+        <a [routerLink]="[]" fragment="harness-13"
+          ><span aria-hidden="true">13</span> Цикл с условием остановки</a
+        >
+      </li>
+      <li>
+        <a [routerLink]="[]" fragment="harness-14"
+          ><span aria-hidden="true">14</span> Граф с явными развилками</a
+        >
+      </li>
+    </ol>
+    <a class="harness-index-end" [routerLink]="[]" fragment="harness-start"
+      >С чего начать в своём проекте <span aria-hidden="true">↓</span></a
+    >
+  </nav>
 
-<!-- Добавляйте текст страницы сюда. -->
+  <section class="harness-lesson" id="harness-01" tabindex="-1" aria-labelledby="harness-01-title">
+    <a
+      class="harness-source"
+      href="https://walkinglabs.github.io/learn-harness-engineering/ru/lectures/lecture-01-why-capable-agents-still-fail/"
+      >Лекция 01 · источник <span aria-hidden="true">↗</span></a
+    >
+    <h2 id="harness-01-title">Почему сильная модель всё равно ошибается</h2>
+    <p>
+      Представьте, что вы просите агента добавить восстановление пароля. В проекте уже есть почтовый
+      сервис, тестовый ящик и принятый способ показывать ошибки в форме. Агенту достаётся одна
+      строка. Он может написать вполне рабочий код и при этом подключить другой способ отправки
+      почты или пропустить проверку просроченной ссылки.
+    </p>
+    <p>
+      Сначала разберите, в какой момент результат разошёлся с ожиданием. У агента могло не быть
+      требования, команды запуска или возможности увидеть реальное поведение приложения. Эти причины
+      требуют разных исправлений.
+    </p>
+    <figure class="harness-figure">
+      <figcaption>Где искать причину неудачного прогона</figcaption>
+      <dl class="harness-rows">
+        <div>
+          <dt>Угадал поведение</dt>
+          <dd>Уточните требования</dd>
+        </div>
+        <div>
+          <dt>Обошёл правило проекта</dt>
+          <dd>Дайте ссылку на правило</dd>
+        </div>
+        <div>
+          <dt>Не смог запустить проект</dt>
+          <dd>Воспроизведите окружение</dd>
+        </div>
+        <div>
+          <dt>Сдал без доказательств</dt>
+          <dd>Добавьте команду проверки</dd>
+        </div>
+        <div>
+          <dt>Начал заново</dt>
+          <dd>Сохраняйте прогресс</dd>
+        </div>
+      </dl>
+    </figure>
+    <p>
+      Чтобы понять, повлияло ли изменение, повторите задачу той же моделью на сопоставимом исходном
+      коде. Если новый маршрут по документации помог найти почтовый сервис, проверьте, дошла ли
+      следующая сессия до работающего сценария и чем она это подтвердила.
+    </p>
+  </section>
+
+  <section class="harness-lesson" id="harness-02" tabindex="-1" aria-labelledby="harness-02-title">
+    <a
+      class="harness-source"
+      href="https://walkinglabs.github.io/learn-harness-engineering/ru/lectures/lecture-02-what-a-harness-actually-is/"
+      >Лекция 02 · источник <span aria-hidden="true">↗</span></a
+    >
+    <h2 id="harness-02-title">Из чего состоит харнес</h2>
+    <p>
+      Харнес собирает всё, чем агент пользуется во время работы. Инструкции объясняют правила
+      проекта, инструменты дают возможность читать код, запускать команды и открывать приложение.
+      Среда определяет, какие версии зависимостей и сервисов поднимутся на машине агента.
+    </p>
+    <aside
+      class="harness-author-note"
+      id="harness-author-note"
+      aria-labelledby="harness-author-note-title"
+    >
+      <h3 id="harness-author-note-title">Примечание автора</h3>
+      <p class="harness-note-byline">Евгений Бондаренко</p>
+
+      <figure class="harness-figure">
+        <figcaption>Из чего складывается харнес</figcaption>
+        <div class="harness-map">
+          <ul class="harness-map-expanded" role="list">
+            <li>
+              <div class="harness-detail-tree">
+                <p class="harness-detail-title">Управляющие конструкции</p>
+                <ul class="harness-detail-branches" role="list">
+                  <li>
+                    <strong>Вход и правила</strong>
+                    <ul role="list">
+                      <li><code>README.md</code><span>Обзор и быстрый старт</span></li>
+                      <li>
+                        <code>AGENTS.md</code> / <code>CLAUDE.md</code><span>Общие инструкции</span>
+                      </li>
+                      <li><code>AGENTS.md</code><span>Правила конкретного модуля</span></li>
+                      <li>Правила написания кода<span>Стиль и соглашения</span></li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Знания о системе</strong>
+                    <ul role="list">
+                      <li><code>ARCHITECTURE.md</code><span>Компоненты и границы</span></li>
+                      <li><code>GLOSSARY.md</code><span>Термины и значения</span></li>
+                      <li>ADR<span>Почему принято решение</span></li>
+                      <li>
+                        <code>docs/domain/</code
+                        ><span>Модель, бизнес-правила, состояния и процессы</span>
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Работа над задачей</strong>
+                    <ul role="list">
+                      <li>Спецификация<span>Требования к результату</span></li>
+                      <li><code>PLANS.md</code><span>Правила планирования</span></li>
+                      <li><code>SKILL.md</code><span>Повторяемые процедуры</span></li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Исполнение правил</strong>
+                    <ul role="list">
+                      <li>Hooks<span>Когда запустить действие</span></li>
+                      <li>Quality Gates<span>Условия приёмки результата</span></li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+              <strong class="harness-map-port">
+                Инструкции<span class="harness-map-arrow" aria-hidden="true"></span>
+              </strong>
+            </li>
+            <li class="harness-tools-branch">
+              <div class="harness-detail-tree">
+                <p class="harness-detail-title">Что доступно агенту</p>
+                <ul class="harness-tool-list" role="list">
+                  <li>Файлы и поиск</li>
+                  <li>Терминал</li>
+                  <li>Git</li>
+                  <li>Браузер и DevTools</li>
+                  <li>HTTP-клиент</li>
+                  <li>Доступ к тестовой базе</li>
+                  <li>Раннер тестов</li>
+                  <li>ESLint</li>
+                  <li>SonarQube</li>
+                  <li>Просмотр логов и трасс</li>
+                  <li>Отчёты CI</li>
+                  <li>MCP-серверы</li>
+                  <li>Скиллы</li>
+                </ul>
+              </div>
+              <strong class="harness-map-port">
+                Инструменты<span class="harness-map-arrow" aria-hidden="true"></span>
+              </strong>
+            </li>
+            <li class="harness-environment-branch">
+              <div class="harness-detail-tree">
+                <p class="harness-detail-title">Контуры и инфраструктура</p>
+                <ul class="harness-material-list" role="list">
+                  <li>
+                    <strong>MCP-сервер</strong>
+                    <span>Адрес или команда запуска, профиль подключения</span>
+                  </li>
+                  <li>
+                    <strong>Тестовый контур</strong>
+                    <span
+                      >Локально, по SSH или через шлюз. Тестовая учётная запись и где получить
+                      доступ</span
+                    >
+                  </li>
+                  <li>
+                    <strong>Продовый контур</strong>
+                    <span>Локально, по SSH или через шлюз. Роли, права и где получить доступ</span>
+                  </li>
+                  <li>
+                    <strong>Машина агентов</strong>
+                    <span>Где запускаются агенты и чем управляются задачи, например Orca</span>
+                  </li>
+                </ul>
+              </div>
+              <strong class="harness-map-port">
+                Среда<span class="harness-map-arrow" aria-hidden="true"></span>
+              </strong>
+            </li>
+            <li class="harness-state-branch" id="harness-state-diagram">
+              <div class="harness-detail-tree">
+                <p class="harness-detail-title">Контекст проекта и текущая работа</p>
+                <ul class="harness-material-list" role="list">
+                  <li>
+                    <strong>Документация</strong>
+                    <span>Карта материалов и актуальные описания проекта</span>
+                  </li>
+                  <li>
+                    <strong>Папка спецификаций в работе</strong>
+                    <span>
+                      <code>docs/specifications/</code> ·
+                      <a routerLink="/my-method/guides/agents-md" fragment="repository-structure">
+                        Итоговая структура репозитория
+                      </a>
+                    </span>
+                  </li>
+                  <li>
+                    <strong>ADR</strong>
+                    <span>Принятые архитектурные решения и их причины</span>
+                  </li>
+                  <li>
+                    <strong>Скиллы</strong>
+                    <span>Действующие процедуры для повторяемых задач</span>
+                  </li>
+                  <li>
+                    <strong><code>README.md</code></strong>
+                    <span>Назначение проекта и быстрый старт</span>
+                  </li>
+                </ul>
+              </div>
+              <strong class="harness-map-port">
+                Состояние<span class="harness-map-arrow" aria-hidden="true"></span>
+              </strong>
+            </li>
+          </ul>
+          <div class="harness-map-flow">
+            <strong class="harness-map-feedback">
+              Обратная связь<span class="harness-map-arrow" aria-hidden="true"></span>
+            </strong>
+            <strong class="harness-map-core">
+              Харнес<span class="harness-map-arrow" aria-hidden="true"></span>
+            </strong>
+          </div>
+        </div>
+      </figure>
+
+      <h4>Инструкции</h4>
+      <p>
+        <code>README.md</code> знакомит с проектом и помогает его запустить.
+        <code>AGENTS.md</code> даёт агенту правила работы и ссылки на архитектуру, глоссарий,
+        решения и процедуры. У Claude Code проектные инструкции могут быть в <code>CLAUDE.md</code>,
+        у GitHub Copilot — в <code>.github/copilot-instructions.md</code>. Правила написания кода
+        задают соглашения, а Hooks и Quality Gates помогают выполнять и проверять требования.
+        Смотрите подробнее в
+        <a routerLink="/my-method/guides/agents-md">Управляющие конструкции</a>.
+      </p>
+
+      <h4 id="harness-tools">Инструменты</h4>
+      <p>
+        Подключайте агенту инструменты, с которыми он сможет выполнить задачу и проверить свою
+        работу.
+      </p>
+      <ul id="harness-web-tools">
+        <li>
+          <strong>Код и команды.</strong> Доступ к файлам и поиску по репозиторию, терминал для
+          команд, Git для истории и сравнения изменений. В веб-проекте Prettier форматирует код,
+          ESLint с <code>typescript-eslint</code> проверяет правила TypeScript, а <code>tsc</code>
+          проверяет типы. Для шаблонов Angular можно подключить Angular ESLint. TSLint встречается в
+          старых проектах, его репозиторий архивирован.
+          <a href="https://github.com/palantir/tslint">Репозиторий TSLint</a>.
+        </li>
+        <li>
+          <strong>Приложение.</strong> Браузер и DevTools помогают пройти сценарий и увидеть ошибки,
+          а HTTP-клиент — отправить запрос к API и прочитать ответ. Playwright и WebdriverIO
+          автоматизируют сквозные сценарии в браузере, например от формы восстановления до входа с
+          новым паролем. <a href="https://playwright.dev/docs/intro">Playwright</a> ·
+          <a href="https://webdriver.io/docs/gettingstarted/">WebdriverIO</a>.
+        </li>
+        <li>
+          <strong>Доступ к тестовой базе.</strong> Агент может выполнить SQL-запрос на чтение.
+          Например, проверить, появилась ли в таблице запись о запросе на восстановление пароля. Для
+          этого подойдёт консольная утилита или подключённый инструмент для работы с базой.
+        </li>
+        <li>
+          <strong>Проверка и диагностика.</strong> Раннер для запуска тестов, просмотр логов и
+          трассировки, доступ к статусам и отчётам CI.
+        </li>
+        <li>
+          <strong>SonarQube.</strong> Собирает результаты статического анализа, принимает отчёт о
+          покрытии и показывает, выполнены ли условия Quality Gate. Дайте агенту доступ к отчёту и
+          штатной команде сканирования проекта.
+          <a
+            href="https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/test-coverage/javascript-typescript-test-coverage"
+          >
+            Документация SonarQube </a
+          >.
+        </li>
+        <li>
+          <strong>MCP-серверы.</strong> Подключают к агенту инструменты внешних систем. Через них
+          он, например, читает задачи в трекере, ищет документы или выполняет запросы к тестовой
+          базе, если сервер предоставляет такую возможность.
+        </li>
+        <li>
+          <strong>Скиллы.</strong> В <code>SKILL.md</code> описывают повторяемую процедуру и
+          инструменты, которые нужны на каждом шаге. Например, скилл диагностики подсказывает
+          прочитать задачу через MCP, воспроизвести сбой в браузере и сверить шаг с логами.
+        </li>
+      </ul>
+
+      <h4 id="harness-environment">Среда</h4>
+      <p>
+        Где выполняются команды. Сюда входят версии рантаймов, зависимости, настройки и запущенные
+        сервисы, например тестовая база и почтовый ящик. Из <code>AGENTS.md</code> дайте прямую
+        ссылку на инструкцию, где агент найдёт рабочую копию и выберет готовый стенд для своей
+        задачи.
+        <a href="/examples/harness/environments.md" download="environments.md"
+          >Скачать пример инструкции «Рабочие окружения»</a
+        >.
+      </p>
+      <ul>
+        <li>
+          <strong>Где писать код.</strong> Репозиторий, ветка или worktree задачи и каталоги
+          интерфейса и сервера. Если общий стенд запускается из другой рабочей копии, укажите её
+          отдельно.
+        </li>
+        <li>
+          <strong>Где тестировать.</strong> Для каждого готового стенда запишите профиль запуска,
+          адрес приложения, привязанную тестовую базу и допустимые проверки. Агент выбирает
+          существующий профиль и сверяет имя базы перед первым тестом. Если нужного стенда нет или
+          он недоступен, агент сообщает об этом, а создание среды согласует с владельцем.
+        </li>
+        <li>
+          <strong>Где смотреть production-логи.</strong> Укажите ссылку на журнал или дашборд,
+          название сервиса, фильтр окружения и поле для поиска по ID запроса.
+        </li>
+        <li>
+          <strong>Где брать MCP и доступ к базам.</strong> Дайте ссылку на реестр MCP-серверов,
+          перечислите доступные им окружения и инструменты. Для базы укажите имя или роль учётной
+          записи на чтение, область доступа, владельца и ссылку на получение доступа. Пароли и
+          токены остаются в хранилище секретов.
+        </li>
+      </ul>
+      <p>
+        Если сквозной тест использует два экземпляра приложения, укажите в инструкции оба профиля
+        запуска и базу каждого экземпляра. Агент сможет выбрать нужную пару из реестра готовых
+        окружений.
+      </p>
+      <p>Команды и версии окружения удобно держать рядом с этой инструкцией.</p>
+      <ul>
+        <li>
+          <code>Makefile</code> даёт общие команды проекта, например <code>make setup</code> и
+          <code>make test</code>.
+        </li>
+        <li>
+          <strong>npm</strong> устанавливает зависимости по <code>package-lock.json</code> через
+          <code>npm ci</code> и запускает скрипты, описанные в <code>package.json</code>.
+        </li>
+        <li>
+          <strong>mise</strong> задаёт в <code>mise.toml</code> версии инструментов, переменные
+          окружения и задачи проекта.
+        </li>
+      </ul>
+
+      <h4 id="harness-state">Состояние</h4>
+      <p>
+        У WalkingLabs состояние — это прогресс, который переживает смену сессии. Агенту нужно
+        восстановить, что сделано, что в работе и что заблокировано. У Anthropic эту роль выполняют
+        список фич и журнал прогресса. Git даёт точку восстановления кода и связывает результаты
+        проверок с конкретной ревизией.
+        <a
+          href="https://walkinglabs.github.io/learn-harness-engineering/ru/lectures/lecture-05-why-long-running-tasks-lose-continuity/"
+          >Лекция WalkingLabs о непрерывности сессий</a
+        >
+        ·
+        <a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
+          >Практика Anthropic</a
+        >.
+      </p>
+
+      <h5 class="harness-note-subheading">Где посмотреть, что происходит с задачей</h5>
+      <ul>
+        <li>
+          <strong>Что должно получиться.</strong> Активная
+          <a routerLink="/my-method/guides/agents-md" fragment="specifications">спецификация</a>
+          задаёт ожидаемое поведение и критерии приёмки. Рабочий
+          <a routerLink="/my-method/guides/agents-md" fragment="plans">план исполнения</a> хранит
+          текущий этап, принятые решения и оставшиеся шаги.
+        </li>
+        <li>
+          <strong>Что уже произошло.</strong> В списке задач или фич виден статус, а в
+          <code>PROGRESS.md</code> остаются выполненные шаги, блокеры и следующее действие. Если
+          канонический статус живёт в трекере, достаточно ссылки на задачу из журнала.
+        </li>
+        <li>
+          <strong>Чем это подтверждено.</strong> Запись о прогоне связывает результат с командой,
+          ревизией, тестовым стендом и отчётом. По ней следующая сессия понимает, какие критерии уже
+          проверили и какую проверку нужно повторить.
+        </li>
+      </ul>
+      <p>
+        Например, почта для восстановления доступа пришла в тестовый ящик, а сквозной вход с новым
+        паролем ещё не проверен. В статусе остаётся «в работе», в журнале — ссылка на прошедший
+        прогон доставки и следующий шаг из активной спецификации.
+      </p>
+
+      <h5 class="harness-note-subheading">Как восстановить контекст проекта</h5>
+      <p>
+        К началу работы агенту также нужна актуальная картина проекта. OpenAI описывает такой подход
+        через версионируемую базу знаний, где рядом доступны документация, активные и завершённые
+        планы, журнал решений и технический долг.
+        <a
+          href="https://openai.com/index/harness-engineering/#we-made-repository-knowledge-the-system-of-record"
+          >Harness Engineering · OpenAI</a
+        >.
+      </p>
+      <ul>
+        <li>
+          <a routerLink="/my-method/guides/agents-md" fragment="documentation-map"
+            >Карта документации</a
+          >
+          подсказывает, где искать материалы. Если проект открывает документацию через MCP, карта
+          указывает сервер, способ поиска и место, где хранится актуальная версия.
+        </li>
+        <li>
+          <a routerLink="/my-method/guides/agents-md" fragment="architecture">Архитектура</a>
+          описывает компоненты и границы,
+          <a routerLink="/my-method/guides/agents-md" fragment="glossary">глоссарий</a>
+          объясняет предметные термины, а
+          <a routerLink="/my-method/guides/agents-md" fragment="adr">ADR</a> фиксируют причины
+          принятых решений.
+        </li>
+        <li>
+          <a routerLink="/my-method/guides/agents-md" fragment="skills">Скиллы</a> описывают
+          процедуры, <a routerLink="/my-method/guides/agents-md" fragment="hooks">Hooks</a> задают
+          момент запуска действий, а
+          <a routerLink="/my-method/guides/agents-md" fragment="quality-gates">Quality Gates</a>
+          определяют условия приёмки. Результат выполнения этих проверок попадает в журнал работы и
+          отчёты о прогоне.
+        </li>
+        <li>
+          <a routerLink="/my-method/guides/agents-md" fragment="repository-structure"
+            >Структура репозитория</a
+          >
+          показывает, где лежат исходники, документы, спецификации, активные планы и проверки. В
+          проектах с несколькими репозиториями по ней также видно, где искать общий контракт.
+        </li>
+      </ul>
+
+      <h4 id="harness-feedback">Обратная связь</h4>
+      <p>Что агент получает после правки или запуска команды, чтобы понять, что произошло.</p>
+      <ul>
+        <li>
+          <strong>Модульные и компонентные тесты.</strong> В связке Karma + Jasmine первый запускает
+          тесты в браузере, а второй задаёт сценарии и ожидания. Для модульных проверок TypeScript
+          также подходит <a href="https://vitest.dev/guide/">Vitest</a>.
+        </li>
+        <li>
+          <strong>Тесты серверной части.</strong> PHPUnit проверяет логику и интеграции PHP-бэкенда.
+          Например, можно проверить обработку просроченной ссылки на восстановление.
+          <a href="https://phpunit.de/">PHPUnit</a>.
+        </li>
+        <li>
+          <strong>Сквозные тесты</strong> сверяют с ожиданиями весь сценарий в работающем
+          приложении. Например, после смены пароля агент проверяет вход с новыми данными.
+        </li>
+        <li>
+          <strong>Логи</strong> показывают события и ошибки во время запуска. По ним можно выяснить,
+          на каком шаге сломался сценарий.
+        </li>
+        <li>
+          <strong>Линтеры и статические анализаторы</strong> проверяют код без запуска приложения.
+          Линтер ловит нарушения правил проекта, анализатор может найти ошибку типов или
+          подозрительный путь выполнения. dependency-cruiser проверяет зависимости между модулями, а
+          Knip находит неиспользуемые файлы и экспорты.
+        </li>
+      </ul>
+      <p>
+        Результат проверки становится частью состояния, когда его сохраняют для следующей сессии.
+      </p>
+    </aside>
+    <figure class="harness-figure">
+      <figcaption>Как подсистемы работают в одном прогоне</figcaption>
+      <ol class="harness-flow">
+        <li><strong>Понять задачу</strong><span>Цель и границы</span></li>
+        <li><strong>Внести правку</strong><span>Инструменты и среда</span></li>
+        <li><strong>Проверить</strong><span>Прогон сценария</span></li>
+        <li><strong>Сохранить</strong><span>Результат и следующий шаг</span></li>
+      </ol>
+      <p class="harness-branch">
+        <span aria-hidden="true">↶</span> Если проверка упала, отчёт возвращается к исполнителю
+      </p>
+    </figure>
+    <p>
+      При настройке харнеса удобно начать с одной команды, которую одинаково могут выполнить
+      разработчик, агент и CI. Пусть она сообщает, какая проверка упала и где лежит отчёт.
+    </p>
+  </section>
+
+  <section class="harness-lesson" id="harness-03" tabindex="-1" aria-labelledby="harness-03-title">
+    <a
+      class="harness-source"
+      href="https://walkinglabs.github.io/learn-harness-engineering/ru/lectures/lecture-03-why-the-repository-must-become-the-system-of-record/"
+      >Лекция 03 · источник <span aria-hidden="true">↗</span></a
+    >
+    <h2 id="harness-03-title">Репозиторий как источник знаний</h2>
+    <p>
+      Допустим, команда уже решила использовать общий почтовый адаптер для всех писем. Если причина
+      решения осталась в переписке, новая сессия увидит несколько похожих модулей и может выбрать
+      любой. Короткая запись в репозитории объясняет, какой модуль расширять и почему он устроен
+      именно так.
+    </p>
+    <figure class="harness-figure">
+      <figcaption>Где хранить сведения, нужные новой сессии</figcaption>
+      <dl class="harness-rows">
+        <div>
+          <dt><code>README.md</code></dt>
+          <dd>Что это за система и как её запустить</dd>
+        </div>
+        <div>
+          <dt><code>docs/</code></dt>
+          <dd>Архитектура и причины решений</dd>
+        </div>
+        <div>
+          <dt>Скрипты и тесты</dt>
+          <dd>Как проверить поведение</dd>
+        </div>
+        <div>
+          <dt>Журнал прогресса</dt>
+          <dd>Что уже сделано</dd>
+        </div>
+      </dl>
+    </figure>
+    <p>
+      Рядом с кодом полезно хранить команды запуска, тестовые сценарии, архитектурные решения и
+      место, где видно состояние незавершённой работы. Если источником служит внешняя система,
+      оставьте ссылку и объясните, какие данные там искать. Обновляйте инструкцию в той же правке,
+      которая меняет описанное поведение.
+    </p>
+    <p>
+      Запустите свежую сессию с доступом к репозиторию и попросите её описать систему, показать
+      нужный модуль, поднять проект и запустить проверку. Места, где пришлось подсказывать вручную,
+      покажут, каких знаний всё ещё не хватает в самой рабочей среде.
+    </p>
+  </section>
+
+  <section class="harness-lesson" id="harness-04" tabindex="-1" aria-labelledby="harness-04-title">
+    <a
+      class="harness-source"
+      href="https://walkinglabs.github.io/learn-harness-engineering/ru/lectures/lecture-04-why-one-giant-instruction-file-fails/"
+      >Лекция 04 · источник <span aria-hidden="true">↗</span></a
+    >
+    <h2 id="harness-04-title">Как устроить инструкции для агента</h2>
+    <p>
+      После каждого промаха хочется добавить ещё одно правило в <code>AGENTS.md</code>. Со временем
+      в одном файле оказываются правила релиза, сообщения об ошибках, почтовые настройки и команды
+      для давно отключённого стенда. Агенту приходится выяснять, какие требования вообще относятся к
+      текущему изменению.
+    </p>
+    <figure class="harness-figure">
+      <figcaption>Входной файл ведёт к правилам конкретного модуля и задачи</figcaption>
+      <div class="harness-tree">
+        <div class="harness-node">
+          <strong><code>AGENTS.md</code></strong
+          ><span>Обзор, ограничения, команды и ссылки</span>
+        </div>
+        <div class="harness-branches">
+          <div class="harness-node">
+            <strong>По модулю</strong><span>Локальные правила и границы</span>
+          </div>
+          <div class="harness-node">
+            <strong>По задаче</strong><span>Рецепты и критерии проверки</span>
+          </div>
+        </div>
+      </div>
+    </figure>
+    <p>
+      Во входном файле оставьте правила, которые нужны почти всегда, и ссылки с понятными
+      названиями. Например, из раздела про почту агент попадает в документ с командой запуска
+      тестового ящика и описанием адаптера. Там же можно указать, как проверить доставку и что
+      делать при типовых сбоях.
+    </p>
+    <p>
+      Если правило можно проверить автоматически, добавьте для него проверку в рабочий процесс.
+      Документация объяснит причину, а команда проверки укажет на конкретное нарушение.
+    </p>
+  </section>
+
+  <section class="harness-lesson" id="harness-05" tabindex="-1" aria-labelledby="harness-05-title">
+    <a
+      class="harness-source"
+      href="https://walkinglabs.github.io/learn-harness-engineering/ru/lectures/lecture-05-why-long-running-tasks-lose-continuity/"
+      >Лекция 05 · источник <span aria-hidden="true">↗</span></a
+    >
+    <h2 id="harness-05-title">Как передать контекст следующей сессии</h2>
+    <p>
+      Первая сессия довела сценарий до письма в тестовом ящике. Через несколько часов работу
+      подхватывает другой агент. По одному изменению в Git он может увидеть код, но ему ещё
+      предстоит выяснить, какую команду запускали, какие решения приняли и до какого шага дошла
+      проверка.
+    </p>
+    <figure class="harness-figure">
+      <figcaption>Что связывает две сессии</figcaption>
+      <ol class="harness-flow">
+        <li><strong>Сессия A</strong><span>Записать итоги</span></li>
+        <li><strong>Чекпоинт</strong><span>Git, решения, прогресс</span></li>
+        <li><strong>Сессия Б</strong><span>Сверить и продолжить</span></li>
+      </ol>
+    </figure>
+    <p>
+      Запишите в <code>PROGRESS.md</code> ревизию кода, результат последнего прогона, причину
+      незакрытого блокера и ближайшее действие. Например, письмо уже приходит в тестовый ящик, а
+      смену пароля ещё предстоит проверить. Для этого нужно запросить новое письмо и открыть свежую
+      ссылку.
+    </p>
+    <p>
+      Код и важные решения сохраняйте там, где их можно найти после смены сессии. Чтобы проверить
+      качество передачи, попросите нового исполнителя назвать следующий шаг и воспроизвести
+      последний подтверждённый результат.
+    </p>
+  </section>
+
+  <section class="harness-lesson" id="harness-06" tabindex="-1" aria-labelledby="harness-06-title">
+    <a
+      class="harness-source"
+      href="https://walkinglabs.github.io/learn-harness-engineering/ru/lectures/lecture-06-why-initialization-needs-its-own-phase/"
+      >Лекция 06 · источник <span aria-hidden="true">↗</span></a
+    >
+    <h2 id="harness-06-title">Зачем нужна отдельная фаза запуска</h2>
+    <p>
+      Если агент впервые запускает приложение уже после правок, красный тест трудно объяснить. Он
+      мог сломать сценарий, а мог получить ошибку из-за неготовой базы или почтового сервиса.
+      Поэтому исходную точку стоит проверить в начале сессии.
+    </p>
+    <figure class="harness-figure">
+      <figcaption>Минимальная проверка готовности к работе</figcaption>
+      <ol class="harness-flow">
+        <li><strong>Запуск</strong><span>Поднять приложение</span></li>
+        <li><strong>Проверка</strong><span>Пройти базовый сценарий</span></li>
+        <li><strong>Статус</strong><span>Сверить прогресс</span></li>
+        <li><strong>Задача</strong><span>Выбрать следующий шаг</span></li>
+      </ol>
+    </figure>
+    <p>
+      Первичная подготовка проекта даёт повторяемые команды, тестовые данные и список задач. Каждая
+      новая сессия по этой процедуре поднимает нужные сервисы, делает короткий проверочный прогон и
+      сверяет текущий статус.
+    </p>
+    <p>
+      Для восстановления пароля базовая проверка может включать открытие страницы входа и
+      доступность тестового ящика. Если она падает до правок, сохраните команду и ошибку. В конце
+      сессии появится возможность честно сказать, что изменилось по сравнению с исходным состоянием.
+    </p>
+  </section>
+
+  <section class="harness-lesson" id="harness-07" tabindex="-1" aria-labelledby="harness-07-title">
+    <a
+      class="harness-source"
+      href="https://walkinglabs.github.io/learn-harness-engineering/ru/lectures/lecture-07-why-agents-overreach-and-under-finish/"
+      >Лекция 07 · источник <span aria-hidden="true">↗</span></a
+    >
+    <h2 id="harness-07-title">Как ограничить объём работы</h2>
+    <p>
+      Пока агент работает со ссылкой восстановления, он может заметить неудобную форму входа и
+      устаревший шаблон письма. Такие находки легко превращают одну проверяемую задачу в несколько
+      незаконченных. Ограничение <code>WIP = 1</code> удерживает одного исполнителя на одном
+      активном изменении.
+    </p>
+    <figure class="harness-figure">
+      <figcaption>Пример контракта на одно изменение</figcaption>
+      <div class="harness-scope">
+        <strong class="harness-wip">WIP = 1</strong>
+        <dl>
+          <div>
+            <dt>В работе</dt>
+            <dd>Смена пароля по ссылке из письма</dd>
+          </div>
+          <div>
+            <dt>За рамками</dt>
+            <dd>Редизайн входа и смена почтового провайдера</dd>
+          </div>
+          <div>
+            <dt>Проверка</dt>
+            <dd>Вход с новым паролем проходит</dd>
+          </div>
+        </dl>
+      </div>
+    </figure>
+    <p>
+      До старта запишите поведение, которое должно измениться, границы работы и способ подтвердить
+      результат. Пункт «пользователь входит с новым паролем» проверяется через приложение и задаёт
+      чёткий момент завершения. Наблюдения про дизайн или шаблоны можно вынести отдельными задачами.
+    </p>
+    <p>
+      Если агент упёрся во внешний блокер, укажите его причину и условие возврата к задаче. В
+      очереди станет видно, что мешает завершению и какое изменение можно взять в работу следующим.
+    </p>
+  </section>
+
+  <section class="harness-lesson" id="harness-08" tabindex="-1" aria-labelledby="harness-08-title">
+    <a
+      class="harness-source"
+      href="https://walkinglabs.github.io/learn-harness-engineering/ru/lectures/lecture-08-why-feature-lists-are-harness-primitives/"
+      >Лекция 08 · источник <span aria-hidden="true">↗</span></a
+    >
+    <h2 id="harness-08-title">Почему список фич полезен как рабочее состояние</h2>
+    <p>
+      Человеку часто достаточно списка галочек. Для агента важнее запись, по которой можно взять
+      работу и проверить её автоматически. Например, у фичи «смена пароля по ссылке» есть ожидаемое
+      поведение, команда сквозного теста и текущий статус.
+    </p>
+    <figure class="harness-figure">
+      <figcaption>Как задача доходит до подтверждённого статуса</figcaption>
+      <ol class="harness-flow">
+        <li>
+          <strong>В очереди</strong><span><code>not_started</code></span>
+        </li>
+        <li>
+          <strong>В работе</strong><span><code>active</code></span>
+        </li>
+        <li class="harness-positive">
+          <strong>Подтверждено</strong><span><code>passing</code></span>
+        </li>
+      </ol>
+      <p class="harness-branch">
+        <span aria-hidden="true">↳</span>
+        <span>Активная задача без нужного ресурса → <code>blocked</code></span>
+      </p>
+    </figure>
+    <p>
+      Планировщик читает этот список, верификатор выполняет записанную проверку, а следующая сессия
+      видит поставленный статус. Право поставить <code>passing</code> привязано к успешному прогону.
+      Для статуса <code>blocked</code> укажите, какой сервис недоступен, каких данных не хватает или
+      какое решение должен принять человек.
+    </p>
+    <p>
+      Делите большой сценарий только там, где промежуточный результат можно проверить отдельно. Так
+      отправку письма можно подтвердить по тестовому ящику, а смену пароля принять по входу с новыми
+      данными.
+    </p>
+  </section>
+
+  <section class="harness-lesson" id="harness-09" tabindex="-1" aria-labelledby="harness-09-title">
+    <a
+      class="harness-source"
+      href="https://walkinglabs.github.io/learn-harness-engineering/ru/lectures/lecture-09-why-agents-declare-victory-too-early/"
+      >Лекция 09 · источник <span aria-hidden="true">↗</span></a
+    >
+    <h2 id="harness-09-title">Что должно стоять за словом «готово»</h2>
+    <p>
+      Агент закончил правку, линтер прошёл, и в отчёте появился статус «готово». Пока известно
+      только, что код отвечает требованиям линтера. Пользователь может всё ещё застрять между формой
+      смены пароля и входом в аккаунт.
+    </p>
+    <figure class="harness-figure">
+      <figcaption>Как расширяется доказательство от сборки к системе</figcaption>
+      <ol class="harness-gates">
+        <li><strong>Код</strong><span>Собирается, типы и линтер проходят</span></li>
+        <li><strong>Поведение</strong><span>Просроченная ссылка отклоняется</span></li>
+        <li>
+          <strong>Система</strong><span>Путь от письма до нового входа проходит целиком</span>
+        </li>
+      </ol>
+    </figure>
+    <p>
+      Сначала проверьте код, затем отдельные правила поведения, а после этого весь пользовательский
+      путь. Каждая ступень доказывает свой результат. Например, тест просроченной ссылки
+      подтверждает важное правило, а успешный вход после смены пароля подтверждает, что части
+      системы взаимодействуют как задумано.
+    </p>
+    <p>
+      Решение о готовности опирается на независимый прогон или ревью артефактов. В отчёте полезнее
+      увидеть команду, ревизию и фактический результат, чем общую формулировку «всё работает». Для
+      упавшего шага добавьте ожидаемое поведение и место, где оно разошлось с реальным.
+    </p>
+  </section>
+
+  <section class="harness-lesson" id="harness-10" tabindex="-1" aria-labelledby="harness-10-title">
+    <a
+      class="harness-source"
+      href="https://walkinglabs.github.io/learn-harness-engineering/ru/lectures/lecture-10-why-end-to-end-testing-changes-results/"
+      >Лекция 10 · источник <span aria-hidden="true">↗</span></a
+    >
+    <h2 id="harness-10-title">Как сквозной тест меняет результат</h2>
+    <p>
+      По отдельности почтовый сервис может отправить письмо, форма — принять пароль, а авторизация —
+      работать с корректными данными. Ошибка часто возникает между ними. Например, письмо собрано со
+      ссылкой на старый маршрут, поэтому до рабочей формы пользователь так и не доходит.
+    </p>
+    <figure class="harness-figure">
+      <figcaption>Полный путь восстановления доступа</figcaption>
+      <ol class="harness-flow">
+        <li><strong>Запросить</strong><span>Форма</span></li>
+        <li><strong>Открыть</strong><span>Ссылка из письма</span></li>
+        <li><strong>Сменить</strong><span>Пароль</span></li>
+        <li><strong>Войти</strong><span>Новые данные</span></li>
+      </ol>
+    </figure>
+    <p>
+      Сквозной тест начинает там же, где пользователь, и заканчивает наблюдаемым результатом. В
+      тестовом окружении он запрашивает письмо, берёт ссылку из ящика, меняет пароль и пробует
+      войти. По отчёту видно, на каком переходе сценарий остановился.
+    </p>
+    <p>
+      Оставьте быстрые тесты для вариантов поведения, которые выгодно проверить изолированно.
+      Сквозными сделайте критичные пути через границы компонентов. Если на ревью снова и снова ловят
+      одинаковый дефект на одном стыке, это кандидат на постоянную автоматическую проверку.
+    </p>
+  </section>
+
+  <section class="harness-lesson" id="harness-11" tabindex="-1" aria-labelledby="harness-11-title">
+    <a
+      class="harness-source"
+      href="https://walkinglabs.github.io/learn-harness-engineering/ru/lectures/lecture-11-why-observability-belongs-inside-the-harness/"
+      >Лекция 11 · источник <span aria-hidden="true">↗</span></a
+    >
+    <h2 id="harness-11-title">Как увидеть, что произошло во время прогона</h2>
+    <p>
+      Сообщение «письмо не пришло» оставляет слишком много версий. Возможно, браузер не отправил
+      запрос, сервер отверг данные или тестовый сервис получил письмо в другой ящик. Наблюдаемый
+      прогон оставляет след, по которому можно сузить поиск до конкретного перехода.
+    </p>
+    <figure class="harness-figure">
+      <figcaption>Телеметрия и материалы задачи отвечают на разные вопросы</figcaption>
+      <div class="harness-branches harness-observation">
+        <div class="harness-node">
+          <strong>Что случилось?</strong><span>Логи, метрики, трассировка шагов</span>
+        </div>
+        <div class="harness-node">
+          <strong>Что ожидали?</strong><span>Контракт задачи, критерии оценки, отчёт</span>
+        </div>
+      </div>
+    </figure>
+    <p>
+      Свяжите шаги браузера и серверные события идентификатором прогона. По нему можно найти запрос
+      на восстановление, результат отправки и момент, в который тест перестал ждать письмо.
+      Сохраняйте достаточно данных для воспроизведения ошибки, исключая пароли и секретные ссылки из
+      отчётов.
+    </p>
+    <p>
+      Второй слой наблюдаемости образуют постановка задачи, критерии приёмки и отчёт проверяющего.
+      По ним видно, почему прогон устроен именно так и какой результат команда собиралась принять.
+    </p>
+  </section>
+
+  <section class="harness-lesson" id="harness-12" tabindex="-1" aria-labelledby="harness-12-title">
+    <a
+      class="harness-source"
+      href="https://walkinglabs.github.io/learn-harness-engineering/ru/lectures/lecture-12-why-every-session-must-leave-a-clean-state/"
+      >Лекция 12 · источник <span aria-hidden="true">↗</span></a
+    >
+    <h2 id="harness-12-title">Как завершить сессию так, чтобы её можно было продолжить</h2>
+    <p>
+      Работа может остановиться посреди эксперимента. Останется запущенный вручную сервис, временные
+      данные в базе или отчёт, который находится только в чате. Следующая сессия получит другой
+      результат и потратит время на восстановление условий прогона.
+    </p>
+    <figure class="harness-figure">
+      <figcaption>Что проверить перед передачей работы</figcaption>
+      <ul class="harness-checks">
+        <li><strong>Сборка</strong><span>Успешный прогон зафиксирован</span></li>
+        <li><strong>Тесты</strong><span>Обязательные проверки прошли</span></li>
+        <li><strong>Прогресс</strong><span>Зафиксированы статус и следующий шаг</span></li>
+        <li><strong>Артефакты</strong><span>Отчёты сохранены, временные файлы убраны</span></li>
+        <li><strong>Запуск</strong><span>Команда воспроизводится из чистой среды</span></li>
+      </ul>
+    </figure>
+    <p>
+      Перед завершением зафиксируйте ревизию, обязательные проверки и команду повторного запуска.
+      Сохраните нужные отчёты и уберите временные файлы, созданные текущим прогоном. Шаги очистки
+      лучше сделать повторяемыми, чтобы они одинаково отрабатывали при обычном завершении и после
+      сбоя.
+    </p>
+    <p>
+      Если сессия завершилась раньше, сохраните рабочее состояние и перечислите незакрытые проверки.
+      Следующий исполнитель должен видеть, чему уже можно доверять и с какого действия стоит начать.
+    </p>
+  </section>
+
+  <section class="harness-lesson" id="harness-13" tabindex="-1" aria-labelledby="harness-13-title">
+    <a
+      class="harness-source"
+      href="https://walkinglabs.github.io/learn-harness-engineering/ru/lectures/lecture-13-loop-engineering/"
+      >Лекция 13 · источник <span aria-hidden="true">↗</span></a
+    >
+    <h2 id="harness-13-title">Как превратить ручные прогоны в цикл</h2>
+    <p>
+      Когда проверку можно воспроизвести, часть повторов удаётся автоматизировать. Исполнитель
+      делает правку, независимый проверяющий прогоняет сценарий, результат сохраняется для следующей
+      итерации. Если тест упал и повторы ещё доступны, исполнитель получает конкретный отчёт о сбое.
+    </p>
+    <figure class="harness-figure">
+      <figcaption>Одна итерация от реализации до записи результата</figcaption>
+      <ol class="harness-flow">
+        <li><strong>Реализовать</strong><span>Исполнитель</span></li>
+        <li><strong>Проверить</strong><span>Независимый оценщик</span></li>
+        <li><strong>Записать</strong><span>Итог и следующий шаг</span></li>
+      </ol>
+      <p class="harness-branch">
+        <span aria-hidden="true">↶</span> Дефект и есть бюджет → ещё итерация. Успех, лимит или
+        блокер → остановка.
+      </p>
+    </figure>
+    <p>
+      Определите цель, способ проверки и условие остановки до первого запуска. Например, выделите
+      три итерации на прохождение сценария восстановления пароля. Успешный тест завершает цикл,
+      недоступность обязательного сервиса передаёт блокер человеку, исчерпание лимита фиксирует
+      текущий результат и открытые проблемы.
+    </p>
+    <p>
+      Ускорение работы повышает нагрузку на ревью. Следите, какие правки действительно проверены,
+      можно ли объяснить их назначение и сколько старого контекста переносят итерации. Начать можно
+      с одного сценария и короткого журнала.
+    </p>
+    <details>
+      <summary>Шесть инструментов для повторяемых циклов</summary>
+      <dl class="harness-rows">
+        <div>
+          <dt>Автоматизация</dt>
+          <dd>Когда запускаться</dd>
+        </div>
+        <div>
+          <dt>Worktree</dt>
+          <dd>Где изолировать правки</dd>
+        </div>
+        <div>
+          <dt>Навык</dt>
+          <dd>Где описать процедуру</dd>
+        </div>
+        <div>
+          <dt>Коннектор</dt>
+          <dd>Откуда получить данные</dd>
+        </div>
+        <div>
+          <dt>Субагент</dt>
+          <dd>Кому поручить отдельный этап</dd>
+        </div>
+        <div>
+          <dt>Внешнее состояние</dt>
+          <dd>Где хранить итог итерации</dd>
+        </div>
+      </dl>
+    </details>
+  </section>
+
+  <section class="harness-lesson" id="harness-14" tabindex="-1" aria-labelledby="harness-14-title">
+    <a
+      class="harness-source"
+      href="https://walkinglabs.github.io/learn-harness-engineering/ru/lectures/lecture-14-graph-engineering/"
+      >Лекция 14 · источник <span aria-hidden="true">↗</span></a
+    >
+    <h2 id="harness-14-title">Когда нужен граф рабочих процессов</h2>
+    <p>
+      В одиночном цикле после правки обычно снова запускают ту же проверку. Когда появляются
+      параллельные проверки, блокеры и откаты, полезно явно указать, кто выполняет каждый шаг и что
+      происходит после его результата. Это и описывает граф.
+    </p>
+    <figure class="harness-figure">
+      <figcaption>Разные исходы проверки ведут к разным действиям</figcaption>
+      <div class="harness-tree harness-routing">
+        <div class="harness-node">
+          <strong>Реализация → Проверка</strong
+          ><span>Узлы читают задачу, версию кода и результаты из общего состояния</span>
+        </div>
+        <div class="harness-branches">
+          <div class="harness-node harness-positive">
+            <strong>Прошла</strong><span>Передать на приёмку</span>
+          </div>
+          <div class="harness-node">
+            <strong>Упала</strong><span>Вернуть исполнителю с отчётом</span>
+          </div>
+          <div class="harness-node">
+            <strong>Есть блокер</strong><span>Передать решение человеку</span>
+          </div>
+        </div>
+      </div>
+    </figure>
+    <p>
+      Узлы выполняют работу, рёбра передают её дальше, общее состояние хранит ревизию и результаты
+      проверок. Правила маршрутизации выбирают продолжение. Если ошибка в коде, задача возвращается
+      исполнителю. Если тестовый ящик недоступен, решение принимает человек. Если всё прошло, отчёт
+      уходит на приёмку.
+    </p>
+    <p>
+      До автоматизации договоритесь, кто владеет общей целью, какая проверка может остановить работу
+      и где сохранить промежуточный результат. В числе метрик отслеживайте успешный вход после
+      восстановления. Он показывает, сколько пользователей вернули доступ, и помогает
+      интерпретировать число отправленных писем. Для линейной последовательности с одним
+      исполнителем часто достаточно скрипта.
+    </p>
+  </section>
+
+  <section class="harness-starter" id="harness-start" aria-labelledby="harness-start-title">
+    <h2 id="harness-start-title">Минимальный харнес для репозитория</h2>
+    <ol class="harness-flow">
+      <li>
+        <strong>Дайте карту</strong
+        ><span><code>AGENTS.md</code> с правилами и входами в документацию</span>
+      </li>
+      <li>
+        <strong>Сделайте запуск</strong><span>Воспроизводимая команда и базовый smoke-тест</span>
+      </li>
+      <li>
+        <strong>Зафиксируйте состояние</strong
+        ><span>Список фич и журнал прогресса между сессиями</span>
+      </li>
+      <li><strong>Получите доказательство</strong><span>Один сквозной сценарий с отчётом</span></li>
+    </ol>
+    <p>
+      Проверка комплекта — свежая сессия поднимает проект, выбирает задачу и приносит наблюдаемый
+      результат по её критерию приёмки.
+    </p>
+  </section>
+
+  <footer class="harness-footer">
+    <a [routerLink]="[]" fragment="harness-top">К началу <span aria-hidden="true">↑</span></a>
+  </footer>
+</div>
