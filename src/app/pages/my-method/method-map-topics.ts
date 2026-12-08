@@ -14,7 +14,6 @@ export const automationIllustration = {
 } as const;
 
 export const methodMapTopics: readonly MethodMapTopic[] = [
-  { id: 'introduction', section: 'guides', title: 'Введение' },
   { id: 'harness', section: 'guides', title: 'Харнес' },
   { id: 'agents-md', section: 'guides', title: 'Управляющие конструкции' },
   { id: 'antislop', section: 'guides', title: 'Антислоп' },

@@ -3,12 +3,6 @@ import { RouterLink } from '@angular/router';
 import type { MethodTopicSection } from '../method-map-topics';
 
 @Component({
-  selector: 'app-method-guides-introduction',
-  templateUrl: './guides/introduction.html',
-})
-class MethodGuidesIntroduction {}
-
-@Component({
   imports: [RouterLink],
   selector: 'app-method-guides-harness',
   styleUrls: [
@@ -100,19 +94,24 @@ class MethodologyRetrospective {}
 class MethodologyWorkingWithErrors {}
 
 @Component({
+  imports: [RouterLink],
   selector: 'app-method-guides-quality-metrics',
+  styleUrl: './guides/guide-article.css',
   templateUrl: './guides/quality-metrics.html',
 })
 class MethodGuidesQualityMetrics {}
 
 @Component({
+  imports: [RouterLink],
   selector: 'app-method-guides-production-monitoring',
+  styleUrl: './guides/guide-article.css',
   templateUrl: './guides/production-monitoring.html',
 })
 class MethodGuidesProductionMonitoring {}
 
 @Component({
   selector: 'app-method-guides-automation-then-and-now',
+  styleUrl: './guides/guide-article.css',
   templateUrl: './guides/automation-then-and-now.html',
 })
 class MethodGuidesAutomationThenAndNow {}
@@ -175,7 +174,6 @@ export const methodTopicContent: Record<
     'working-with-errors': MethodologyWorkingWithErrors,
   },
   guides: {
-    introduction: MethodGuidesIntroduction,
     harness: MethodGuidesHarness,
     'agents-md': MethodGuidesAgentsMd,
     antislop: MethodGuidesAntislop,

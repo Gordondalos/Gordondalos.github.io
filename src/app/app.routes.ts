@@ -62,6 +62,11 @@ const methodRoutes: Routes = [
     loadComponent: () =>
       import('./pages/my-method/method-guides/method-guides').then((page) => page.MethodGuides),
   },
+  {
+    path: 'guides/introduction',
+    pathMatch: 'full',
+    redirectTo: '/my-method/guides',
+  },
   ...(['methodology', 'guides', 'skills'] as const).map((section) => ({
     path: `${section}/:topicId`,
     title: 'Мой метод · Евгений Бондаренко',

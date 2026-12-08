@@ -20,6 +20,16 @@
           {{ item.source.label }} <span aria-hidden="true">↗</span>
         </a>
       </p>
+      @if (item.readingLinks?.length) {
+        <p class="source-link">
+          На русском
+          @for (link of item.readingLinks; track link.url) {
+            <a [href]="link.url" target="_blank" rel="noopener noreferrer">
+              {{ link.label }} <span aria-hidden="true">↗</span>
+            </a>
+          }
+        </p>
+      }
     </header>
 
     @if (item.showContents) {

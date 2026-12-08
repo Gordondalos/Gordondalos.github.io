@@ -1,3 +1,13 @@
+export const googleSreRussianEdition = {
+  label: 'Русское издание книги у издателя «Питер»',
+  url: 'https://www.piter.com/product/site-reliability-engineering-nadezhnost-i-bezotkaznost-kak-v-google',
+};
+
+export const monitoringRussianTranslation = {
+  label: 'Любительский перевод главы на Хабре',
+  url: 'https://habr.com/ru/articles/484246/',
+};
+
 export const knowledgeResources = [
   {
     title: 'AI Dev Tools Zoomcamp',
@@ -168,6 +178,42 @@ export const knowledgeResources = [
     url: '/data-base/building-an-ai-native-engineering-team',
     action: 'Читать статью',
     local: true,
+  },
+  {
+    title: 'Как определить SLO',
+    publisher: 'На основе Google SRE',
+    language: 'На русском',
+    description:
+      'Как выбрать показатель для пользовательского сценария, задать целевое значение и посчитать бюджет ошибок на одном примере.',
+    image: 'images/resources/service-level-objectives.webp',
+    url: '/data-base/service-level-objectives',
+    action: 'Читать разбор',
+    local: true,
+    secondaryLinks: [googleSreRussianEdition],
+  },
+  {
+    title: 'Почему дашборд зелёный, а отчёта нет',
+    publisher: 'На основе Google SRE',
+    language: 'На русском',
+    description:
+      'Пользователь ждёт файл, а дашборд говорит, что всё в порядке. Что добавить в мониторинг, чтобы заметить сбой раньше поддержки.',
+    image: 'images/resources/monitoring-distributed-systems.webp',
+    url: '/data-base/monitoring-distributed-systems',
+    action: 'Читать статью',
+    local: true,
+    secondaryLinks: [monitoringRussianTranslation, googleSreRussianEdition],
+  },
+  {
+    title: 'Как провести постмортем после сбоя',
+    publisher: 'На основе Google SRE',
+    language: 'На русском',
+    description:
+      'Выгрузку отчётов восстановили. Разбираем, почему выпуск прошёл проверки и какие три задачи помогут избежать повторения.',
+    image: 'images/resources/postmortem-culture.webp',
+    url: '/data-base/postmortem-culture',
+    action: 'Читать статью',
+    local: true,
+    secondaryLinks: [googleSreRussianEdition],
   },
   {
     title: 'Разработка по спецификации с GitHub Spec Kit',

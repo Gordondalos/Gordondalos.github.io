@@ -86,11 +86,42 @@
   </li>
 </ul>
 
-<h3 id="ponytail">Как используем ponytail</h3>
+<h3 id="ponytail">Как подключить и запустить ponytail</h3>
+<ol>
+  <li>
+    <strong>Скачайте файл.</strong> Сохраните его под именем <code>SKILL.md</code>.
+    <a href="/examples/antislop/ponytail/SKILL.md" download="SKILL.md"
+      >Скачать Ponytail (Markdown)</a
+    >.
+  </li>
+  <li>
+    <strong>Положите файл в репозиторий.</strong> Для Codex путь
+    <code>.agents/skills/ponytail/SKILL.md</code>, для Claude Code —
+    <code>.claude/skills/ponytail/SKILL.md</code>.
+  </li>
+  <li>
+    <strong>Вызовите скилл в задаче.</strong> В Codex укажите <code>$ponytail</code> в сообщении с
+    задачей. В Claude Code начните сообщение с <code>/ponytail full</code> и добавьте задачу. Если
+    скилл ещё не появился в списке, откройте новую сессию из репозитория.
+    <a href="https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills"
+      >Скиллы Codex</a
+    >
+    ·
+    <a href="https://code.claude.com/docs/en/skills#choose-where-skills-load">Скиллы Claude Code</a
+    >.
+  </li>
+</ol>
 <p>
-  <code>ponytail</code> читаем до правок в каждой задаче с кодом, включая ревью и выбор
-  зависимостей. В нашем процессе рабочий уровень — <code>full</code>. Агент выбирает минимальную
-  правку, которая выполняет все требования задачи и проходит нужные проверки.
+  Для применения в каждой задаче с кодом добавьте правило в <code>AGENTS.md</code> для Codex или
+  <code>CLAUDE.md</code> для Claude Code.
+</p>
+<pre><code>Перед правками и ревью кода прочитай локальный SKILL.md скилла ponytail и примени режим full.
+Выбери минимальную правку, которая полностью решает задачу и проходит обязательные проверки.</code></pre>
+
+<h3>Что делает ponytail</h3>
+<p>
+  В нашем процессе <code>ponytail full</code> применяем до правок в каждой задаче с кодом, включая
+  ревью и выбор зависимостей.
 </p>
 <ol>
   <li>
