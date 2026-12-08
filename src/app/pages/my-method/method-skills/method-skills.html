@@ -1,8 +1,514 @@
 <header class="method-intro">
   <h1>Скилы</h1>
-  <p class="method-lead">Скилы для работы с агентами на каждом этапе инженерного флоу.</p>
+  <p class="method-lead">Каталог инженерных навыков для работы с coding agents: когда применять каждый навык, какой результат ожидать и где взять его инструкции.</p>
 </header>
+<section class="method-block">
+  <h2>Как пользоваться каталогом</h2>
+  <p>Выбирайте навык по ожидаемому результату. Для Codex поместите файл под именем SKILL.md в .agents/skills/имя-навыка/, для Claude Code — в .claude/skills/имя-навыка/. Если у навыка есть дополнительные файлы, сохраняйте их относительные пути. Перед применением проверьте инструкции и разрешения.</p>
+  <p>Основной маршрут: уточнение требований → спецификация → ревью спецификации → план → ревью плана → декомпозиция → реализация → ревью и проверка → постоянная документация → ретроспектива.</p>
+  <p>В каталоге перечислены и подготовленные к скачиванию навыки, и кандидаты на публикацию. Для сторонних навыков сохраняются ссылки на оригинал. Скачивание доступно только для подготовленных публичных редакций; навыки с проектными и инфраструктурными привязками не публикуются без адаптации.</p>
+</section>
+<section class="method-block">
+  <h2>Подготовка Harness</h2>
+  <div class="method-skills">
+    <details>
+      <summary><strong>check-harness</strong></summary>
+      <dl><dt>Назначение</dt><dd>Выбрать проект, режим разработки, окружение и тип среды; проверить только выбранную область через 17 субтасков</dd></dl>
+      <a class="method-text-link method-skill-link" href="/skills/check-harness/SKILL.md" download="check-harness.md">Скачать SKILL.md</a><a class="method-text-link method-skill-link" href="https://github.com/Gordondalos/gordondalos-sto/tree/main/public/skills/check-harness">Все файлы и справочные материалы</a>
+    </details>
+    <details>
+      <summary><strong>improve-harness</strong></summary>
+      <dl><dt>Назначение</dt><dd>Устранить доказанные препятствия в выбранном проекте: окружение, данные, команды, проверки и диагностика через 36 субтасков</dd></dl>
+      <a class="method-text-link method-skill-link" href="/skills/improve-harness/SKILL.md" download="improve-harness.md">Скачать SKILL.md</a><a class="method-text-link method-skill-link" href="https://github.com/Gordondalos/gordondalos-sto/tree/main/public/skills/improve-harness">Все файлы и справочные материалы</a>
+    </details>
+    <details>
+      <summary><strong>init</strong></summary>
+      <dl><dt>Назначение</dt><dd>Подготовить инструкции агентам для репозитория</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>setup-pre-commit</strong></summary>
+      <dl><dt>Назначение</dt><dd>Настроить проверки перед коммитом</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>setup-ts-deep-modules</strong></summary>
+      <dl><dt>Назначение</dt><dd>Настроить проверку границ модулей TypeScript</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>git-guardrails-claude-code</strong></summary>
+      <dl><dt>Назначение</dt><dd>Настроить ограничения опасных команд Git в Claude Code</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+  </div>
+</section>
 
+<section class="method-block">
+  <h2>Исследование и постановка задачи</h2>
+  <div class="method-skills">
+    <details>
+      <summary><strong>grill-me</strong></summary>
+      <dl><dt>Назначение</dt><dd>Провести подробное интервью о плане или решении</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>grill-with-docs</strong></summary>
+      <dl><dt>Назначение</dt><dd>Провести интервью с фиксацией решений и терминов</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>grilling</strong></summary>
+      <dl><dt>Назначение</dt><dd>Проверить замысел уточняющими вопросами</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>domain-modeling</strong></summary>
+      <dl><dt>Назначение</dt><dd>Уточнить понятия предметной области и глоссарий</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>research</strong></summary>
+      <dl><dt>Назначение</dt><dd>Исследовать вопрос по первичным источникам</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>overview</strong></summary>
+      <dl><dt>Назначение</dt><dd>Кратко изложить согласованный объём будущих работ</dd></dl>
+      <a class="method-text-link method-skill-link" href="/skills/overview/SKILL.md" download="overview.md">Скачать SKILL.md</a>
+    </details>
+    <details>
+      <summary><strong>prototype</strong></summary>
+      <dl><dt>Назначение</dt><dd>Создать временный образец для проверки идеи</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>to-questionnaire</strong></summary>
+      <dl><dt>Назначение</dt><dd>Составить вопросы для другого участника</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>business-process-trace</strong></summary>
+      <dl><dt>Назначение</dt><dd>Показать реализованный бизнес-процесс и цепочку вызовов</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>show-me</strong></summary>
+      <dl><dt>Назначение</dt><dd>Объяснить тему схемой и структурой кода</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>show-me-general</strong></summary>
+      <dl><dt>Назначение</dt><dd>Объяснить тему схемой или отдельной HTML-страницей</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>triage</strong></summary>
+      <dl><dt>Назначение</dt><dd>Разобрать обращения и подготовить задачи</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+  </div>
+</section>
+
+<section class="method-block">
+  <h2>Спецификации</h2>
+  <div class="method-skills">
+    <details>
+      <summary><strong>spec-writer</strong></summary>
+      <dl><dt>Назначение</dt><dd>Подготовить черновик спецификации из READY Discovery, сохраняя один источник фактов</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>spec-review</strong></summary>
+      <dl><dt>Назначение</dt><dd>Проверить спецификацию по фактам и ограничениям</dd><dt>Источник</dt><dd><a href="https://github.com/hburaktasyurek/agent-skills-and-commands">hburaktasyurek/agent-skills-and-commands</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>spec-readiness</strong></summary>
+      <dl><dt>Назначение</dt><dd>Проверить достаточность спецификации для реализации</dd><dt>Источник</dt><dd><a href="https://github.com/hburaktasyurek/agent-skills-and-commands">hburaktasyurek/agent-skills-and-commands</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>to-spec</strong></summary>
+      <dl><dt>Назначение</dt><dd>Создать спецификацию по завершённому обсуждению</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+  </div>
+</section>
+
+<section class="method-block">
+  <h2>Планирование и декомпозиция</h2>
+  <div class="method-skills">
+    <details>
+      <summary><strong>spec-to-plan</strong></summary>
+      <dl><dt>Назначение</dt><dd>По согласованной SPEC выбрать решение и сценарные шаги; использовать исследование и записать значимые ADR</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>plan-review</strong></summary>
+      <dl><dt>Назначение</dt><dd>Проверить план и каждую задачу через <code>task-readiness</code>, включая учёт метрик; сообщить дефекты и готовность</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>plan-to-tasks</strong></summary>
+      <dl><dt>Назначение</dt><dd>Разбить согласованный план на атомарные сценарные задачи с конкретным RED и создать <code>progress.md</code></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>plan</strong></summary>
+      <dl><dt>Назначение</dt><dd>Исследовать задачу и подготовить план реализации</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>to-tickets</strong></summary>
+      <dl><dt>Назначение</dt><dd>Разбить согласованный объём на задачи с зависимостями</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>task-setter</strong></summary>
+      <dl><dt>Назначение</dt><dd>Описать один проверяемый срез в From Plan без нового исследования или в Standalone по затронутому маршруту; сохранить <code>/tdd</code></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>task-readiness</strong></summary>
+      <dl><dt>Назначение</dt><dd>Оценить скрытый объём, договоры предшественников и готовность каждой задачи; обязателен при ревью плана</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>task-prompter</strong></summary>
+      <dl><dt>Назначение</dt><dd>Подготовить промпты реализации</dd></dl>
+      <a class="method-text-link method-skill-link" href="/skills/task-prompter/SKILL.md" download="task-prompter.md">Скачать SKILL.md</a>
+    </details>
+    <details>
+      <summary><strong>wayfinder</strong></summary>
+      <dl><dt>Назначение</dt><dd>Построить карту решений для большой работы</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+  </div>
+</section>
+
+<section class="method-block">
+  <h2>Реализация и управление работой</h2>
+  <div class="method-skills">
+    <details>
+      <summary><strong>task-orchestrator</strong></summary>
+      <dl><dt>Назначение</dt><dd>Исполнять подготовленные задачи, контролируя зависимости и результат проверок.</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>tdd</strong></summary>
+      <dl><dt>Назначение</dt><dd>Проектировать проверки поведения и реализовывать функциональные задачи через RED → GREEN → REFACTOR и регрессию</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>implement</strong></summary>
+      <dl><dt>Назначение</dt><dd>Реализовать согласованную спецификацию или задачи</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>implement-spec</strong></summary>
+      <dl><dt>Назначение</dt><dd>Реализовать результат to-spec и to-tickets</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>chief-of-staff</strong></summary>
+      <dl><dt>Назначение</dt><dd>Координировать большую цель через подагентов и сохранять решения; явный вызов</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>orchestration</strong></summary>
+      <dl><dt>Назначение</dt><dd>Координировать агентов Orca и зависимости задач</dd><dt>Источник</dt><dd><a href="https://github.com/stablyai/orca">stablyai/orca</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>cross-review</strong></summary>
+      <dl><dt>Назначение</dt><dd>Заказать ревью агенту с указанной моделью</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>loop-me</strong></summary>
+      <dl><dt>Назначение</dt><dd>Уточнить требования к рабочему процессу</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+  </div>
+</section>
+
+<section class="method-block">
+  <h2>Архитектура и антислоп</h2>
+  <div class="method-skills">
+    <details>
+      <summary><strong>codebase-design</strong></summary>
+      <dl><dt>Назначение</dt><dd>Обсудить устройство модулей и их границы</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>improve-codebase-architecture</strong></summary>
+      <dl><dt>Назначение</dt><dd>Найти возможности улучшения архитектуры и обсудить их</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>kill-slop</strong></summary>
+      <dl><dt>Назначение</dt><dd>До правок ограничить diff принятой задачей; обязателен исполнителю task-orchestrator</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>simple-engineering</strong></summary>
+      <dl><dt>Назначение</dt><dd>Переиспользовать существующий механизм и реализовать достаточное решение внутри PLAN; обязателен исполнителю task-orchestrator</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>ponytail</strong></summary>
+      <dl><dt>Назначение</dt><dd>Делать наименьшее изменение, полностью решающее задачу, и обозначать ограничения и риски.</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+  </div>
+</section>
+
+<section class="method-block">
+  <h2>Ревью и приёмка</h2>
+  <div class="method-skills">
+    <details>
+      <summary><strong>code-review</strong></summary>
+      <dl><dt>Назначение</dt><dd>Проверить изменения относительно выбранного коммита или ветки</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>comprehensive-review</strong></summary>
+      <dl><dt>Назначение</dt><dd>Провести подробное ревью несколькими агентами по явному запросу</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>systematic-code-review</strong></summary>
+      <dl><dt>Назначение</dt><dd>Ревью задачи/diff одним проверяющим; полный 16-этапный аудит — по явному запросу или финальной задаче PLAN</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>test-planner</strong></summary>
+      <dl><dt>Назначение</dt><dd>Составить план тестов для задачи</dd></dl>
+      <a class="method-text-link method-skill-link" href="/skills/test-planner/SKILL.md" download="test-planner.md">Скачать SKILL.md</a>
+    </details>
+    <details>
+      <summary><strong>test</strong></summary>
+      <dl><dt>Назначение</dt><dd>Запускать проверки проекта и проверять регрессию.</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>verify</strong></summary>
+      <dl><dt>Назначение</dt><dd>Проверять фактическое поведение запущенного приложения и фиксировать вердикт; не заменяет автоматические тесты.</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>business-process-wdio-tests</strong></summary>
+      <dl><dt>Назначение</dt><dd>Создавать или исправлять E2E-тесты бизнес-сценариев на WebdriverIO/Tauri.</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+  </div>
+</section>
+
+<section class="method-block">
+  <h2>Диагностика и производительность</h2>
+  <div class="method-skills">
+    <details>
+      <summary><strong>diagnosing-bugs</strong></summary>
+      <dl><dt>Назначение</dt><dd>Исследовать сложную ошибку или замедление</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>codebase-memory</strong></summary>
+      <dl><dt>Назначение</dt><dd>Исследовать код через граф связей</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>request-performance-analyzer</strong></summary>
+      <dl><dt>Назначение</dt><dd>Анализировать частоту, длительность и долю ошибок запросов по агрегированным метрикам.</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>server-log-analyzer</strong></summary>
+      <dl><dt>Назначение</dt><dd>Исследовать серверные логи и состояние контейнеров</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>sync-problem-report-aggregator</strong></summary>
+      <dl><dt>Назначение</dt><dd>Сопоставлять отчёты о сбоях синхронизации.</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>portable-db-mcp</strong></summary>
+      <dl><dt>Назначение</dt><dd>Исследовать базу данных через MCP с доступом только для чтения.</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+  </div>
+</section>
+
+<section class="method-block">
+  <h2>Документация и коммуникация</h2>
+  <div class="method-skills">
+    <details>
+      <summary><strong>doc-writer</strong></summary>
+      <dl><dt>Назначение</dt><dd>Создать или обновить документацию</dd></dl>
+      <a class="method-text-link method-skill-link" href="/skills/doc-writer/SKILL.md" download="doc-writer.md">Скачать SKILL.md</a>
+    </details>
+    <details>
+      <summary><strong>spec-to-module-documentation</strong></summary>
+      <dl><dt>Назначение</dt><dd>После приёмки переносить принятые результаты в постоянную документацию; удалять временные материалы только по подтверждённому перечню.</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>technical-writing-cursor</strong></summary>
+      <dl><dt>Назначение</dt><dd>Явно запросить редактуру по правилам Cursor; полный навык требует дополнительный <code>unslop</code></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>technical-writing-riekelt</strong></summary>
+      <dl><dt>Назначение</dt><dd>Явно запросить стиль и правила источников riekelt; полный маршрут требует дополнительных навыков типов документов</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>writing-beats</strong></summary>
+      <dl><dt>Назначение</dt><dd>Собрать последовательность смысловых частей текста</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>writing-for-agents</strong></summary>
+      <dl><dt>Назначение</dt><dd>Писать инструкции и навыки для агентов; руководство, справочник и подписи интерфейса на русском</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>writing-fragments</strong></summary>
+      <dl><dt>Назначение</dt><dd>Собрать исходные фрагменты для текста</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>writing-shape</strong></summary>
+      <dl><dt>Назначение</dt><dd>Сформировать структуру статьи и абзацев</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>i18n</strong></summary>
+      <dl><dt>Назначение</dt><dd>Добавить, изменить или удалить тексты Angular</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>handoff</strong></summary>
+      <dl><dt>Назначение</dt><dd>Подготовить документ для передачи работы</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>claude-handoff</strong></summary>
+      <dl><dt>Назначение</dt><dd>Передать работу новому фоновому агенту</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>pr</strong></summary>
+      <dl><dt>Назначение</dt><dd>Подготовить описание запроса на слияние</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>retro</strong></summary>
+      <dl><dt>Назначение</dt><dd>Разобрать результаты рабочего сеанса</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+  </div>
+</section>
+
+<section class="method-block">
+  <h2>Git и эксплуатация</h2>
+  <div class="method-skills">
+    <details>
+      <summary><strong>commit</strong></summary>
+      <dl><dt>Назначение</dt><dd>Commit/push по явному запросу</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>deploy</strong></summary>
+      <dl><dt>Назначение</dt><dd>Выпускать приложение по явному запросу с проверкой релизных условий.</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>update-backend</strong></summary>
+      <dl><dt>Назначение</dt><dd>Обновлять серверное приложение по явному запросу.</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>server-cleanup</strong></summary>
+      <dl><dt>Назначение</dt><dd>Очистить сервер в явно разрешённой области</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>server-command-executor</strong></summary>
+      <dl><dt>Назначение</dt><dd>Выполнять явно разрешённые серверные команды с учётом области и последствий.</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>server-deploy</strong></summary>
+      <dl><dt>Назначение</dt><dd>Проверить готовность и возможность отката перед согласованным серверным обновлением.</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+  </div>
+</section>
+
+<section class="method-block">
+  <h2>Рабочая среда и обучение</h2>
+  <div class="method-skills">
+    <details>
+      <summary><strong>ask-matt</strong></summary>
+      <dl><dt>Назначение</dt><dd>Подобрать навык и порядок работы</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>find-skills</strong></summary>
+      <dl><dt>Назначение</dt><dd>Найти подходящие навыки</dd><dt>Источник</dt><dd><a href="https://github.com/vercel-labs/skills">vercel-labs/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>skill-creator</strong></summary>
+      <dl><dt>Назначение</dt><dd>Создать или изменить навык</dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>computer-use</strong></summary>
+      <dl><dt>Назначение</dt><dd>Управлять видимыми окнами через Orca</dd><dt>Источник</dt><dd><a href="https://github.com/stablyai/orca">stablyai/orca</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>orca-cli</strong></summary>
+      <dl><dt>Назначение</dt><dd>Работать с каталогами, терминалами и задачами Orca</dd><dt>Источник</dt><dd><a href="https://github.com/stablyai/orca">stablyai/orca</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>migrate-to-shoehorn</strong></summary>
+      <dl><dt>Назначение</dt><dd>Перенести подготовку тестовых данных на shoehorn</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>setup-matt-pocock-skills</strong></summary>
+      <dl><dt>Назначение</dt><dd>Настроить учёт задач и документы для набора Matt Pocock</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>teach</strong></summary>
+      <dl><dt>Назначение</dt><dd>Объяснить новый приём или понятие</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>wait-what</strong></summary>
+      <dl><dt>Назначение</dt><dd>Переформулировать непонятное объяснение</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>wizard</strong></summary>
+      <dl><dt>Назначение</dt><dd>Подготовить пошаговую командную инструкцию для пользователя</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+    <details>
+      <summary><strong>scaffold-exercises</strong></summary>
+      <dl><dt>Назначение</dt><dd>Подготовить структуру учебных упражнений</dd><dt>Источник</dt><dd><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></dd></dl>
+      <p class="method-skill-status">Публичная версия пока не подготовлена.</p>
+    </details>
+  </div>
+</section>
+<section class="method-block"><h2>Навыки по этапам методологии</h2><p>Краткие инструкции для основных ролей и результатов инженерного флоу.</p></section>
 <section class="method-block" id="definition" aria-labelledby="definition-title">
   <h2 id="definition-title">Постановка задачи</h2>
   <div class="method-skills">
