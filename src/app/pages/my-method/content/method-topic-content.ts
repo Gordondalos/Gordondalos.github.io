@@ -38,7 +38,9 @@ class MethodGuidesAgentsMd {}
 class MethodGuidesAntislop {}
 
 @Component({
+  imports: [RouterLink],
   selector: 'app-method-guides-token-budget',
+  styleUrl: './guides/guide-article.css',
   templateUrl: './guides/token-budget.html',
 })
 class MethodGuidesTokenBudget {}
