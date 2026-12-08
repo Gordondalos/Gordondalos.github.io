@@ -1,34 +1,40 @@
 <h1>Введение</h1>
-<p class="method-lead">Инженерный процесс от идеи до принятого изменения. Агент выполняет отдельные этапы; человек согласует требуемое поведение и значимые решения.</p>
+<p class="method-lead">
+  Инженерный процесс от идеи до принятого изменения. Агент выполняет отдельные этапы; человек
+  согласует требуемое поведение и значимые решения.
+</p>
 
-<p>Спецификация описывает требуемое поведение, план выбирает решение, задача даёт исполнителю один проверяемый сценарий. Готовность определяется результатами проверок и согласованием, а не наличием файлов.</p>
-<h2>Основной маршрут</h2>
-<table><thead><tr><th scope="col">№</th><th scope="col">Этап</th><th scope="col">Навык</th><th scope="col">Результат</th></tr></thead><tbody><tr><td>1</td><td>Discovery</td><td><a href="/my-method/skills#skill-grill-with-docs"><code>grill-with-docs</code></a></td><td>Согласованные проблема, границы и решения; discovery.md — READY.</td></tr>
-<tr><td>2</td><td>SPEC</td><td><a href="/my-method/skills#skill-spec-writer"><code>spec-writer</code></a></td><td>Черновик spec.md с требованиями и приёмкой.</td></tr>
-<tr><td>3</td><td>Ревью SPEC</td><td><a href="/my-method/skills#skill-spec-review"><code>spec-review</code></a></td><td>Нет блокирующих замечаний; SPEC READY после согласования.</td></tr>
-<tr><td>4</td><td>PLAN</td><td><a href="/my-method/skills#skill-spec-to-plan"><code>spec-to-plan</code></a></td><td>План решения, места изменений и проверки.</td></tr>
-<tr><td>5</td><td>Ревью PLAN</td><td><a href="/my-method/skills#skill-plan-review"><code>plan-review</code></a></td><td>Нет блокирующих замечаний; PLAN READY после согласования.</td></tr>
-<tr><td>6</td><td>Декомпозиция</td><td><a href="/my-method/skills#skill-plan-to-tasks"><code>plan-to-tasks</code></a> и <a href="/my-method/skills#skill-task-setter"><code>task-setter</code></a></td><td>Проверяемые задачи, индекс и progress.md.</td></tr>
-<tr><td>7</td><td>Реализация</td><td><a href="/my-method/skills#skill-task-orchestrator"><code>task-orchestrator</code></a> и <a href="/my-method/skills#skill-verify"><code>verify</code></a></td><td>Код, тесты, документация и доказательства приёмки.</td></tr>
-<tr><td>8</td><td>Итоговое ревью</td><td><a href="/my-method/skills#skill-systematic-code-review"><code>systematic-code-review</code></a></td><td>Полный системный аудит итогового diff.</td></tr>
-<tr><td>9</td><td>Документация</td><td><a href="/my-method/skills#skill-spec-to-module-documentation"><code>spec-to-module-documentation</code></a></td><td>Постоянное описание реализованного поведения.</td></tr>
-<tr><td>10</td><td>Pull Request</td><td><a href="/my-method/skills#skill-pr"><code>pr</code></a></td><td>PR с доказательствами; публикация по явному запросу.</td></tr>
-<tr><td>11</td><td>Ретроспектива</td><td><a href="/my-method/skills#skill-retro"><code>retro</code></a></td><td>Предложения по улучшению на основе фактов.</td></tr></tbody></table>
-<h2>Как применять</h2>
-<pre><code>Работай по flow.md, этап &lt;номер&gt;, материалы: &lt;путь или постановка&gt;.
-Применяй указанный навык этапа. Форму и редактуру документов определяет flow.md;
-шаблоны навыков используй как чек-листы полноты.
-Сохраняй обязательные разделы, идентификаторы, требования безопасности,
-архитектурные ограничения и доказательства.
-Выполни только выбранный этап. Перед выдачей проведи редактуру по flow.md.</code></pre>
-<p>Discovery нужен при существенных неизвестных. Если постановка уже содержит результат, область и наблюдаемую приёмку, можно начать со SPEC. Ограниченная задача без существенного архитектурного выбора может пройти короткий маршрут Standalone через task-setter и исполнение. Задачу из согласованного плана нельзя переводить в Standalone для обхода её источников.</p>
-<h2>Один источник для каждого вида сведений</h2>
-<table><thead><tr><th scope="col">Артефакт</th><th scope="col">Содержание</th></tr></thead><tbody><tr><td>discovery.md</td><td>Проблема, решения и открытые вопросы.</td></tr>
-<tr><td>spec.md</td><td>Требуемое поведение и критерии приёмки.</td></tr>
-<tr><td>plan.md</td><td>Техническое решение и проверки.</td></tr>
-<tr><td>tasks/*.task.md</td><td>Действия и инварианты одного среза.</td></tr>
-<tr><td>progress.md</td><td>Состояние выполнения и ссылки на доказательства.</td></tr>
-<tr><td>GLOSSARY.md, ADR</td><td>Термины и причины долговечных решений.</td></tr></tbody></table>
-<p>Материалы работы хранятся в specs/имя-задачи/. Исследование сохраняется один раз; следующий этап уточняет изменившиеся факты, не повторяя весь аудит. Подготовку окружения и команды проверок определяет <a href="/my-method/guides/harness">Harness</a>, а не память агента.</p>
-<p><a href="/my-method#переходы-между-этапами">Полные правила переходов</a> · <a href="/my-method/guides/agents-md">Управляющие конструкции</a></p>
-<p>Основа раздела — <a href="/my-method">Workflow по методу Бондаренко Е.С.</a>. <a href="/methodology/flow.md" download="flow.md">Скачать flow.md</a>.</p>
+<p>
+  Полный маршрут рассчитан на крупные задачи, которые требуют существенных изменений в системе. Для
+  небольшого бага достаточно воспроизвести проблему, исправить причину и проверить затронутый
+  сценарий.
+</p>
+<p>
+  Спецификация описывает требуемое поведение, план выбирает решение, задача даёт исполнителю один
+  проверяемый сценарий. Готовность определяется результатами проверок и согласованием, а не наличием
+  файлов.
+</p>
+<p>
+  <a href="/my-method#этапы-и-результаты">Полный маршрут с этапами, скилами и результатами</a>
+</p>
+<p>
+  Начните с <a href="/my-method/methodology/definition">постановки задачи</a> через
+  <a
+    href="/skills/grill-with-docs.zip"
+    download="grill-with-docs.zip"
+    title="Скачать grill-with-docs.zip"
+    ><code>grill-with-docs</code></a
+  >.
+</p>
+<p>
+  <a href="/my-method/guides/agents-md">Управляющие конструкции</a> ·
+  <a href="/examples/agents-md/AGENTS.md" download="AGENTS.md" title="Скачать AGENTS.md"
+    >Скачать пример AGENTS.md</a
+  >
+</p>
+<footer class="method-source">
+  <p>
+    Основа раздела — <a href="/my-method">Workflow по методу Бондаренко Е.С.</a>.
+    <a href="/methodology/flow.md" download="flow.md">Скачать flow.md</a>.
+  </p>
+</footer>

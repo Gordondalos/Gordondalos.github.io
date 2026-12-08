@@ -1,0 +1,36 @@
+:host {
+  max-width: none;
+  margin-inline: var(--method-inset);
+  padding-block: clamp(2rem, 4.5vw, 3.6rem);
+}
+
+.method-topic-index a {
+  color: var(--ink);
+}
+
+.guide-section:not(.guide-stages) {
+  max-width: 46rem;
+}
+
+.guide-stages table {
+  min-width: 49rem;
+  table-layout: auto;
+  font-size: 0.95rem;
+}
+
+.guide-stages th,
+.guide-stages td {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+}
+
+.guide-stages th {
+  background: var(--page);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.guide-stages th:nth-child(2),
+.guide-stages td:nth-child(2) {
+  white-space: nowrap;
+}

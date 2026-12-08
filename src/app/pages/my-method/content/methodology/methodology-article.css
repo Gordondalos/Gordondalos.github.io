@@ -1,0 +1,31 @@
+[download] {
+  text-decoration-thickness: 1px;
+}
+
+[download]::after {
+  margin-inline-start: 0.25em;
+  content: '↓' / '';
+}
+
+.method-source {
+  margin-block: 2rem 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--guide-line);
+  color: var(--guide-muted);
+  font-size: 0.9rem;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.method-table-scroll {
+  margin-block: 1.15rem;
+  overflow-x: auto;
+}
+
+.method-table-scroll table {
+  min-width: 36rem;
+  margin: 0;
+}

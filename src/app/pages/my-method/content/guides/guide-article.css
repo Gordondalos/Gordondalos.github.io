@@ -13,7 +13,8 @@
   scroll-margin-top: calc(var(--header-height, 4rem) + 1rem);
 }
 
-:host > h2 {
+:host > h2,
+.guide-section > h2 {
   margin: clamp(2rem, 5cqi, 3.2rem) 0 0.85rem;
   padding-top: clamp(1.25rem, 3.4cqi, 2rem);
   border-top: 1px solid var(--guide-line);
@@ -21,7 +22,8 @@
   text-wrap: balance;
 }
 
-:host > h3 {
+:host > h3,
+.guide-section > h3 {
   margin: 1.25rem 0 0.45rem;
   font-size: 1.15rem;
   line-height: 1.28;
@@ -29,7 +31,11 @@
 
 :host > p,
 :host > ul,
-:host > ol {
+:host > ol,
+.guide-header > p,
+.guide-section > p,
+.guide-section > ul,
+.guide-section > ol {
   max-width: 69ch;
   margin-block: 0.8rem;
   font-size: clamp(1rem, 1.6cqi, 1.1rem);
@@ -37,7 +43,7 @@
   overflow-wrap: anywhere;
 }
 
-h1 + .method-lead {
+:host h1 + .method-lead {
   max-width: 64ch;
   margin-top: 0.75rem;
   color: var(--guide-muted);
@@ -45,12 +51,16 @@ h1 + .method-lead {
 }
 
 :host > ul,
-:host > ol {
+:host > ol,
+.guide-section > ul,
+.guide-section > ol {
   padding-inline-start: 1.35rem;
 }
 
 :host > ul > li + li,
-:host > ol > li + li {
+:host > ol > li + li,
+.guide-section > ul > li + li,
+.guide-section > ol > li + li {
   margin-top: 0.45rem;
 }
 

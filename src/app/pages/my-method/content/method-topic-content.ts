@@ -41,54 +41,63 @@ class MethodGuidesTokenBudget {}
 
 @Component({
   selector: 'app-method-methodology-introduction',
+  styleUrls: ['./guides/guide-article.css', './methodology/methodology-article.css'],
   templateUrl: './methodology/methodology-introduction.html',
 })
 class MethodologyIntroduction {}
 
 @Component({
   selector: 'app-method-methodology-definition',
+  styleUrls: ['./guides/guide-article.css', './methodology/methodology-article.css'],
   templateUrl: './methodology/definition.html',
 })
 class MethodologyDefinition {}
 
 @Component({
   selector: 'app-method-methodology-testing',
+  styleUrls: ['./guides/guide-article.css', './methodology/methodology-article.css'],
   templateUrl: './methodology/testing.html',
 })
 class MethodologyTesting {}
 
 @Component({
   selector: 'app-method-methodology-planning',
+  styleUrls: ['./guides/guide-article.css', './methodology/methodology-article.css'],
   templateUrl: './methodology/planning.html',
 })
 class MethodologyPlanning {}
 
 @Component({
   selector: 'app-method-methodology-delivery',
+  styleUrls: ['./guides/guide-article.css', './methodology/methodology-article.css'],
   templateUrl: './methodology/delivery.html',
 })
 class MethodologyDelivery {}
 
 @Component({
   selector: 'app-method-methodology-review-and-testing',
+  styleUrls: ['./guides/guide-article.css', './methodology/methodology-article.css'],
   templateUrl: './methodology/review-and-testing.html',
 })
 class MethodologyReviewAndTesting {}
 
 @Component({
   selector: 'app-method-methodology-acceptance',
+  styleUrls: ['./guides/guide-article.css', './methodology/methodology-article.css'],
   templateUrl: './methodology/acceptance.html',
 })
 class MethodologyAcceptance {}
 
 @Component({
   selector: 'app-method-methodology-retrospective',
+  styleUrls: ['./guides/guide-article.css', './methodology/methodology-article.css'],
   templateUrl: './methodology/retrospective.html',
 })
 class MethodologyRetrospective {}
 
 @Component({
   selector: 'app-method-methodology-working-with-errors',
+  styleUrls: ['./guides/guide-article.css', './methodology/methodology-article.css'],
   templateUrl: './methodology/working-with-errors.html',
 })
 class MethodologyWorkingWithErrors {}

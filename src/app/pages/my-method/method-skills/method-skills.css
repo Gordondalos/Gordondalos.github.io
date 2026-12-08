@@ -29,6 +29,20 @@
   line-height: 1.55;
 }
 
+.skill-card .skill-usage {
+  margin-top: 0.15rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+
+.skill-usage strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
 .skill-links {
   display: flex;
   flex-wrap: wrap;
