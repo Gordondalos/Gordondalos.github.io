@@ -125,7 +125,7 @@ git diff -- src/inventory/inventory.service.ts</code></pre>
 <tr><td><a href="https://github.com/oraios/serena">Serena</a></td><td>Поиск символов, ссылок, точечное редактирование и переименование через языковые серверы или IDE.</td><td>Установить через uv tool install -p 3.13 serena-agent, выполнить serena init, подключить MCP по инструкции для клиента.</td></tr>
 <tr><td><a href="https://github.com/octacity-org/codebase-memory-mcp">Codebase Memory MCP</a></td><td>Граф вызовов, связи между репозиториями, оценка влияния изменения.</td><td>Установить по README, перезапустить агент, проиндексировать нужные проекты.</td></tr>
 <tr><td><a href="https://github.com/keweixin/code-memory">Code Memory (keweixin)</a></td><td>Ограниченные пакеты контекста, отслеживание уже прочитанного, поиск символов и связанных тестов.</td><td>Использовать setup/bootstrap/doctor из README; доступны MCP и CLI.</td></tr>
-<tr><td><a href="https://github.com/khurram-uworx/CodeMemory">CodeMemory (uworx)</a></td><td>Семантическая память, граф зависимостей, SQL-запросы по индексу.</td><td>Подключить npm-пакет @uworx/code-memory или локальный .NET-сервер; дождаться окончания индексирования.</td></tr>
+<tr><td><a href="https://github.com/khurram-uworx/CodeMemory">CodeMemory (uworx)</a></td><td>Семантическая память, граф зависимостей, SQL-запросы по индексу.</td><td>Подключить npm-пакет &#64;uworx/code-memory или локальный .NET-сервер; дождаться окончания индексирования.</td></tr>
 <tr><td><a href="https://github.com/CodeGraphContext/CodeGraphContext">CodeGraphContext</a></td><td>Поиск по графу кода через CLI и MCP.</td><td>После установки выполнить cgc index . и cgc find name MyClass.</td></tr>
 </tbody>
 </table>
@@ -152,7 +152,7 @@ npx ctx7 library angular "Как использовать takeUntilDestroyed"
 npx ctx7 docs "$LIBRARY_ID" "takeUntilDestroyed вне конструктора"</code></pre>
 <p>LIBRARY_ID — переменная, которую нужно заполнить полученным идентификатором. Укажите фактическую версию библиотеки в запросе. Сохраняйте только нужную выдержку и ссылку на источник, а не весь ответ сервера. Оригинал: <a href="https://github.com/upstash/context7/blob/master/docs/clients/cli.mdx">Context7 CLI</a>.</p>
 <h3>Angular MCP</h3>
-<p>Angular CLI имеет <a href="https://angular.dev/ai/mcp">официальный MCP-сервер</a>, который предоставляет инструменты анализа workspace, получения рекомендаций и запуска задач. Команда запуска: <code>npx @angular/cli mcp</code>. Используйте версию CLI проекта, проверьте доступные инструменты; для исследования без редактирования предусмотрен параметр --read-only.</p>
+<p>Angular CLI имеет <a href="https://angular.dev/ai/mcp">официальный MCP-сервер</a>, который предоставляет инструменты анализа workspace, получения рекомендаций и запуска задач. Команда запуска: <code>npx &#64;angular/cli mcp</code>. Используйте версию CLI проекта, проверьте доступные инструменты; для исследования без редактирования предусмотрен параметр --read-only.</p>
 <p>Не подключайте MCP только потому, что он существует. Если достаточно локального CLI или точечной ссылки на документацию, это может быть проще. При необходимости интеграции используйте <a href="https://developers.openai.com/codex/mcp">настройку MCP в Codex</a> или <a href="https://code.claude.com/docs/en/mcp">Claude Code MCP</a>. В Claude Code определения инструментов могут подгружаться по запросу через Tool Search; фактические затраты проверяйте через /context и /usage.</p>
 
 <h2>7. Сокращать вывод инструментов</h2>
@@ -169,7 +169,7 @@ exit "$status"</code></pre>
 <pre><code># Вместо чтения всех записей JSON — только число ошибок по коду
 jq '[.[] | select(.level == "error")]
     | group_by(.code)
-    | map({code: .[0].code, count: length})' logs.json
+    | map(&#123;code: .[0].code, count: length&#125;)' logs.json
 
 # Вместо всей истории Git
 git log -10 --oneline -- src/orders</code></pre>
@@ -195,11 +195,11 @@ rtk init -g --codex</code></pre>
 <p><a href="https://github.com/mksglu/context-mode">Context Mode</a> оставляет большие результаты инструментов вне контекста, индексирует данные локально и позволяет получать нужные фрагменты. В отличие от обычного обрезания вывода, агент может впоследствии запросить дополнительные сведения.</p>
 <pre><code># Claude Code
 claude plugin marketplace add mksglu/context-mode
-claude plugin install context-mode@context-mode
+claude plugin install context-mode&#64;context-mode
 
 # Codex
 codex plugin marketplace add mksglu/context-mode
-codex plugin add context-mode@context-mode
+codex plugin add context-mode&#64;context-mode
 npm i -g context-mode
 context-mode setup --agents codex</code></pre>
 <p>Проверьте требования к Node.js, разрешения Hooks, изменения конфигурации и инструкцию удаления в README перед установкой. После перезапуска выполните /ctx-doctor, если команда доступна в вашем клиенте. Не включайте одновременно несколько конкурирующих обработчиков вывода без проверки их взаимодействия. Сначала оцените RTK или Context Mode по отдельности.</p>
