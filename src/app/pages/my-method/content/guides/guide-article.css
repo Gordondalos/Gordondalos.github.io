@@ -6,7 +6,7 @@
   display: block;
   max-width: 46rem;
   min-width: 0;
-  container: construction-guide / inline-size;
+  container: article-guide / inline-size;
 }
 
 [id] {
@@ -59,6 +59,23 @@ a {
   text-underline-offset: 0.2em;
 }
 
+a:focus-visible {
+  outline-color: var(--guide-accent);
+}
+
+.guide-note {
+  margin-block: 1rem;
+  padding: 0.75rem 1rem;
+  border-inline-start: 2px solid var(--guide-accent);
+  border-radius: 0.35rem;
+  background: var(--guide-tint);
+  line-height: 1.55;
+}
+
+.guide-note p {
+  margin: 0;
+}
+
 code {
   font: 0.88em var(--mono);
   overflow-wrap: anywhere;
@@ -103,19 +120,19 @@ th {
   color: var(--guide-muted);
 }
 
-.construction-figure {
+.guide-figure {
   display: grid;
   gap: 0.65rem;
   margin: 1.45rem 0;
 }
 
-.construction-figure figcaption {
+.guide-figure figcaption {
   color: var(--guide-accent);
   font: 600 0.75rem/1.4 var(--mono);
   letter-spacing: 0.035em;
 }
 
-.construction-nodes {
+.guide-nodes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.85rem;
@@ -124,7 +141,7 @@ th {
   list-style: none;
 }
 
-.construction-nodes > * {
+.guide-nodes > * {
   position: relative;
   min-width: 0;
   padding: 0.7rem 0.75rem;
@@ -135,15 +152,15 @@ th {
   overflow-wrap: anywhere;
 }
 
-.construction-nodes strong,
-.construction-nodes dt {
+.guide-nodes strong,
+.guide-nodes dt {
   display: block;
   font-size: 0.92rem;
   line-height: 1.25;
 }
 
-.construction-nodes span,
-.construction-nodes dd {
+.guide-nodes span,
+.guide-nodes dd {
   display: block;
   margin: 0.3rem 0 0;
   color: var(--guide-muted);
@@ -151,7 +168,7 @@ th {
   line-height: 1.45;
 }
 
-.construction-flow > li + li::before {
+.guide-flow > li + li::before {
   position: absolute;
   top: 50%;
   right: 100%;
@@ -164,13 +181,42 @@ th {
   transform: translateY(-50%);
 }
 
-@container construction-guide (max-width: 32rem) {
-  .construction-nodes {
+.guide-flow-vertical {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.guide-flow-vertical > li {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
+.guide-flow-vertical span {
+  margin: 0;
+}
+
+.guide-flow-vertical > li + li::before {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 0.17rem);
+  left: 50%;
+  content: '↓' / '';
+  transform: translateX(-50%);
+}
+
+@container article-guide (max-width: 32rem) {
+  .guide-nodes:not(.guide-flow-vertical),
+  .guide-flow-vertical > li {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-nodes:not(.guide-flow-vertical) {
     gap: 0.6rem;
   }
 
-  .construction-flow > li + li::before {
+  .guide-flow:not(.guide-flow-vertical) > li + li::before {
     top: auto;
     bottom: 100%;
     left: 0.85rem;

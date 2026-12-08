@@ -4,9 +4,9 @@
 <h2>1. Общая концепция</h2>
 <p>Задача Harness Engineering — создать среду, в которой агент способен самостоятельно исследовать проект, понимать предметную область, принимать корректные технические решения, реализовывать изменения и верифицировать результат. Не нужно помещать все знания в один промпт. Разделяйте их по назначению, области действия и моменту использования.</p>
 <p>Основной принцип — Progressive Disclosure (постепенное раскрытие контекста): агент получает минимум постоянной информации, а остальные знания загружает по необходимости. OpenAI описывает этот подход в статье о Harness Engineering: AGENTS.md выступает оглавлением, а не энциклопедией.</p>
-<figure class="construction-figure">
+<figure class="guide-figure">
   <figcaption>Как агент находит нужные инструкции</figcaption>
-  <ol class="construction-nodes construction-flow" role="list">
+  <ol class="guide-nodes guide-flow" role="list">
     <li>
       <strong>В начале задачи</strong
       ><span>Корневой <code>AGENTS.md</code> задаёт общие правила и даёт карту проекта.</span>
@@ -180,6 +180,12 @@
 
 <h2 id="glossary">5. GLOSSARY.md</h2>
 <p><strong>Назначение:</strong> формирование единого языка предметной области (Ubiquitous Language в Domain-Driven Design). Агент знает программирование, но не знает внутреннюю семантику бизнеса.</p>
+<aside class="guide-note" aria-label="Примечание автора">
+  <p>
+    <strong>Примечание автора.</strong> При создании глоссария следуйте методологии из раздела
+    <a routerLink="/my-method/methodology/definition">«Постановка задачи»</a>.
+  </p>
+</aside>
 <ul>
   <li>Бизнес-сущности, операции, события и состояния.</li>
   <li>Роли участников, сокращения и канонические названия.</li>
@@ -250,6 +256,12 @@ description: Диагностика сложных дефектов, перво�
 
 <h2 id="adr">7. ADR — Architecture Decision Record</h2>
 <p><strong>Назначение:</strong> сохранять значимые архитектурные решения и основания выбора. Код показывает, что используется MySQL, но не обязательно объясняет, почему отказались от отдельного брокера сообщений.</p>
+<aside class="guide-note" aria-label="Примечание автора">
+  <p>
+    <strong>Примечание автора.</strong> При создании ADR следуйте методологии из раздела
+    <a routerLink="/my-method/methodology/definition">«Постановка задачи»</a>.
+  </p>
+</aside>
 <ul>
   <li>Название, статус (Proposed / Accepted / Superseded), дата.</li>
   <li>Контекст, исходная проблема и факторы выбора.</li>
@@ -285,9 +297,9 @@ description: Диагностика сложных дефектов, перво�
 выходят за установленные эксплуатационные пределы.</code></pre>
 <p>Это иллюстративное решение, а не утверждение о существующей системе. Создавайте ADR при изменении архитектурных границ, хранения данных, надёжности, безопасности, публичных контрактов и долгосрочной сопровождаемости, а не на каждое изменение функции. При пересмотре существенного решения создавайте новый ADR, сохраняя историю старого.</p>
 
-<figure class="construction-figure">
+<figure class="guide-figure">
   <figcaption>Где искать ответ в примере с очередью синхронизации</figcaption>
-  <dl class="construction-nodes">
+  <dl class="guide-nodes">
     <div>
       <dt><code>ARCHITECTURE.md</code></dt>
       <dd>Показывает, где очередь находится в потоке данных и какой воркер её обрабатывает.</dd>
@@ -405,9 +417,9 @@ mise run check:docs
 mise run quality-gates</code></pre>
 <p><strong>Hook определяет момент запуска проверки. Quality Gate определяет, удовлетворяет ли результат требованиям.</strong> Обязательные проверки закрепляйте в CI и правилах защищённых веток: локальные Hooks могут быть отключены или обойдены. Проверяйте сами gates на положительных и отрицательных примерах, чтобы исключить формальное прохождение.</p>
 
-<figure class="construction-figure">
+<figure class="guide-figure">
   <figcaption>От события до решения о продолжении</figcaption>
-  <ol class="construction-nodes construction-flow" role="list">
+  <ol class="guide-nodes guide-flow" role="list">
     <li><strong>Событие</strong><span>Разработчик или агент готовит коммит.</span></li>
     <li>
       <strong>Hook</strong

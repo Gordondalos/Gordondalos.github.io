@@ -22,14 +22,17 @@ class MethodGuidesIntroduction {}
 class MethodGuidesHarness {}
 
 @Component({
+  imports: [RouterLink],
   selector: 'app-method-guides-agents-md',
-  styleUrl: './guides/agents-md.css',
+  styleUrl: './guides/guide-article.css',
   templateUrl: './guides/agents-md.html',
 })
 class MethodGuidesAgentsMd {}
 
 @Component({
+  imports: [RouterLink],
   selector: 'app-method-guides-antislop',
+  styleUrl: './guides/guide-article.css',
   templateUrl: './guides/antislop.html',
 })
 class MethodGuidesAntislop {}
