@@ -97,7 +97,8 @@
 
 .harness-tools-branch,
 .harness-environment-branch,
-.harness-state-branch {
+.harness-state-branch,
+.harness-feedback-branch {
   --tree-tail: 0px;
 }
 

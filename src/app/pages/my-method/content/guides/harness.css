@@ -127,6 +127,21 @@
   line-height: 1.68;
 }
 
+.harness-lesson > h3 {
+  margin: 1.25rem 0 0.45rem;
+  font-size: 1.15rem;
+}
+
+.harness-steps {
+  max-width: 69ch;
+  margin: 0.45rem 0 1rem;
+  padding-inline-start: 1.35rem;
+}
+
+.harness-steps li + li {
+  margin-top: 0.6rem;
+}
+
 .harness-figure {
   display: grid;
   gap: 0.62rem;

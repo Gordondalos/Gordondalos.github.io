@@ -52,23 +52,12 @@
 }
 
 .harness-map-flow {
+  --down-arrow-height: calc(var(--map-join) / 2);
   position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: calc(var(--map-link) * 2);
+  justify-items: center;
 }
 
-.harness-map-flow::before {
-  position: absolute;
-  top: calc(-0.5 * var(--map-join));
-  bottom: 50%;
-  left: 50%;
-  border-left: 1px solid var(--signal);
-  content: '';
-}
-
-.harness-map-feedback,
 .harness-map-port,
 .harness-map-core {
   position: relative;
@@ -85,6 +74,7 @@
 }
 
 .harness-map-port {
+  --down-arrow-height: calc(var(--tree-gap) + var(--tree-tail) + 1px);
   width: min(100%, 14rem);
   min-height: var(--map-port-height);
   justify-self: end;
@@ -92,13 +82,14 @@
   font-weight: 750;
 }
 
-.harness-map-port::after {
+.harness-map-port::after,
+.harness-map-flow::before {
   position: absolute;
   bottom: 100%;
   left: 50%;
   display: grid;
   width: 0.75rem;
-  height: calc(var(--tree-gap) + var(--tree-tail) + 1px);
+  height: var(--down-arrow-height);
   place-items: end center;
   color: var(--signal);
   background: linear-gradient(var(--signal), var(--signal)) center top / 1px calc(100% - 0.35rem)
@@ -110,6 +101,7 @@
 }
 
 .harness-map-core {
+  width: min(100%, 16rem);
   min-height: 4.3rem;
   border-color: #a6cdbf;
   background: var(--signal-soft);
@@ -134,9 +126,4 @@
   border-inline-end: 1px solid var(--signal);
   content: '';
   transform: rotate(45deg);
-}
-
-.harness-map-core .harness-map-arrow {
-  right: 100%;
-  left: auto;
 }
