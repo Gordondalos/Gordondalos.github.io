@@ -24,7 +24,7 @@
   <h2>Этапы и результаты</h2>
   <p>
     После постановки задачи проходите этапы по порядку. По замечаниям ревью исправляйте затронутые
-    материалы. Храните документы в <code>specs/&lt;задача&gt;/</code>.
+    материалы. Храните документы задачи в <code>spec/&lt;задача&gt;/</code>.
   </p>
   <div
     class="method-table-scroll"
@@ -93,8 +93,8 @@
           </td>
           <td>Отчёт ревью SPEC и отметка о согласовании редакции</td>
           <td>
-            Блокирующие замечания устранены. SPEC READY после согласования пользователем.
-            <a href="/my-method/methodology/planning#ревью-спецификации">Ревью SPEC</a>.
+            Открытых замечаний нет. SPEC READY после согласования пользователем.
+            <a href="/my-method/methodology/definition#ревью-спецификации">Ревью SPEC</a>.
           </td>
         </tr>
         <tr>
@@ -102,9 +102,9 @@
           <td>Разработчик</td>
           <td>
             <a
-              href="/skills/make-baseline/SKILL.md"
-              download="make-baseline.md"
-              title="Скачать make-baseline.md"
+              href="/skills/make-baseline.zip"
+              download="make-baseline.zip"
+              title="Скачать make-baseline.zip"
               ><code>/make-baseline</code></a
             >
           </td>
@@ -113,8 +113,8 @@
             отчёты прогонов.
           </td>
           <td>
-            BASELINE READY при ясных границах, достаточном покрытии и двух совпавших прогонах
-            целевого и полного наборов.
+            BASELINE READY при ясных границах, документированных историях текущего поведения,
+            достаточном покрытии и двух совпавших прогонах целевого и полного наборов.
             <a href="/my-method/methodology/testing">Тестирование</a>.
           </td>
         </tr>
@@ -249,8 +249,11 @@
           <td>
             <code><a href="/skills/pr.zip" download="pr.zip" title="Скачать pr.zip">/pr</a></code>
           </td>
-          <td>Описание PR и результаты проверок</td>
-          <td>Публикация по явному запросу.</td>
+          <td>Влитый PR с документацией и отчёт интеграционного прогона</td>
+          <td>
+            Общий интеграционный прогон в целевой ветке прошёл.
+            <a href="/my-method/methodology/acceptance#вливание-pr">Вливание PR</a>.
+          </td>
         </tr>
         <tr>
           <td>11</td>

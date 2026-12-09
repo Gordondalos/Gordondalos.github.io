@@ -1,34 +1,179 @@
+.work-intro {
+  padding-block: clamp(2.5rem, 5vw, 4.25rem) clamp(1.75rem, 4vw, 3rem);
+}
+
+.work-intro h1 {
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+}
+
+.brand-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.brand-index a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  min-height: clamp(4rem, 8vw, 7rem);
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  background: var(--surface);
+  font-size: clamp(1.25rem, 3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  text-decoration: none;
+}
+
+.brand-index a:hover {
+  background: var(--hover);
+}
+
+.brand-index a:focus-visible {
+  outline-offset: -4px;
+}
+
+.brand-index a span {
+  color: var(--muted);
+  font: 500 0.85rem/1 var(--mono);
+}
+
 .case-list {
-  max-width: 50rem;
-  padding-bottom: 4rem;
+  margin-top: clamp(2rem, 4vw, 3.75rem);
 }
 
-article {
-  padding-block: 1.5rem 2.5rem;
+.case-list article {
+  padding-block: clamp(1.5rem, 4vw, 2.5rem);
   border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--header-height, 5rem) + 1rem);
 }
 
-article p {
+.case-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0.85rem clamp(1.5rem, 5vw, 5rem);
+}
+
+.case-brand {
+  font-size: clamp(2.55rem, 6.8vw, 5.5rem);
+  letter-spacing: -0.06em;
+}
+
+.case-title {
+  font-size: clamp(1.35rem, 3vw, 2.3rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.case-summary,
+.case-detail,
+.case-chapters p {
   max-width: 65ch;
-  margin-top: 0.75rem;
+  margin-top: 0.8rem;
   color: var(--muted);
 }
 
-article .case-context {
-  margin: 0 0 0.6rem;
-  font: 500 0.8rem/1.5 var(--mono);
+.case-results,
+.case-chapters {
+  margin-top: clamp(1.75rem, 3vw, 2.75rem);
 }
 
-article h2 {
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  line-height: 1.15;
-  text-wrap: wrap;
+.case-results h3,
+.case-chapters h3 {
+  margin: 0;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
 }
 
-article .case-summary {
-  color: var(--ink);
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 1rem 0 0;
+  border: 1px solid var(--line);
+  background: var(--line);
 }
 
-.case-list > a {
-  text-underline-offset: 0.25em;
+.metrics > div {
+  padding: clamp(0.75rem, 2.2vw, 1.5rem);
+  background: var(--surface);
+}
+
+.metrics dt {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.metrics dd {
+  margin-inline-start: 0;
+}
+
+.metric-value {
+  margin-top: 0.6rem;
+  font-size: clamp(1.65rem, 3.7vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+
+.metric-context {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.case-chapters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem clamp(1.5rem, 5vw, 4.5rem);
+}
+
+.case-chapters section {
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+}
+
+.case-source {
+  margin-top: 1.25rem;
+  color: var(--muted);
+}
+
+.featured-case > .case-source {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.case-source a,
+.case-footer a {
+  text-underline-offset: 0.2em;
+}
+
+.case-footer {
+  padding-block: 1.25rem clamp(2.5rem, 6vw, 5rem);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 48rem) {
+  .brand-index,
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-header {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 36rem) {
+  .case-chapters {
+    grid-template-columns: 1fr;
+  }
 }

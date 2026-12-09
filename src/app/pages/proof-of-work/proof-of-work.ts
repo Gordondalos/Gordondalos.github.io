@@ -10,4 +10,5 @@ import { workCases } from './work-cases';
 })
 export class ProofOfWork {
   protected readonly cases = workCases;
+  protected readonly supportingCases = workCases.filter((item) => item.id !== 'syrve');
 }

@@ -28,7 +28,6 @@
 | `prototype` | Создать временный образец для проверки идеи | [Скачать архив](prototype.zip) · [Оригинал](https://github.com/mattpocock/skills) |
 | `to-questionnaire` | Составить вопросы для другого участника | [Скачать архив](to-questionnaire.zip) · [Оригинал](https://github.com/mattpocock/skills) |
 | `business-process-trace` | Показать реализованный бизнес-процесс и цепочку вызовов | [Скачать архив](business-process-trace.zip) |
-| `show-me` | Объяснить тему схемой и структурой кода | [Скачать SKILL.md](../examples/antislop/show-me/SKILL.md) |
 | `show-me-general` | Объяснить тему схемой или отдельной HTML-страницей | [Скачать SKILL.md](show-me-general/SKILL.md) |
 | `triage` | Разобрать обращения и подготовить задачи | [Скачать архив](triage.zip) · [Оригинал](https://github.com/mattpocock/skills) |
 
@@ -45,7 +44,7 @@
 
 | Навык | Назначение | Источник / состояние |
 |---|---|---|
-| `make-baseline` | По согласованной SPEC описать затрагиваемые API, оценить покрытие и типизацию, сравнить два прогона целевого и полного наборов и вынести в `baseline.md` вердикт о готовности или недостающих тестах. | [Скачать SKILL.md](make-baseline/SKILL.md) |
+| `make-baseline` | По согласованной SPEC описать затрагиваемые API, проверить истории, покрытие и типизацию, сравнить два прогона и вынести в `baseline.md` вердикт. | [Скачать архив](make-baseline.zip) · [Шаблон baseline.md](make-baseline/references/baseline-template.md) |
 
 ## Планирование и декомпозиция
 
@@ -80,6 +79,7 @@
 |---|---|---|
 | `codebase-design` | Обсудить устройство модулей и их границы | [Скачать архив](codebase-design.zip) · [Оригинал](https://github.com/mattpocock/skills) |
 | `improve-codebase-architecture` | Найти возможности улучшения архитектуры и обсудить их | [Скачать архив](improve-codebase-architecture.zip) · [Оригинал](https://github.com/mattpocock/skills) |
+| `show-me` | Объяснить тему схемой и структурой кода | [Скачать SKILL.md](../examples/antislop/show-me/SKILL.md) |
 | `kill-slop` | До правок ограничить diff принятой задачей; обязателен исполнителю task-orchestrator | [Скачать архив](kill-slop.zip) |
 | `simple-engineering` | Переиспользовать существующий механизм и реализовать достаточное решение внутри PLAN; обязателен исполнителю task-orchestrator | [Скачать архив](simple-engineering.zip) |
 | `ponytail` | Ограничить правку необходимым объёмом и отметить, что осталось за рамками задачи и какие риски сохранились. | [Скачать SKILL.md](../examples/antislop/ponytail/SKILL.md) |
@@ -124,7 +124,6 @@
 | Навык | Назначение | Источник / состояние |
 |---|---|---|
 | `commit` | Commit/push по явному запросу | [Скачать SKILL.md](commit/SKILL.md) |
-| `server-deploy` | Проверить готовность и возможность отката перед согласованным серверным обновлением. | [Скачать архив](server-deploy.zip) |
 
 ## Рабочая среда и обучение
 
