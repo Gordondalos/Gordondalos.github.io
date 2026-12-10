@@ -2,10 +2,6 @@
   padding-block: clamp(2.5rem, 5vw, 4.25rem) clamp(1.75rem, 4vw, 3rem);
 }
 
-.work-intro h1 {
-  font-size: clamp(2.5rem, 7vw, 5.5rem);
-}
-
 .brand-index {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -19,10 +15,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.45rem;
-  min-height: clamp(4rem, 8vw, 7rem);
+  min-height: clamp(3rem, 5vw, 4rem);
   padding: clamp(0.75rem, 2vw, 1.5rem);
   background: var(--surface);
-  font-size: clamp(1.25rem, 3vw, 2.75rem);
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.045em;
@@ -59,12 +55,11 @@
 }
 
 .case-brand {
-  font-size: clamp(2.55rem, 6.8vw, 5.5rem);
-  letter-spacing: -0.06em;
+  font-size: clamp(1.7rem, 4vw, 2.125rem);
 }
 
 .case-title {
-  font-size: clamp(1.35rem, 3vw, 2.3rem);
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
   font-weight: 650;
   line-height: 1.12;
   letter-spacing: -0.035em;
@@ -87,7 +82,7 @@
 .case-results h3,
 .case-chapters h3 {
   margin: 0;
-  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-size: 1.1rem;
   line-height: 1.2;
   letter-spacing: -0.025em;
 }
@@ -118,7 +113,7 @@
 
 .metric-value {
   margin-top: 0.6rem;
-  font-size: clamp(1.65rem, 3.7vw, 3.25rem);
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.055em;
@@ -157,8 +152,33 @@
 }
 
 .case-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
   padding-block: 1.25rem clamp(2.5rem, 6vw, 5rem);
   border-top: 1px solid var(--line);
+}
+
+.download-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.45rem;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.download-button:hover {
+  background: #30343b;
+}
+
+.intro-download {
+  margin-top: 1.5rem;
 }
 
 @media (max-width: 48rem) {
