@@ -49,6 +49,8 @@
   --hover: #e7e9ee;
   --sans: 'Geist', system-ui, sans-serif;
   --mono: 'Geist Mono', ui-monospace, monospace;
+  /* Отступ над заголовком страницы — одинаковый во всех разделах. */
+  --intro-top: clamp(2rem, 4.5vw, 3.6rem);
   background: var(--page);
   color: var(--ink);
   font: 16px/1.6 var(--sans);
@@ -99,7 +101,7 @@ p {
 }
 
 .page-intro {
-  padding-block: clamp(3.5rem, 9vw, 7rem) clamp(2.75rem, 7vw, 5rem);
+  padding-block: var(--intro-top) clamp(1.75rem, 4vw, 3rem);
 }
 
 .lead {

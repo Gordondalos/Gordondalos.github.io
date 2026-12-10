@@ -1,5 +1,5 @@
 .knowledge-base {
-  padding-block: clamp(2.8rem, 6.5vw, 5.75rem);
+  padding-block: var(--intro-top) clamp(2.8rem, 6.5vw, 5.75rem);
 }
 
 .knowledge-intro {

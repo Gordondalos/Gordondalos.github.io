@@ -137,6 +137,11 @@ h1 {
   font-size: clamp(1rem, 1.4vw, 1.125rem);
 }
 
+.opening-copy a {
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
 .cases {
   padding-block: clamp(2.75rem, 5vw, 5rem);
   border-top: 1px solid var(--line);

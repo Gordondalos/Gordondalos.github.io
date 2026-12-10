@@ -61,12 +61,11 @@
 
 .method-shell .method-intro,
 .method-shell .method-block {
-  padding: clamp(2rem, 4.5vw, 3.6rem) var(--method-inset);
+  padding: var(--intro-top) var(--method-inset);
 }
 
 .method-shell h1 {
   max-width: 17ch;
-  font-size: clamp(2.25rem, 4.5vw, 3.65rem);
   text-wrap: wrap;
 }
 
