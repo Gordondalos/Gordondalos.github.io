@@ -1,6 +1,7 @@
 export const workCases = [
   {
     id: 'syrve',
+    website: 'https://www.syrve.com/en-gb/',
     context: 'Syrve',
     title: 'Внедрил ИИ-флоу, наладил ежедневные релизы и управление инцидентами',
     summary: 'Команды перешли с релизов раз в две недели или реже на ежедневные.',
@@ -9,6 +10,7 @@ export const workCases = [
   },
   {
     id: 'kreditpro',
+    website: 'https://kreditpro.org/main/',
     context: 'KreditPro',
     title: 'Перенёс десктоп с Electron на Tauri с помощью агентов',
     summary:
@@ -18,6 +20,7 @@ export const workCases = [
   },
   {
     id: 'iiko',
+    website: 'https://iiko.ru/',
     context: 'iiko',
     title: 'Разделили большой фронтенд на самостоятельные приложения',
     summary: 'Переносили существующие функции на Angular и создали общую библиотеку компонентов.',
@@ -26,6 +29,7 @@ export const workCases = [
   },
   {
     id: 'booking-platform',
+    website: 'https://bookit.kg/',
     context: 'Bookit',
     title: 'От первой веб-версии до 13 лет развития и поддержки',
     summary:
@@ -34,3 +38,12 @@ export const workCases = [
       'После трёх лет активной разработки я ещё десять лет сопровождал продукт. За это время фронтенд несколько раз сменил поколение, а корпоративные клиенты продолжали пользоваться платформой.',
   },
 ] as const;
+
+export const colvirCase = {
+  id: 'colvir',
+  context: 'Colvir',
+  website: 'https://colvir.com/en',
+  title: 'Ведущий фронтенд-разработчик',
+  summary: 'Разрабатывал пользовательские интерфейсы банковского ПО в Colvir Software Solutions.',
+  detail: '',
+} as const;

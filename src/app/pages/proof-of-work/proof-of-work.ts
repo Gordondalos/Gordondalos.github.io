@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { workCases } from './work-cases';
+import { colvirCase, workCases } from './work-cases';
 
 @Component({
   imports: [RouterLink],
@@ -9,6 +9,7 @@ import { workCases } from './work-cases';
   templateUrl: './proof-of-work.html',
 })
 export class ProofOfWork {
-  protected readonly cases = workCases;
-  protected readonly supportingCases = workCases.filter((item) => item.id !== 'syrve');
+  protected readonly cases = [...workCases, colvirCase];
+  protected readonly featuredCase = workCases[0];
+  protected readonly supportingCases = this.cases.filter((item) => item.id !== 'syrve');
 }

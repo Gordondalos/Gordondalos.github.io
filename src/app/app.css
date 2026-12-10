@@ -27,8 +27,7 @@ main {
 }
 
 .home-topbar,
-.home-avatar,
-.home-contact {
+.home-avatar {
   display: none;
 }
 
@@ -70,16 +69,6 @@ main {
   height: 2.125rem;
   object-fit: cover;
   object-position: center 32%;
-}
-
-:host:has(app-home) .home-contact {
-  display: inline-block;
-  padding: 0.35rem 0.75rem;
-  border-radius: 0.35rem;
-  background: var(--ink);
-  color: #fff;
-  font-size: 0.875rem;
-  text-decoration: none;
 }
 
 .header-inner,

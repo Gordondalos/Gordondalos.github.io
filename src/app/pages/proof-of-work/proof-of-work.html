@@ -24,7 +24,10 @@
 <div class="case-list">
   <article class="featured-case" id="syrve" aria-labelledby="syrve-title">
     <header class="case-header">
-      <h2 class="case-brand" id="syrve-title">Syrve</h2>
+      <div>
+        <h2 class="case-brand" id="syrve-title">Syrve</h2>
+        <a class="case-website" [href]="featuredCase.website">Сайт Syrve</a>
+      </div>
       <div>
         <p class="case-title">От долгих сборок к ежедневным релизам</p>
         <p class="case-summary">
@@ -155,11 +158,16 @@
   @for (item of supportingCases; track item.id) {
     <article [id]="item.id" [attr.aria-labelledby]="item.id + '-title'">
       <header class="case-header">
-        <h2 class="case-brand" [id]="item.id + '-title'">{{ item.context }}</h2>
+        <div>
+          <h2 class="case-brand" [id]="item.id + '-title'">{{ item.context }}</h2>
+          <a class="case-website" [href]="item.website">Сайт {{ item.context }}</a>
+        </div>
         <div>
           <p class="case-title">{{ item.title }}</p>
           <p class="case-summary">{{ item.summary }}</p>
-          <p class="case-detail">{{ item.detail }}</p>
+          @if (item.detail) {
+            <p class="case-detail">{{ item.detail }}</p>
+          }
           @if (item.id === 'iiko') {
             <p class="case-source">
               Как общая сборка десятков приложений влияла на сроки проверки, описал в статье.
