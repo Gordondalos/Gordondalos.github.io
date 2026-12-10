@@ -10,6 +10,8 @@ export const sections = [
 
 const sectionComponents: Partial<Record<string, Route['loadComponent']>> = {
   'my-method': () => import('./pages/my-method/my-method').then((page) => page.MyMethod),
+  'how-i-can-help': () =>
+    import('./pages/how-i-can-help/how-i-can-help').then((page) => page.HowICanHelp),
   'proof-of-work': () =>
     import('./pages/proof-of-work/proof-of-work').then((page) => page.ProofOfWork),
   'data-base': () =>

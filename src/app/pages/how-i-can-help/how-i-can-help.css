@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  max-width: 46rem;
+  padding-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+
+.help-intro {
+  padding-block: clamp(2.5rem, 5vw, 4.25rem) 0;
+}
+
+h2 {
+  margin: clamp(2rem, 4vw, 3rem) 0 0.85rem;
+  padding-top: clamp(1.25rem, 3vw, 2rem);
+  border-top: 1px solid var(--line);
+}
+
+p,
+ul {
+  max-width: 69ch;
+  margin-block: 0.8rem;
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  line-height: 1.68;
+}
+
+ul {
+  padding-inline-start: 1.35rem;
+}
+
+li + li {
+  margin-top: 0.45rem;
+}
+
+.closing {
+  margin-top: 1.5rem;
+  font-weight: 650;
+}
